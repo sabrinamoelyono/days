@@ -11,7 +11,6 @@ pages = [
     D('days-2.png'),                 # For those who want to experience the game closer
     D('days-3.png'),                 # Not all seats are created equal (official map)
     D('days-4.png'),                 # Make a trip out of it
-    D('days-c2.png'),                # Choose your round (cover)
     A('AO27-quarterfinals.png'),
     A('AO27-semifinals.png'),
     A('AO27-finals.png'),
