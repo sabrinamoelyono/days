@@ -2,6 +2,8 @@
 
 DAYS is a culture-driven travel concierge for people who travel *because of* something: a festival lineup, a race weekend, a moment they don't want to miss. This document is the reference for how the brand looks, sounds and is named. For the legal and corporate profile of the company behind it, see [README.md](README.md). For the live brand as it appears to customers, see **[talkaboutdays.com](https://talkaboutdays.com)**.
 
+> **Social posters and campaign creative:** this file is the older, quiet identity (documents, letters, profiles). For Instagram posts, posters and campaign slides, follow the live feed at [@talkaboutdays](https://www.instagram.com/talkaboutdays/) and the 2027 brand profile (`company-profile/brand-profile/`): every post gets its own theme, with vibrant colours, playful display type (condensed, script, pixel, hand-drawn), stickers, ribbons and doodles, a photo-led layout and the DAYS wordmark at the top centre. The 2027 collection colours are City `#EC5E30`, Music Festival `#2C2C65` navy, Nature `#9AB4D8`, Sports `#FCE501` and Culinary `#E8CBA6`.
+
 ## Positioning
 
 A culture-driven travel concierge shaping how you move through destinations, from festivals to local scenes.
