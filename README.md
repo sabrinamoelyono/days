@@ -99,7 +99,7 @@ All four are registered at the Tebet office for preparation, operations and comm
 | `company-profile/DAYS-Company-Profile.pdf` | Company profile, 6-page A4 PDF |
 | `company-profile/index.html` | Company profile as a single self-contained web page |
 | `DESIGN.md` | Brand identity: logo use, colour, type, voice and naming |
-| `posters/into-the-blue-banggai/` | *Into The Blue: Banggai* (Luwuk, Central Sulawesi, 4D3N), Nature collection: 6-slide IG carousel, PDF and 1080 × 1350 PNGs. Rebuild with `node render.js <scratch-dir>` |
+| `posters/into-the-blue-banggai/` | *Luwuk Banggai: Where the wild meets the blue* (Central Sulawesi, 4D3N), Nature collection: 6-slide IG carousel, PDF and 1080 × 1350 PNGs. Rebuild with `node render.js <scratch-dir>` |
 
 ---
 

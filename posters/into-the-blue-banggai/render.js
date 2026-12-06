@@ -32,5 +32,5 @@ ims[0].save(sys.argv[2], save_all=True, append_images=ims[1:], resolution=192, q
     await p.close();
   }
   await b.close();
-  execFileSync('python3', ['-c', PY, hi, path.join(__dirname, 'DAYS_Into_The_Blue_Banggai.pdf')]);
+  execFileSync('python3', ['-c', PY, hi, path.join(__dirname, 'DAYS_Luwuk_Banggai.pdf')]);
 })();
