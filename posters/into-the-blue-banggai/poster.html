@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>DAYS — Into The Blue: Banggai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,800;1,500;1,800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* DAYS brand tokens — see DESIGN.md. Loud edition: orange floods, ink, paper, huge type. */
+:root {
+  --brand: #EC5B39; --brand-ink: #C9431F; --ink: #1B1714; --paper: #FBF8F5;
+  --muted: #6E655E; --line: #E8E0D8; --tint: #FDEEE9;
+}
+@page { size: 1080px 1350px; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: "Inter Tight", system-ui, sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
+.mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+
+.page { width: 1080px; height: 1350px; position: relative; overflow: hidden; break-after: page; }
+.page:last-child { break-after: auto; }
+
+/* shared bits */
+.bar { position: absolute; left: 64px; right: 64px; top: 56px; display: flex; justify-content: space-between; align-items: center; z-index: 5; }
+.mark { height: 44px; width: auto; display: block; }
+.mark.paper { filter: brightness(0) invert(1); }
+.mark.ink { filter: brightness(0); }
+.tag { font-family: "JetBrains Mono", monospace; font-size: 20px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; }
+.pill { display: inline-block; padding: 10px 20px; border-radius: 99px; border: 2px solid currentColor; }
+.photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.grain::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 3; opacity: .16; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+.sticker {
+  position: absolute; z-index: 6; width: 230px; height: 230px; border-radius: 50%;
+  background: var(--brand); color: var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; transform: rotate(-12deg); box-shadow: 0 0 0 6px var(--paper);
+}
+.sticker b { font-size: 86px; font-weight: 800; letter-spacing: -.05em; line-height: .85; }
+.sticker span { font-family: "JetBrains Mono", monospace; font-size: 17px; font-weight: 700; letter-spacing: .16em; margin-top: 10px; }
+
+.ticker {
+  position: absolute; left: 0; right: 0; height: 84px; display: flex; align-items: center; white-space: nowrap; overflow: hidden; z-index: 5;
+  font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 24px; letter-spacing: .12em; text-transform: uppercase;
+}
+.ticker span { padding-right: 28px; }
+.ticker i { font-style: normal; color: var(--paper); padding-right: 28px; }
+
+/* ---------- 01 cover ---------- */
+.cover { background: var(--ink); }
+.cover .photo { filter: saturate(1.15) contrast(1.05); }
+.cover .shade { position: absolute; inset: 0; z-index: 2; background: linear-gradient(180deg, rgba(27,23,20,.55) 0%, rgba(27,23,20,0) 26%, rgba(27,23,20,0) 48%, rgba(27,23,20,.78) 82%); }
+.cover .tag { color: var(--paper); }
+.cover .title { position: absolute; left: 56px; right: 40px; bottom: 150px; z-index: 5; color: var(--paper); }
+.cover .kicker { font-size: 34px; font-weight: 500; font-style: italic; margin: 0 0 18px 8px; }
+.cover h1 { font-size: 206px; line-height: .82; font-weight: 800; letter-spacing: -.04em; text-transform: uppercase; }
+.cover h1 .hl { display: inline-block; background: var(--brand); color: var(--ink); padding: 14px 22px 0 14px; margin: 14px 0 0 -6px; }
+.cover .sticker { right: 70px; top: 470px; }
+.cover .ticker { bottom: 0; background: var(--brand); color: var(--ink); }
+
+/* ---------- 02 manifesto ---------- */
+.manifesto { background: var(--brand); color: var(--ink); padding: 0 64px; }
+.manifesto h2 { position: absolute; top: 160px; left: 64px; right: 64px; font-size: 124px; line-height: .88; font-weight: 800; letter-spacing: -.035em; text-transform: uppercase; }
+.manifesto h2 em { font-style: normal; color: var(--paper); }
+.manifesto .inset { position: absolute; right: 64px; top: 640px; width: 400px; height: 500px; transform: rotate(4deg); border: 12px solid var(--paper); z-index: 2; overflow: hidden; }
+.manifesto .inset img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(1.15); }
+.manifesto .inset .tag { position: absolute; left: 0; bottom: 0; background: var(--ink); color: var(--paper); font-size: 16px; padding: 8px 14px; }
+.manifesto .copy { position: absolute; top: 640px; left: 64px; width: 500px; font-size: 29px; line-height: 1.4; font-weight: 500; }
+.manifesto .punch { position: absolute; left: 64px; bottom: 76px; font-size: 54px; line-height: .98; font-weight: 800; letter-spacing: -.03em; text-transform: uppercase; }
+.manifesto .punch span { display: block; }
+.manifesto .punch span:nth-child(2) { color: var(--paper); }
+
+/* ---------- 03 highlights ---------- */
+.spots { background: var(--ink); color: var(--paper); padding: 150px 64px 0; }
+.spots .tag.top { color: var(--brand); }
+.spots h2 { font-size: 112px; line-height: .88; font-weight: 800; letter-spacing: -.035em; text-transform: uppercase; margin: 18px 0 44px; }
+.spots h2 em { font-style: normal; color: var(--brand); }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.spot { position: relative; height: 440px; border-radius: 22px; overflow: hidden; padding: 30px; display: flex; flex-direction: column; justify-content: flex-end; }
+.spot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(1.15); }
+.spot.pic::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(27,23,20,0) 25%, rgba(27,23,20,.55) 55%, rgba(27,23,20,.92)); }
+.spot > * { position: relative; z-index: 2; }
+.spot .n { position: absolute; top: 26px; left: 30px; font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 22px; letter-spacing: .1em; }
+.spot.pic .n { background: var(--brand); color: var(--ink); padding: 6px 12px; border-radius: 99px; }
+.spot h3 { font-size: 56px; line-height: .92; font-weight: 800; letter-spacing: -.03em; text-transform: uppercase; margin-bottom: 14px; }
+.spot p { font-size: 22px; line-height: 1.38; font-weight: 500; }
+.spot.solid { background: var(--brand); color: var(--ink); }
+.spot.paper { background: var(--paper); color: var(--ink); }
+.spot.paper .n { color: var(--brand-ink); }
+.spot .kind { font-family: "JetBrains Mono", monospace; font-size: 16px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 12px; opacity: .8; }
+.spot .big { position: absolute; right: -14px; top: -40px; font-size: 260px; font-weight: 800; letter-spacing: -.08em; line-height: 1; opacity: .14; }
+
+/* ---------- 04 itinerary ---------- */
+.plan { background: var(--paper); padding: 150px 64px 0; }
+.plan .tag.top { color: var(--brand-ink); }
+.plan h2 { font-size: 140px; line-height: .84; font-weight: 800; letter-spacing: -.04em; text-transform: uppercase; margin: 16px 0 40px; }
+.plan h2 em { font-style: normal; color: var(--brand); }
+.days { list-style: none; border-top: 4px solid var(--ink); }
+.days li { display: grid; grid-template-columns: 176px 1fr; gap: 28px; padding: 26px 0 24px; border-bottom: 2px solid var(--ink); align-items: start; }
+.days .d { font-size: 140px; font-weight: 800; letter-spacing: -.05em; line-height: .74; color: var(--brand); }
+.days h3 { font-size: 46px; line-height: 1; font-weight: 800; letter-spacing: -.035em; text-transform: uppercase; }
+.days .where { font-family: "JetBrains Mono", monospace; font-size: 17px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--brand-ink); margin: 8px 0 8px; }
+.days p { font-size: 23px; line-height: 1.38; color: #3A332E; }
+.plan .foot { position: absolute; left: 0; right: 0; bottom: 0; height: 84px; background: var(--ink); color: var(--paper); display: flex; align-items: center; justify-content: space-between; padding: 0 64px; }
+.plan .foot .tag { font-size: 18px; }
+.plan .foot .tag b { color: var(--brand); font-weight: 700; }
+
+/* ---------- 05 the deal ---------- */
+.deal { background: var(--paper); }
+.deal .top { position: absolute; left: 0; right: 0; top: 0; height: 560px; background: var(--brand); padding: 150px 64px 0; color: var(--ink); }
+.deal .top .tag { color: var(--ink); }
+.deal .price { font-size: 158px; font-weight: 800; letter-spacing: -.045em; line-height: .84; margin-top: 26px; }
+.deal .price small { font-size: 54px; letter-spacing: -.02em; margin-right: 12px; vertical-align: 78px; }
+.deal .per { font-size: 36px; font-weight: 600; margin-top: 18px; }
+.deal .per span { color: var(--paper); }
+.deal .sticker { right: 64px; top: 120px; background: var(--ink); color: var(--paper); box-shadow: 0 0 0 6px var(--brand); transform: rotate(10deg); width: 200px; height: 200px; }
+.deal .sticker b { font-size: 70px; color: var(--brand); }
+.deal .body { position: absolute; top: 620px; left: 64px; right: 64px; }
+.deal h3 { font-size: 46px; font-weight: 800; letter-spacing: -.035em; text-transform: uppercase; line-height: 1; margin-bottom: 22px; display: flex; align-items: baseline; gap: 18px; }
+.deal h3 .tag { font-size: 17px; color: var(--brand-ink); }
+.inc { list-style: none; display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; border-top: 3px solid var(--ink); }
+.inc li { font-size: 26px; font-weight: 600; line-height: 1.25; padding: 21px 0 21px 40px; border-bottom: 1.5px solid var(--line); position: relative; }
+.inc li::before { content: ""; position: absolute; left: 0; top: 27px; width: 20px; height: 20px; border-radius: 50%; background: var(--brand); }
+.inc li small { display: block; font-weight: 500; font-size: 18px; color: var(--muted); margin-top: 3px; }
+.exc { position: absolute; left: 64px; right: 64px; bottom: 64px; padding: 22px 26px; background: var(--ink); color: var(--paper); border-radius: 18px; display: grid; grid-template-columns: 170px 1fr; gap: 20px; align-items: start; }
+.exc .tag { color: var(--brand); font-size: 17px; padding-top: 4px; }
+.exc p { font-size: 21px; line-height: 1.45; color: #E6DED7; }
+
+/* ---------- 06 closing ---------- */
+.close { background: var(--ink); }
+.close .photo { filter: saturate(1.15) contrast(1.05); }
+.close .shade { position: absolute; inset: 0; z-index: 2; background: linear-gradient(180deg, rgba(27,23,20,.6) 0%, rgba(27,23,20,0) 30%, rgba(27,23,20,0) 45%, rgba(27,23,20,.55) 70%); }
+.close .tag { color: var(--paper); }
+.close h2 { position: absolute; z-index: 5; left: 56px; right: 56px; top: 170px; font-size: 158px; line-height: .84; font-weight: 800; letter-spacing: -.04em; text-transform: uppercase; color: var(--paper); }
+.close h2 em { font-style: normal; color: var(--brand); }
+.close .card { position: absolute; z-index: 5; left: 64px; right: 64px; bottom: 64px; background: var(--brand); color: var(--ink); border-radius: 26px; padding: 40px 44px; }
+.close .card .tag { color: var(--ink); }
+.close .card .lead { font-size: 40px; line-height: 1.15; font-weight: 800; letter-spacing: -.02em; margin: 14px 0 30px; }
+.close .rows { display: grid; grid-template-columns: 1fr 1fr 1fr; border-top: 3px solid var(--ink); }
+.close .rows div { padding-top: 18px; }
+.close .rows dt { font-family: "JetBrains Mono", monospace; font-size: 15px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--paper); margin-bottom: 6px; }
+.close .rows dd { margin: 0; font-size: 27px; font-weight: 800; letter-spacing: -.02em; }
+.close .mark { height: 52px; }
+</style></head>
+<body>
+
+<!-- 01 COVER -->
+<section class="page cover grain">
+  <img class="photo" src="img/aerial-lagoon.jpg" alt="">
+  <div class="shade"></div>
+  <div class="bar"><img class="mark paper" src="img/days-wordmark.png" alt="DAYS"><span class="tag pill">Domestic Edit · Sulawesi</span></div>
+  <div class="sticker"><b>4D3N</b><span>LUWUK</span></div>
+  <div class="title">
+    <p class="kicker">Where the wild meets the blue.</p>
+    <h1>Into<br>The Blue<br><span class="hl">Banggai</span></h1>
+  </div>
+  <div class="ticker"><span>Luwuk</span><i>✦</i><span>Banggai</span><i>✦</i><span>Central Sulawesi</span><i>✦</i><span>4D3N</span><i>✦</i><span>Santika Luwuk</span><i>✦</i><span>IDR 19,950,000</span><i>✦</i><span>Luwuk</span><i>✦</i><span>Banggai</span></div>
+</section>
+
+<!-- 02 MANIFESTO -->
+<section class="page manifesto grain">
+  <div class="bar"><img class="mark ink" src="img/days-wordmark.png" alt="DAYS"><span class="tag">02 / The pitch</span></div>
+  <h2>East Sulawesi <em>doesn’t do</em> subtle.</h2>
+  <p class="copy">Water so clear the boat looks like it’s floating on air. Green islands rising straight out of the sea. Waterfalls you hear long before you see them.<br><br>Four days in Luwuk Banggai — the corner of Sulawesi most people haven’t clocked yet.</p>
+  <div class="inset"><img src="img/pulo-dua.jpg" alt="Pulo Dua"><span class="tag">Pulo Dua</span></div>
+  <p class="punch"><span>Clear water.</span><span>Wild islands.</span><span>Good stories.</span></p>
+</section>
+
+<!-- 03 HIGHLIGHTS -->
+<section class="page spots grain">
+  <div class="bar"><img class="mark" src="img/days-wordmark.png" alt="DAYS"><span class="tag" style="color:var(--paper)">03 / The line-up</span></div>
+  <h2>Four places.<br><em>Zero filter.</em></h2>
+  <div class="grid">
+    <div class="spot pic"><img src="img/paisupok.jpg" alt=""><span class="n">01</span><span class="kind">Lagoon · Day 02</span><h3>Paisupok</h3><p>Glass-clear water tucked inside the green. Swim it, float it, slow right down.</p></div>
+    <div class="spot pic"><img src="img/pulo-dua.jpg" alt=""><span class="n">02</span><span class="kind">Island · Day 03</span><h3>Pulo Dua</h3><p>Green hills, deep blue sea. Trek the ridge for the view that makes the whole trip.</p></div>
+    <div class="spot solid"><span class="n">03</span><span class="kind">Waterfalls · Day 01</span><h3>Piala &amp; Laumarang</h3><p>Twin waterfalls deep in the tropical forest — the wild side of Sulawesi, up close.</p></div>
+    <div class="spot paper"><span class="n">04</span><span class="kind">Waterfall · Day 04</span><h3>Kamumu</h3><p>One last waterfall before the flight home. Banggai’s parting shot.</p></div>
+  </div>
+</section>
+
+<!-- 04 ITINERARY -->
+<section class="page plan">
+  <div class="bar"><img class="mark" src="img/days-wordmark.png" alt="DAYS"><span class="tag" style="color:var(--muted)">04 / The run of show</span></div>
+  <h2>Four days,<br><em>no filler.</em></h2>
+  <ol class="days">
+    <li><span class="d">01</span><div><h3>Falls first</h3><p class="where">Luwuk Airport → Piala → Laumarang</p><p>Land, meet our local crew and head straight into the forest. Two waterfalls before you’ve even checked in at Santika Luwuk.</p></div></li>
+    <li><span class="d">02</span><div><h3>Paisupok</h3><p class="where">Paisupok → Paisubatango → Pantai Poganda</p><p>Speedboat out to Paisupok’s crystal water. Swim Paisubatango, then lunch with your feet in the sand at Pantai Poganda.</p></div></li>
+    <li><span class="d">03</span><div><h3>Pulo Dua</h3><p class="where">Harbour → Pulo Dua → Luwuk</p><p>Sail to Pulo Dua, trek up to the viewpoint for the island panorama, then drop below the surface to snorkel.</p></div></li>
+    <li><span class="d">04</span><div><h3>Kamumu &amp; out</h3><p class="where">Kamumu Waterfall → Luwuk Airport</p><p>Check out, one last waterfall at Kamumu, then the airport — salt still in your hair.</p></div></li>
+  </ol>
+  <div class="foot"><span class="tag"><b>3 nights</b> Santika Luwuk</span><span class="tag"><b>3 meals</b> daily</span><span class="tag"><b>Private</b> guide &amp; transport</span></div>
+</section>
+
+<!-- 05 THE DEAL -->
+<section class="page deal">
+  <div class="top">
+    <div class="bar"><img class="mark ink" src="img/days-wordmark.png" alt="DAYS"><span class="tag">05 / The deal</span></div>
+    <span class="tag pill">Into The Blue: Banggai</span>
+    <p class="price"><small>IDR</small>19,950,000</p>
+    <p class="per">per person <span>· 4 days, 3 nights · return flights included</span></p>
+  </div>
+  <div class="body">
+    <h3>What’s covered <span class="tag">All of it, basically</span></h3>
+    <ul class="inc">
+      <li>Return flights</li>
+      <li>3 nights at Santika Luwuk</li>
+      <li>Breakfast, lunch &amp; dinner</li>
+      <li>Private transport throughout</li>
+      <li>Private local guide</li>
+      <li>Speedboat to Paisupok</li>
+      <li>Boat at Paisupok</li>
+      <li>Boat to Pulo Dua</li>
+      <li style="grid-column: 1 / -1">Drone &amp; mirrorless documentation<small>For groups of 8 or more — you’ll come home with the shots, not just the stories.</small></li>
+    </ul>
+    </div>
+  <div class="exc"><span class="tag">Not included</span><p>Personal expenses, extra food &amp; drinks outside the package, tips for guide and crew, and anything not listed above.</p></div>
+</section>
+
+<!-- 06 CLOSING -->
+<section class="page close grain">
+  <img class="photo" src="img/river-boat.jpg" alt="">
+  <div class="shade"></div>
+  <div class="bar"><img class="mark paper" src="img/days-wordmark.png" alt="DAYS"><span class="tag pill">Seats are limited</span></div>
+  <h2>See you<br>in the<br><em>blue.</em></h2>
+  <div class="card">
+    <span class="tag">Into The Blue: Banggai · 4D3N</span>
+    <p class="lead">Slide into our DMs or WhatsApp us. We’ll handle the rest.</p>
+    <dl class="rows">
+      <div><dt>WhatsApp</dt><dd>+62 812-2000-0185</dd></div>
+      <div><dt>Instagram</dt><dd>@talkaboutdays</dd></div>
+      <div><dt>Web</dt><dd>talkaboutdays.com</dd></div>
+    </dl>
+  </div>
+</section>
+
+</body></html>
