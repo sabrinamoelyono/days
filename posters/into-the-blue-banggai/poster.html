@@ -2,15 +2,12 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>DAYS — Into The Blue: Banggai</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Shrikhand&family=Caveat+Brush&family=Inter+Tight:wght@400;500;600;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-/* DAYS 2027 brand profile — Nature collection (nature blue + navy, wave motif),
-   pushed into the loud IG-feed register: photo-led, condensed + script display type,
-   ribbons, doodles, sticker tags. Wordmark top-centre as on every feed post. */
-:root {
-  --navy: #2C2C65; --nature: #9AB4D8; --yellow: #FCE501; --orange: #EC5E30;
-  --cream: #FBF6EE; --lilac: #DFDCE4;
-}
+/* DAYS 2027 brand profile, Nature collection. Restrained: three colours only
+   (navy, nature blue, cream); the photography carries the colour.
+   Type: Instrument Serif for display, Inter Tight for body, JetBrains Mono for labels. */
+:root { --navy: #2C2C65; --nature: #9AB4D8; --cream: #F7F3EC; }
 @page { size: 1080px 1350px; margin: 0; }
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
@@ -19,195 +16,174 @@ h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; }
 
 .page { width: 1080px; height: 1350px; position: relative; overflow: hidden; break-after: page; }
 .page:last-child { break-after: auto; }
-.page::after { /* film grain, as on the feed */
-  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 40; opacity: .2; mix-blend-mode: overlay;
+.page::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 40; opacity: .14; mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
-.photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(1.2) contrast(1.05); }
-.mark { position: absolute; top: 48px; left: 50%; transform: translateX(-50%); height: 40px; z-index: 30; }
-.doodle { position: absolute; z-index: 20; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-
-.anton { font-family: "Anton", sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: .005em; }
-.script { font-family: "Shrikhand", serif; font-weight: 400; }
-.hand { font-family: "Caveat Brush", cursive; }
-.mono { font-family: "JetBrains Mono", monospace; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.mark { position: absolute; top: 56px; left: 50%; transform: translateX(-50%); height: 34px; z-index: 30; }
+.serif { font-family: "Instrument Serif", serif; font-weight: 400; letter-spacing: -.01em; }
+.serif em, em.serif { font-style: italic; }
+.label { font-family: "JetBrains Mono", monospace; font-weight: 500; font-size: 15px; letter-spacing: .18em; text-transform: uppercase; }
+.run { position: absolute; z-index: 30; left: 64px; right: 64px; top: 66px; display: flex; justify-content: space-between; }
+.foot { position: absolute; z-index: 30; left: 64px; right: 64px; bottom: 56px; display: flex; justify-content: space-between; padding-top: 18px; border-top: 1px solid currentColor; }
+.waves { display: block; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
 
 /* ---------- 01 cover ---------- */
-.cover .shade { position: absolute; inset: 0; z-index: 2; background: linear-gradient(180deg, rgba(20,20,60,.45) 0%, rgba(20,20,60,0) 22%, rgba(20,20,60,0) 70%, rgba(20,20,60,.5) 100%); }
-.cover .ribbon { position: absolute; left: -60px; top: 330px; width: 1200px; height: 600px; z-index: 10; overflow: visible; }
-.cover .ribbon text { font-family: "Anton", sans-serif; font-size: 50px; letter-spacing: .02em; fill: var(--navy); }
-.cover h1 { position: absolute; z-index: 15; left: 0; right: 0; top: 190px; text-align: center; color: var(--yellow); font-size: 196px; line-height: 1; transform: rotate(-7deg); text-shadow: 10px 10px 0 var(--navy); }
-.cover .over { position: absolute; z-index: 16; left: 96px; top: 150px; font-size: 62px; color: var(--cream); transform: rotate(-10deg); }
-.cover .sticker { position: absolute; z-index: 16; right: 72px; top: 870px; width: 210px; height: 210px; border-radius: 50%; background: var(--orange); color: var(--cream); display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(12deg); border: 5px dashed var(--cream); outline: 10px solid var(--orange); }
-.cover .sticker b { font-family: "Anton"; font-weight: 400; font-size: 76px; line-height: .9; }
-.cover .sticker span { font-family: "JetBrains Mono"; font-weight: 700; font-size: 15px; letter-spacing: .14em; margin-top: 6px; }
-.strip { position: absolute; z-index: 25; left: 0; right: 0; bottom: 0; height: 78px; display: flex; justify-content: space-between; align-items: center; padding: 0 34px; font-weight: 900; font-size: 26px; letter-spacing: -.005em; text-transform: uppercase; }
-.cover .strip { background: var(--nature); color: var(--navy); }
+.cover { color: var(--cream); }
+.cover .shade { position: absolute; inset: 0; z-index: 2; background: linear-gradient(180deg, rgba(28,28,70,.45) 0%, rgba(28,28,70,0) 20%, rgba(28,28,70,0) 48%, rgba(28,28,70,.82) 100%); }
+.cover .title { position: absolute; z-index: 10; left: 0; right: 0; bottom: 170px; text-align: center; }
+.cover .title em { display: block; font-size: 84px; line-height: 1; margin-bottom: -6px; }
+.cover h1 { font-size: 250px; line-height: .86; letter-spacing: -.02em; }
+.cover .sub { margin-top: 58px; font-size: 26px; font-weight: 400; letter-spacing: .01em; opacity: .92; }
+.cover .foot { border-color: rgba(247,243,236,.55); }
 
-/* ---------- 02 why ---------- */
-.why .shade { position: absolute; inset: 0; z-index: 2; background: linear-gradient(180deg, rgba(20,20,60,.72) 0%, rgba(20,20,60,.15) 36%, rgba(20,20,60,.1) 60%, rgba(20,20,60,.6) 100%); }
-.why h2 { position: absolute; z-index: 15; left: 54px; right: 54px; top: 128px; color: var(--yellow); font-size: 150px; line-height: .92; }
-.why h2 .r { display: block; text-align: right; }
-.why h2 .s { font-family: "Shrikhand"; text-transform: none; font-size: 128px; color: var(--cream); }
-.tagx { position: absolute; z-index: 18; padding: 12px 22px 10px; font-weight: 900; font-size: 30px; line-height: 1.05; text-transform: uppercase; letter-spacing: -.01em; box-shadow: 6px 6px 0 var(--navy); }
-.tagx.o { background: var(--orange); color: var(--cream); }
-.tagx.y { background: var(--yellow); color: var(--navy); }
-.tagx.b { background: var(--nature); color: var(--navy); }
-.why .foot { position: absolute; z-index: 18; left: 54px; right: 54px; bottom: 50px; display: flex; justify-content: space-between; align-items: flex-end; color: var(--cream); }
-.why .foot .mono { font-size: 16px; line-height: 1.5; }
+/* ---------- 02 pitch ---------- */
+.pitch { background: var(--nature); color: var(--navy); }
+.pitch .arch { position: absolute; left: 64px; top: 170px; width: 440px; height: 760px; border-radius: 220px 220px 0 0; overflow: hidden; }
+.pitch .arch img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pitch .cap { position: absolute; left: 64px; top: 950px; }
+.pitch h2 { position: absolute; left: 560px; right: 64px; top: 190px; font-size: 92px; line-height: .98; }
+.pitch .body { position: absolute; left: 560px; right: 64px; top: 680px; font-size: 25px; line-height: 1.5; }
+.pitch .body p + p { margin-top: 18px; }
+.pitch .trio { position: absolute; left: 64px; right: 64px; top: 1040px; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--navy); }
+.pitch .trio div { padding: 26px 24px 0 0; }
+.pitch .trio div + div { padding-left: 24px; border-left: 1px solid rgba(44,44,101,.35); }
+.pitch .trio .serif { font-size: 52px; line-height: 1; display: block; margin-top: 12px; }
 
 /* ---------- 03 line-up ---------- */
-.lineup { background: var(--nature); color: var(--navy); }
-.lineup h2 { position: absolute; left: 0; right: 0; top: 120px; text-align: center; font-size: 168px; line-height: .86; }
-.lineup .sub { position: absolute; left: 0; right: 0; top: 268px; text-align: center; font-size: 62px; color: var(--orange); transform: rotate(-4deg); text-shadow: 4px 4px 0 var(--navy); }
-.pol { position: absolute; z-index: 10; width: 440px; background: var(--cream); padding: 18px 18px 22px; box-shadow: 0 18px 30px rgba(20,20,60,.28); }
-.pol .img { height: 240px; overflow: hidden; position: relative; }
-.pol .img img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(1.2); }
-.pol .img.fill { display: flex; align-items: center; justify-content: center; }
-.pol h3 { font-family: "Anton"; font-weight: 400; text-transform: uppercase; font-size: 50px; line-height: 1; margin: 16px 0 4px; }
-.pol p { font-size: 20px; line-height: 1.32; font-weight: 500; }
-.pol .tape { position: absolute; top: -18px; left: 50%; width: 130px; height: 38px; margin-left: -65px; background: rgba(252,229,1,.85); transform: rotate(-4deg); }
-.pol .n { position: absolute; top: 30px; left: 30px; z-index: 2; background: var(--navy); color: var(--yellow); font-family: "JetBrains Mono"; font-weight: 700; font-size: 16px; letter-spacing: .1em; padding: 6px 11px; }
+.lineup { background: var(--cream); color: var(--navy); }
+.lineup h2 { position: absolute; left: 64px; right: 64px; top: 150px; font-size: 104px; line-height: .95; }
+.grid { position: absolute; left: 64px; right: 64px; top: 330px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px 36px; }
+.spot .img { height: 300px; border-radius: 4px; overflow: hidden; position: relative; }
+.spot .img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.spot .img.tone { background: var(--nature); color: var(--navy); display: flex; align-items: center; justify-content: center; }
+.spot .img.tone.dark { background: var(--navy); color: var(--nature); }
+.spot .img.tone .waves { width: 260px; height: 100px; }
+.spot .meta { display: flex; justify-content: space-between; align-items: baseline; margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--navy); }
+.spot h3 { font-size: 50px; line-height: 1; margin-top: 10px; }
+.spot p { font-size: 20px; line-height: 1.45; margin-top: 8px; color: #4E4E7E; }
 
 /* ---------- 04 itinerary ---------- */
 .plan { background: var(--navy); color: var(--cream); }
-.plan .ttl { position: absolute; left: 60px; right: 60px; top: 118px; }
-.plan .ttl .script { font-size: 120px; color: var(--yellow); line-height: 1; display: inline-block; transform: rotate(-5deg); }
-.plan .ttl .anton { font-size: 124px; line-height: .9; display: inline-block; margin-left: 14px; }
-.days { position: absolute; left: 60px; right: 60px; top: 330px; list-style: none; }
-.days li { display: grid; grid-template-columns: 150px 1fr; gap: 26px; padding: 26px 0 30px; position: relative; }
-.days li + li::before { content: ""; position: absolute; left: 0; right: 0; top: -8px; height: 18px; background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='18'><path d='M0 9 C 20 0, 20 18, 40 9 S 60 0, 80 9' fill='none' stroke='%239AB4D8' stroke-width='3'/></svg>") repeat-x; }
-.days .d { font-family: "Anton"; font-size: 150px; line-height: .78; color: var(--yellow); }
-.days h3 { font-family: "Anton"; font-weight: 400; text-transform: uppercase; font-size: 54px; line-height: 1; }
-.days .where { font-family: "JetBrains Mono"; font-weight: 700; font-size: 16px; letter-spacing: .1em; text-transform: uppercase; color: var(--nature); margin: 8px 0 10px; }
-.days p:last-child { font-size: 23px; line-height: 1.38; color: #E5E2F0; }
-.plan .strip { background: var(--yellow); color: var(--navy); font-size: 22px; }
+.plan h2 { position: absolute; left: 64px; right: 64px; top: 150px; font-size: 104px; line-height: .95; }
+.plan h2 em { color: var(--nature); }
+.days { position: absolute; left: 64px; right: 64px; top: 340px; list-style: none; border-top: 1px solid rgba(247,243,236,.5); }
+.days li { display: grid; grid-template-columns: 170px 1fr; gap: 24px; padding: 30px 0 32px; border-bottom: 1px solid rgba(247,243,236,.25); }
+.days .label { color: var(--nature); padding-top: 14px; }
+.days h3 { font-size: 54px; line-height: 1; }
+.days .where { font-size: 15px; color: var(--nature); margin: 10px 0 10px; padding-top: 0; }
+.days p:last-child { font-size: 22px; line-height: 1.5; color: rgba(247,243,236,.85); }
+.plan .foot { border-color: rgba(247,243,236,.5); color: var(--cream); }
 
 /* ---------- 05 the deal ---------- */
-.deal { background: var(--yellow); color: var(--navy); }
-.deal h2 { position: absolute; left: 0; right: 0; top: 116px; text-align: center; font-size: 210px; line-height: .84; }
-.deal .s { position: absolute; left: 0; right: 0; top: 302px; text-align: center; font-size: 66px; color: var(--orange); transform: rotate(-4deg); text-shadow: 4px 4px 0 var(--navy); }
-.price { position: absolute; left: 60px; right: 60px; top: 432px; background: var(--navy); color: var(--yellow); border-radius: 999px; padding: 26px 50px 22px; display: flex; align-items: baseline; justify-content: center; gap: 18px; }
-.price .anton { font-size: 112px; line-height: 1; }
-.price small { font-family: "JetBrains Mono"; font-weight: 700; font-size: 20px; letter-spacing: .12em; color: var(--cream); }
-.inc { position: absolute; left: 70px; right: 70px; top: 640px; list-style: none; display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; }
-.inc li { font-weight: 800; font-size: 32px; line-height: 1.15; padding: 24px 0 24px 56px; position: relative; letter-spacing: -.01em; }
-.inc li svg { position: absolute; left: 0; top: 20px; width: 40px; height: 40px; }
-.deal .sticker { position: absolute; z-index: 15; right: 64px; top: 1040px; width: 250px; height: 250px; border-radius: 50%; background: var(--orange); color: var(--cream); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; transform: rotate(-10deg); outline: 8px solid var(--navy); outline-offset: -2px; }
-.deal .sticker b { font-family: "Anton"; font-weight: 400; font-size: 40px; line-height: 1; text-transform: uppercase; }
-.deal .sticker span { font-family: "Caveat Brush"; font-size: 32px; line-height: 1; margin-top: 8px; }
-.deal .sticker small { font-family: "JetBrains Mono"; font-weight: 700; font-size: 14px; letter-spacing: .12em; margin-top: 8px; }
-.deal .exc { position: absolute; left: 70px; width: 620px; top: 1130px; font-size: 22px; line-height: 1.45; font-weight: 500; }
-.deal .exc .mono { font-size: 15px; display: block; margin-bottom: 6px; color: var(--orange); }
+.deal { background: var(--nature); color: var(--navy); }
+.deal .head { position: absolute; left: 64px; right: 64px; top: 150px; text-align: center; }
+.deal .head .label { display: block; margin-bottom: 22px; }
+.deal .price { font-size: 168px; line-height: .9; letter-spacing: -.02em; }
+.deal .price small { font-size: 56px; margin-right: 22px; }
+.deal .per { font-size: 26px; margin-top: 18px; }
+.inc { position: absolute; left: 64px; right: 64px; top: 560px; list-style: none; display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; border-top: 1px solid var(--navy); }
+.inc li { font-size: 27px; line-height: 1.25; padding: 22px 0; border-bottom: 1px solid rgba(44,44,101,.3); display: flex; gap: 18px; align-items: baseline; }
+.inc li .label { font-size: 13px; width: 30px; flex: none; }
+.inc li.wide { grid-column: 1 / -1; }
+.inc li small { font-size: 19px; color: #4E4E7E; margin-left: 6px; }
+.deal .exc { position: absolute; left: 64px; right: 64px; top: 1110px; display: grid; grid-template-columns: 220px 1fr; gap: 24px; font-size: 20px; line-height: 1.5; color: #4E4E7E; }
+.deal .exc .label { color: var(--navy); padding-top: 3px; }
 
 /* ---------- 06 closing ---------- */
-.close .shade { position: absolute; inset: 0; z-index: 2; background: linear-gradient(180deg, rgba(20,20,60,.55) 0%, rgba(20,20,60,0) 34%, rgba(20,20,60,0) 50%, rgba(20,20,60,.4) 66%); }
-.close h2 { position: absolute; z-index: 15; left: 0; right: 0; top: 140px; text-align: center; color: var(--yellow); font-size: 150px; line-height: .98; transform: rotate(-6deg); text-shadow: 8px 8px 0 var(--navy); }
-.close .card { position: absolute; z-index: 15; left: 54px; right: 54px; bottom: 54px; background: var(--nature); color: var(--navy); border-radius: 28px; padding: 36px 42px 34px; }
-.close .card .top { display: flex; justify-content: space-between; align-items: baseline; }
-.close .card .anton { font-size: 64px; line-height: 1; }
-.close .card .hand { font-size: 40px; color: var(--navy); }
-.close .rows { display: grid; grid-template-columns: 1.1fr 1fr 1fr; margin-top: 22px; border-top: 3px solid var(--navy); }
-.close .rows div { padding-top: 16px; }
-.close .rows dt { font-family: "JetBrains Mono"; font-weight: 700; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 4px; }
-.close .rows dd { margin: 0; font-weight: 900; font-size: 26px; letter-spacing: -.015em; }
+.close { color: var(--cream); }
+.close .shade { position: absolute; inset: 0; z-index: 2; background: linear-gradient(180deg, rgba(28,28,70,.6) 0%, rgba(28,28,70,0) 30%, rgba(28,28,70,0) 50%, rgba(28,28,70,.88) 100%); }
+.close h2 { position: absolute; z-index: 10; left: 0; right: 0; top: 170px; text-align: center; font-size: 128px; line-height: .95; }
+.close .contact { position: absolute; z-index: 10; left: 64px; right: 64px; bottom: 150px; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid rgba(247,243,236,.6); }
+.close .contact div { padding-top: 20px; }
+.close .contact .label { color: var(--nature); display: block; margin-bottom: 8px; font-size: 14px; }
+.close .contact dd { margin: 0; font-size: 26px; font-weight: 500; }
+.close .tag { position: absolute; z-index: 10; left: 0; right: 0; bottom: 64px; text-align: center; }
 </style></head>
 <body>
-
-<!-- reusable doodles -->
-<svg width="0" height="0" style="position:absolute">
-  <defs>
-    <symbol id="spark" viewBox="0 0 100 100"><path d="M50 4 C 54 34, 62 44, 96 50 C 62 56, 54 66, 50 96 C 46 66, 38 56, 4 50 C 38 44, 46 34, 50 4 Z"/></symbol>
-    <symbol id="star" viewBox="0 0 100 100"><path d="M50 6 L58 40 L94 34 L64 56 L80 90 L50 68 L20 92 L34 56 L6 36 L42 40 Z"/></symbol>
-    <symbol id="waves" viewBox="0 0 240 90"><path d="M2 8 C 60 -4, 100 22, 150 8 S 210 -2, 238 10"/><path d="M2 30 C 60 18, 100 44, 150 30 S 210 20, 238 32"/><path d="M2 52 C 60 40, 100 66, 150 52 S 210 42, 238 54"/><path d="M2 74 C 60 62, 100 88, 150 74 S 210 64, 238 76"/></symbol>
-    <symbol id="fish" viewBox="0 0 120 70"><path d="M8 35 C 30 6, 70 4, 92 35 C 70 66, 30 64, 8 35 Z"/><path d="M92 35 L116 14 L110 35 L116 56 Z"/><circle cx="30" cy="30" r="3"/><path d="M50 22 C 56 30, 56 40, 50 48"/></symbol>
-    <symbol id="falls" viewBox="0 0 200 200"><path d="M6 46 L30 34 L46 44 L64 30"/><path d="M136 30 L156 42 L172 32 L194 46"/><path d="M64 30 C 64 60, 60 70, 54 150"/><path d="M136 30 C 136 60, 140 70, 146 150"/><path d="M80 36 C 84 80, 76 110, 80 146"/><path d="M100 36 C 104 80, 96 110, 100 150"/><path d="M120 36 C 124 80, 116 110, 120 146"/><path d="M40 162 C 60 150, 76 172, 100 160 S 140 150, 162 164"/><circle cx="58" cy="184" r="5"/><circle cx="100" cy="190" r="6"/><circle cx="142" cy="184" r="5"/><path d="M76 176 C 80 170, 86 170, 90 176"/><path d="M112 176 C 116 170, 122 170, 126 176"/></symbol>
-    <symbol id="palm" viewBox="0 0 120 160"><path d="M62 156 C 60 110, 58 80, 64 50"/><path d="M64 50 C 40 30, 18 36, 6 52"/><path d="M64 50 C 50 20, 30 12, 14 16"/><path d="M64 50 C 70 18, 90 8, 108 14"/><path d="M64 50 C 88 34, 108 40, 116 56"/><path d="M64 50 C 64 30, 62 16, 58 4"/></symbol>
-    <symbol id="check" viewBox="0 0 40 40"><path d="M5 22 C 10 26, 13 30, 16 35 C 22 22, 28 12, 37 4"/></symbol>
-  </defs>
-</svg>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="w" viewBox="0 0 240 90"><path d="M2 8 C 60 -4, 100 22, 150 8 S 210 -2, 238 10"/><path d="M2 30 C 60 18, 100 44, 150 30 S 210 20, 238 32"/><path d="M2 52 C 60 40, 100 66, 150 52 S 210 42, 238 54"/><path d="M2 74 C 60 62, 100 88, 150 74 S 210 64, 238 76"/></symbol>
+</defs></svg>
 
 <!-- 01 COVER -->
 <section class="page cover">
   <img class="photo" src="img/aerial-lagoon.jpg" alt="">
   <div class="shade"></div>
   <img class="mark" src="img/days-cream.png" alt="DAYS">
-  <p class="over hand">into the blue,</p>
-  <h1 class="script">Banggai</h1>
-  <svg class="ribbon" viewBox="0 0 1200 600">
-    <path id="rib" d="M-40 360 C 200 180, 420 520, 640 330 S 1000 170, 1260 300" fill="none" stroke="#FCE501" stroke-width="86" stroke-linecap="butt"/>
-    <path d="M-40 360 C 200 180, 420 520, 640 330 S 1000 170, 1260 300" fill="none" stroke="#2C2C65" stroke-width="96" stroke-opacity=".0"/>
-    <text dy="17"><textPath href="#rib" startOffset="0">WHERE THE WILD MEETS THE BLUE ✦ WHERE THE WILD MEETS THE BLUE ✦ WHERE THE WILD</textPath></text>
-  </svg>
-  <svg class="doodle" style="left:900px;top:120px;width:80px;height:80px;fill:#FCE501;stroke:none"><use href="#spark"/></svg>
-  <svg class="doodle" style="left:990px;top:200px;width:44px;height:44px;fill:#FBF6EE;stroke:none"><use href="#spark"/></svg>
-  <svg class="doodle" style="left:84px;top:1010px;width:180px;height:70px;stroke:#FBF6EE;stroke-width:4"><use href="#waves"/></svg>
-  <div class="sticker"><b>4D3N</b><span>IDR 19.95JT</span></div>
-  <div class="strip"><span>Luwuk, Central Sulawesi.</span><span>Nature collection · 2027</span></div>
+  <div class="run label" style="top:70px"><span>Nature collection</span><span>4D · 3N</span></div>
+  <div class="title">
+    <em class="serif">Into the blue</em>
+    <h1 class="serif">Banggai</h1>
+    <p class="sub">Where the wild meets the blue.</p>
+  </div>
+  <div class="foot label"><span>Luwuk, Central Sulawesi</span><span>Santika Luwuk</span><span>IDR 19,950,000</span></div>
 </section>
 
-<!-- 02 WHY -->
-<section class="page why">
-  <img class="photo" src="img/pulo-dua.jpg" alt="">
-  <div class="shade"></div>
-  <img class="mark" src="img/days-cream.png" alt="DAYS">
-  <h2 class="anton">Why Luwuk<span class="r"><span class="s">Banggai?</span></span></h2>
-  <span class="tagx o" style="left:96px;top:540px;transform:rotate(-4deg)">Water so clear<br>boats look like they float</span>
-  <span class="tagx y" style="left:520px;top:690px;transform:rotate(3deg)">Green islands rising<br>straight out of the sea</span>
-  <span class="tagx b" style="left:120px;top:840px;transform:rotate(-2deg)">Waterfalls you hear<br>before you see</span>
-  <span class="tagx o" style="left:430px;top:1000px;transform:rotate(4deg)">And a corner of Sulawesi<br>most people haven’t clocked yet</span>
-  <svg class="doodle" style="left:880px;top:520px;width:120px;height:70px;stroke:#FCE501;stroke-width:4"><use href="#fish"/></svg>
-  <svg class="doodle" style="left:60px;top:430px;width:56px;height:56px;fill:#FCE501;stroke:none"><use href="#spark"/></svg>
-  <div class="foot"><span class="mono">Room to breathe.<br>Ruang untuk menikmati alam.</span><span class="mono">Pulo Dua · Day 03</span></div>
+<!-- 02 PITCH -->
+<section class="page pitch">
+  <img class="mark" src="img/days-navy.png" alt="DAYS">
+  <div class="arch"><img src="img/pulo-dua.jpg" alt="Pulo Dua"></div>
+  <p class="cap label">Pulo Dua · Day 03</p>
+  <h2 class="serif">Water so clear, the boats look like they <em>float.</em></h2>
+  <div class="body">
+    <p>Green islands rising straight out of the sea. Waterfalls you hear long before you see them.</p>
+    <p>Four days in Luwuk Banggai, the corner of Sulawesi most people haven’t clocked yet.</p>
+  </div>
+  <div class="trio">
+    <div><span class="label">01</span><span class="serif">Clear water.</span></div>
+    <div><span class="label">02</span><span class="serif">Wild islands.</span></div>
+    <div><span class="label">03</span><span class="serif">Good <em>stories.</em></span></div>
+  </div>
+  <div class="foot label"><span>Room to breathe</span><span>Ruang untuk menikmati alam</span></div>
 </section>
 
 <!-- 03 LINE-UP -->
 <section class="page lineup">
   <img class="mark" src="img/days-navy.png" alt="DAYS">
-  <h2 class="anton">The line-up</h2>
-  <p class="sub script">four stops, zero filter</p>
-  <div class="pol" style="left:70px;top:400px;transform:rotate(-3deg)"><span class="tape"></span><span class="n">01 · Day 02</span><div class="img"><img src="img/paisupok.jpg" alt=""></div><h3>Paisupok</h3><p>Glass-clear water tucked inside the green. Swim it, float it, slow right down.</p></div>
-  <div class="pol" style="left:566px;top:380px;transform:rotate(3deg)"><span class="tape"></span><span class="n">02 · Day 03</span><div class="img"><img src="img/pulo-dua.jpg" alt=""></div><h3>Pulo Dua</h3><p>Green hills, deep blue sea. Trek the ridge for the view that makes the trip.</p></div>
-  <div class="pol" style="left:90px;top:860px;transform:rotate(2deg)"><span class="tape"></span><span class="n">03 · Day 01</span><div class="img fill" style="background:var(--orange);height:200px"><svg class="doodle" style="position:static;width:170px;height:170px;stroke:#FBF6EE;stroke-width:6"><use href="#falls"/></svg></div><h3>Piala &amp; Laumarang</h3><p>Twin waterfalls deep in the forest. The wild side of Sulawesi, up close.</p></div>
-  <div class="pol" style="left:570px;top:872px;transform:rotate(-2.5deg)"><span class="tape"></span><span class="n">04 · Day 04</span><div class="img fill" style="background:var(--navy);height:200px"><svg class="doodle" style="position:static;width:170px;height:170px;stroke:#FCE501;stroke-width:6"><use href="#falls"/></svg></div><h3>Kamumu</h3><p>One last waterfall before the flight home. Banggai’s parting shot.</p></div>
-  <svg class="doodle" style="left:460px;top:1270px;width:160px;height:60px;stroke:#2C2C65;stroke-width:4"><use href="#waves"/></svg>
-  <svg class="doodle" style="left:56px;top:250px;width:90px;height:120px;stroke:#2C2C65;stroke-width:4"><use href="#palm"/></svg>
+  <h2 class="serif">Four places, <em>one coastline.</em></h2>
+  <div class="grid">
+    <div class="spot"><div class="img"><img src="img/paisupok.jpg" alt=""></div><div class="meta label"><span>01</span><span>Day 02</span></div><h3 class="serif">Paisupok</h3><p>Glass-clear water tucked inside the green. Swim it, float it, slow right down.</p></div>
+    <div class="spot"><div class="img"><img src="img/pulo-dua.jpg" alt=""></div><div class="meta label"><span>02</span><span>Day 03</span></div><h3 class="serif">Pulo Dua</h3><p>Green hills, deep blue sea. Trek the ridge for the view that makes the trip.</p></div>
+    <div class="spot"><div class="img tone" style="height:240px"><svg class="waves"><use href="#w"/></svg></div><div class="meta label"><span>03</span><span>Day 01</span></div><h3 class="serif">Piala &amp; Laumarang</h3><p>Twin waterfalls deep in the forest. The wild side of Sulawesi, up close.</p></div>
+    <div class="spot"><div class="img tone dark" style="height:240px"><svg class="waves"><use href="#w"/></svg></div><div class="meta label"><span>04</span><span>Day 04</span></div><h3 class="serif">Kamumu</h3><p>One last waterfall before the flight home. Banggai’s parting shot.</p></div>
+  </div>
 </section>
 
 <!-- 04 ITINERARY -->
 <section class="page plan">
-  <img class="mark" src="img/days-yellow.png" alt="DAYS">
-  <div class="ttl"><span class="script">4 days</span><span class="anton">in the blue</span></div>
+  <img class="mark" src="img/days-cream.png" alt="DAYS">
+  <h2 class="serif">Four days, <em>no filler.</em></h2>
   <ol class="days">
-    <li><span class="d">01</span><div><h3>Falls first</h3><p class="where">Luwuk Airport → Piala → Laumarang</p><p>Land, meet our local crew and head straight into the forest. Two waterfalls before check-in at Santika Luwuk.</p></div></li>
-    <li><span class="d">02</span><div><h3>Paisupok</h3><p class="where">Paisupok → Paisubatango → Pantai Poganda</p><p>Speedboat out to Paisupok’s crystal water. Swim Paisubatango, then lunch with your feet in the sand at Pantai Poganda.</p></div></li>
-    <li><span class="d">03</span><div><h3>Pulo Dua</h3><p class="where">Harbour → Pulo Dua → Luwuk</p><p>Sail to Pulo Dua, trek up to the viewpoint for the island panorama, then drop below the surface to snorkel.</p></div></li>
-    <li><span class="d">04</span><div><h3>Kamumu &amp; home</h3><p class="where">Kamumu Waterfall → Luwuk Airport</p><p>Check out, one last waterfall at Kamumu, then the airport. Salt still in your hair.</p></div></li>
+    <li><span class="label">Day 01</span><div><h3 class="serif">Falls first</h3><p class="label where">Luwuk Airport → Piala → Laumarang</p><p>Land, meet our local crew and head straight into the forest. Two waterfalls before check-in at Santika Luwuk.</p></div></li>
+    <li><span class="label">Day 02</span><div><h3 class="serif">Paisupok</h3><p class="label where">Paisupok → Paisubatango → Pantai Poganda</p><p>Speedboat out to Paisupok’s crystal water. Swim Paisubatango, then lunch with your feet in the sand at Pantai Poganda.</p></div></li>
+    <li><span class="label">Day 03</span><div><h3 class="serif">Pulo Dua</h3><p class="label where">Harbour → Pulo Dua → Luwuk</p><p>Sail to Pulo Dua, trek up to the viewpoint for the island panorama, then drop below the surface to snorkel.</p></div></li>
+    <li><span class="label">Day 04</span><div><h3 class="serif">Kamumu &amp; home</h3><p class="label where">Kamumu Waterfall → Luwuk Airport</p><p>Check out, one last waterfall at Kamumu, then the airport. Salt still in your hair.</p></div></li>
   </ol>
-  <svg class="doodle" style="left:930px;top:44px;width:70px;height:70px;fill:#FCE501;stroke:none"><use href="#star"/></svg>
-  <div class="strip"><span>3 nights · Santika Luwuk</span><span>3 meals a day</span><span>Private guide &amp; transport</span></div>
+  <div class="foot label"><span>3 nights · Santika Luwuk</span><span>All meals</span><span>Private guide &amp; transport</span></div>
 </section>
 
 <!-- 05 THE DEAL -->
 <section class="page deal">
   <img class="mark" src="img/days-navy.png" alt="DAYS">
-  <h2 class="anton">All in.</h2>
-  <p class="s script">what’s included?</p>
-  <div class="price"><span class="anton">IDR 19,950,000</span><small>/ PERSON</small></div>
+  <div class="head">
+    <span class="label">Into the blue · Banggai · 4D3N</span>
+    <p class="price serif"><small>IDR</small>19,950,000</p>
+    <p class="per">per person, return flights included</p>
+  </div>
   <ul class="inc">
-    <li><svg class="doodle" style="stroke:#EC5E30;stroke-width:5"><use href="#check"/></svg>Return flights</li>
-    <li><svg class="doodle" style="stroke:#EC5E30;stroke-width:5"><use href="#check"/></svg>3 nights, Santika Luwuk</li>
-    <li><svg class="doodle" style="stroke:#EC5E30;stroke-width:5"><use href="#check"/></svg>Breakfast, lunch &amp; dinner</li>
-    <li><svg class="doodle" style="stroke:#EC5E30;stroke-width:5"><use href="#check"/></svg>Private transport</li>
-    <li><svg class="doodle" style="stroke:#EC5E30;stroke-width:5"><use href="#check"/></svg>Private local guide</li>
-    <li><svg class="doodle" style="stroke:#EC5E30;stroke-width:5"><use href="#check"/></svg>Speedboat to Paisupok</li>
-    <li><svg class="doodle" style="stroke:#EC5E30;stroke-width:5"><use href="#check"/></svg>Boat at Paisupok</li>
-    <li><svg class="doodle" style="stroke:#EC5E30;stroke-width:5"><use href="#check"/></svg>Boat to Pulo Dua</li>
+    <li><span class="label">01</span>Return flights</li>
+    <li><span class="label">02</span>3 nights at Santika Luwuk</li>
+    <li><span class="label">03</span>Breakfast, lunch &amp; dinner</li>
+    <li><span class="label">04</span>Private transport throughout</li>
+    <li><span class="label">05</span>Private local guide</li>
+    <li><span class="label">06</span>Speedboat to Paisupok</li>
+    <li><span class="label">07</span>Boat at Paisupok</li>
+    <li><span class="label">08</span>Boat to Pulo Dua</li>
+    <li class="wide"><span class="label">09</span>Drone &amp; mirrorless documentation<small>for groups of 8 or more</small></li>
   </ul>
-  <div class="sticker"><b>Drone +<br>mirrorless</b><span>we shoot, you swim</span><small>MIN. 8 PAX</small></div>
-  <p class="exc"><span class="mono">Not included</span>Personal expenses, extra food &amp; drinks outside the package, tips for guide and crew, and anything not listed.</p>
-  <svg class="doodle" style="left:70px;top:150px;width:70px;height:70px;fill:#2C2C65;stroke:none"><use href="#spark"/></svg>
-  <svg class="doodle" style="left:950px;top:250px;width:50px;height:50px;fill:#EC5E30;stroke:none"><use href="#spark"/></svg>
+  <div class="exc"><span class="label">Not included</span><p>Personal expenses, food and drinks outside the package, tips for guide and crew, and anything not listed above.</p></div>
+  <div class="foot label"><span>Limited seats</span><span>talkaboutdays.com</span></div>
 </section>
 
 <!-- 06 CLOSING -->
@@ -215,17 +191,13 @@ h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; }
   <img class="photo" src="img/river-boat.jpg" alt="">
   <div class="shade"></div>
   <img class="mark" src="img/days-cream.png" alt="DAYS">
-  <h2 class="script">See you<br>in the blue</h2>
-  <svg class="doodle" style="left:860px;top:110px;width:90px;height:90px;fill:#FCE501;stroke:none"><use href="#spark"/></svg>
-  <svg class="doodle" style="left:120px;top:470px;width:50px;height:50px;fill:#FBF6EE;stroke:none"><use href="#spark"/></svg>
-  <div class="card">
-    <div class="top"><span class="anton">Seats are limited.</span><span class="hand">slide into our DMs</span></div>
-    <dl class="rows">
-      <div><dt>WhatsApp</dt><dd>+62 812 2000 0185</dd></div>
-      <div><dt>Instagram</dt><dd>@talkaboutdays</dd></div>
-      <div><dt>Email</dt><dd>lets@talkaboutdays.com</dd></div>
-    </dl>
-  </div>
+  <h2 class="serif">See you<br><em>in the blue.</em></h2>
+  <dl class="contact">
+    <div><dt class="label">WhatsApp</dt><dd>+62 812 2000 0185</dd></div>
+    <div><dt class="label">Instagram</dt><dd>@talkaboutdays</dd></div>
+    <div><dt class="label">Email</dt><dd>lets@talkaboutdays.com</dd></div>
+  </dl>
+  <p class="tag label">Into the blue · Banggai · Nature collection 2027</p>
 </section>
 
 </body></html>
