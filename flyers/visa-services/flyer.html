@@ -14,46 +14,43 @@
 html, body { margin: 0; padding: 0; }
 body { background: var(--paper); color: var(--ink); font: 400 10pt/1.5 "Inter Tight", system-ui, sans-serif;
   -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-h1, h2, p, ul { margin: 0; padding: 0; }
+h1, p, ul { margin: 0; padding: 0; }
 .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
 
 .page { width: 210mm; height: 297mm; overflow: hidden; position: relative; display: flex; flex-direction: column; }
 
-.top { display: flex; justify-content: space-between; align-items: center; padding: 13mm 16mm 0; }
-.top img { width: 32mm; display: block; }
+.top { display: flex; justify-content: space-between; align-items: center; padding: 11mm 16mm 0; }
+.top img { width: 30mm; display: block; }
 .eyebrow { font-size: 7.6pt; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 
-.hero { padding: 13mm 16mm 0; }
+.hero { padding: 9mm 16mm 0; }
 .kicker { font-size: 8pt; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--brand-ink); }
-h1 { margin-top: 4mm; font-size: 72pt; line-height: .9; font-weight: 800; letter-spacing: -.04em; }
+h1 { margin-top: 3mm; font-size: 50pt; line-height: .92; font-weight: 800; letter-spacing: -.035em; }
 h1 em { font-style: normal; color: var(--brand); }
-.sub { margin-top: 6mm; font-size: 14pt; line-height: 1.35; color: var(--muted); }
 
-/* services */
-.services { padding: 11mm 16mm 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 10mm; }
-.svc { display: grid; grid-template-columns: 12mm 1fr; align-items: baseline; padding: 4.6mm 0; border-top: 1px solid var(--line); }
-.svc .n { font-family: "JetBrains Mono", monospace; font-size: 10pt; font-weight: 500; color: var(--brand); }
-.svc b { display: block; font-size: 15pt; font-weight: 700; letter-spacing: -.015em; line-height: 1.15; }
-.svc span { display: block; margin-top: 1mm; font-size: 9.6pt; color: var(--muted); }
+/* destinations: the main event */
+.dest { margin-top: 8mm; background: var(--brand); color: #fff; padding: 7mm 16mm 3mm; flex: 1; display: flex; flex-direction: column; }
+.dest .lab { font-size: 7.8pt; letter-spacing: .16em; text-transform: uppercase; opacity: .9; display: flex; justify-content: space-between; }
+.grid { margin-top: 3.5mm; flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr; gap: 0 7mm; }
+.grid div { border-top: 1.5px solid rgba(255,255,255,.5); padding: 2.6mm 0 4mm; display: flex; flex-direction: column; }
+.grid .n { font-family: "JetBrains Mono", monospace; font-size: 8.4pt; font-weight: 500; opacity: .8; }
+.grid b { display: block; margin-top: 2mm; font-size: 23pt; font-weight: 800; letter-spacing: -.025em; line-height: 1; }
+.grid span { display: block; margin-top: 1.8mm; font-size: 9.4pt; opacity: .92; line-height: 1.3; }
 
-/* destinations */
-.band { margin-top: 8mm; background: var(--brand); color: #fff; padding: 7mm 16mm; }
-.band .lab { font-size: 7.6pt; letter-spacing: .16em; text-transform: uppercase; opacity: .85; }
-.band .list { margin-top: 2.5mm; font-size: 19pt; font-weight: 800; letter-spacing: -.02em; line-height: 1.25; }
-.band .list span { white-space: nowrap; }
-.band .list i { font-style: normal; opacity: .55; font-weight: 500; padding: 0 .6mm 0 1.2mm; }
-
-.also { padding: 6mm 16mm 6mm; font-size: 10.5pt; color: var(--muted); flex: 1; }
-.also b { color: var(--ink); font-weight: 600; }
+/* what's included */
+.inc { padding: 6mm 16mm 6.5mm; }
+.inc .lab { font-family: "JetBrains Mono", monospace; font-size: 7.6pt; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.chips { margin-top: 3mm; display: flex; flex-wrap: wrap; gap: 2.4mm; }
+.chips span { font-size: 9.4pt; font-weight: 600; background: var(--tint); color: var(--ink); padding: 1.3mm 3.2mm; border-radius: 10mm; }
 
 /* CTA */
-.cta { background: var(--ink); color: var(--paper); padding: 9mm 16mm 11mm;
+.cta { background: var(--ink); color: var(--paper); padding: 7mm 16mm 10mm;
   display: grid; grid-template-columns: 1fr auto; gap: 10mm; align-items: center; }
 .cta .lab { font-size: 7.6pt; letter-spacing: .16em; text-transform: uppercase; color: #FF8A6B; }
 .cta .big { margin-top: 2.5mm; font-family: "JetBrains Mono", monospace; font-weight: 500; font-size: 26pt; letter-spacing: -.01em; line-height: 1; }
 .cta .lines { margin-top: 4mm; font-family: "JetBrains Mono", monospace; font-size: 8.6pt; color: #D9D1CA; }
 .qr { background: var(--paper); padding: 2.6mm; border-radius: 1.6mm; text-align: center; }
-.qr img { width: 27mm; height: 27mm; display: block; }
+.qr img { width: 24mm; height: 24mm; display: block; }
 .qr div { margin-top: 1.8mm; font-family: "JetBrains Mono", monospace; font-size: 6.6pt; letter-spacing: .1em; text-transform: uppercase; color: var(--ink); }
 .legal { position: absolute; left: 16mm; right: 16mm; bottom: 4mm; font-family: "JetBrains Mono", monospace; font-size: 6pt;
   letter-spacing: .06em; color: #8E857E; display: flex; justify-content: space-between; }
@@ -69,24 +66,30 @@ h1 em { font-style: normal; color: var(--brand); }
   <div class="hero">
     <div class="kicker mono">Visa services</div>
     <h1>Your visa,<br><em>handled.</em></h1>
-    <p class="sub">From the first checklist to your passport back in hand.</p>
   </div>
 
-  <div class="services">
-    <div class="svc"><span class="n">01</span><div><b>Visa application</b><span>Forms filled and checked for you</span></div></div>
-    <div class="svc"><span class="n">02</span><div><b>Document checklist</b><span>Tailored to your job and trip</span></div></div>
-    <div class="svc"><span class="n">03</span><div><b>Appointment booking</b><span>Biometrics slots at the visa centre</span></div></div>
-    <div class="svc"><span class="n">04</span><div><b>Flight &amp; hotel bookings</b><span>For your application and your trip</span></div></div>
-    <div class="svc"><span class="n">05</span><div><b>Itinerary &amp; cover letter</b><span>Written and formatted for you</span></div></div>
-    <div class="svc"><span class="n">06</span><div><b>Interview prep</b><span>Briefed before you walk in</span></div></div>
+  <div class="dest">
+    <div class="lab mono"><span>Where we can get you</span><span>9 visas</span></div>
+    <div class="grid">
+      <div><span class="n">01</span><b>Schengen</b><span>One visa, most of Europe</span></div>
+      <div><span class="n">02</span><b>Schengen Seamen</b><span>Visa Pelaut, for ship crew</span></div>
+      <div><span class="n">03</span><b>United Kingdom</b></div>
+      <div><span class="n">04</span><b>USA</b></div>
+      <div><span class="n">05</span><b>Australia</b></div>
+      <div><span class="n">06</span><b>New Zealand</b></div>
+      <div><span class="n">07</span><b>China</b></div>
+      <div><span class="n">08</span><b>Korea</b></div>
+      <div><span class="n">09</span><b>Japan</b></div>
+    </div>
   </div>
 
-  <div class="band">
-    <div class="lab mono">Destinations</div>
-    <div class="list">Schengen<i>/</i> UK<i>/</i> USA<i>/</i> Japan<i>/</i> Korea<i>/</i> Australia<i>/</i> <span>New Zealand</span><i>/</i> Canada<i>/</i> <span>&amp; more</span></div>
+  <div class="inc">
+    <div class="lab">We handle</div>
+    <div class="chips">
+      <span>Application forms</span><span>Document checklist</span><span>Appointment booking</span>
+      <span>Flight &amp; hotel bookings</span><span>Itinerary &amp; cover letter</span><span>Interview prep</span>
+    </div>
   </div>
-
-  <p class="also"><b>Also by DAYS:</b> festival trips, F1 &amp; sport weekends, flights and stays.</p>
 
   <div class="cta">
     <div>
