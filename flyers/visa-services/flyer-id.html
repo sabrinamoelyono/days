@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<title>DAYS — Layanan visa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* DAYS brand tokens — see DESIGN.md */
+:root {
+  --brand: #EC5B39; --brand-ink: #C9431F; --ink: #1B1714; --paper: #FBF8F5;
+  --muted: #6E655E; --line: #E8E0D8; --tint: #FDEEE9;
+}
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { background: var(--paper); color: var(--ink); font: 400 10pt/1.5 "Inter Tight", system-ui, sans-serif;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+h1, p, ul { margin: 0; padding: 0; }
+.mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+
+.page { width: 210mm; height: 297mm; overflow: hidden; position: relative; display: flex; flex-direction: column; }
+
+.top { display: flex; justify-content: space-between; align-items: center; padding: 11mm 16mm 0; }
+.top img { width: 30mm; display: block; }
+.eyebrow { font-size: 7.6pt; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+
+.hero { padding: 8mm 16mm 0; }
+.kicker { font-size: 8pt; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--brand-ink); }
+h1 { margin-top: 2.5mm; font-size: 46pt; line-height: .92; font-weight: 800; letter-spacing: -.035em; }
+h1 em { font-style: normal; color: var(--brand); }
+
+/* destinations: the main event */
+.dest { margin-top: 7mm; background: var(--brand); color: #fff; padding: 6mm 16mm 2mm; }
+.dest .lab { font-size: 7.8pt; letter-spacing: .16em; text-transform: uppercase; opacity: .9; display: flex; justify-content: space-between; }
+.grid { margin-top: 3.5mm; flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 7mm; }
+.grid div { border-top: 1.5px solid rgba(255,255,255,.5); padding: 2.4mm 0 4mm; display: flex; flex-direction: column; }
+.grid .n { font-family: "JetBrains Mono", monospace; font-size: 8.4pt; font-weight: 500; opacity: .8; }
+.grid b { display: block; margin-top: 2mm; font-size: 23pt; font-weight: 800; letter-spacing: -.025em; line-height: 1; }
+.grid span { display: block; margin-top: 1.8mm; font-size: 9.4pt; opacity: .92; line-height: 1.3; }
+
+/* trips */
+.trips { padding: 6mm 16mm 0; flex: 1; }
+.sec { font-family: "JetBrains Mono", monospace; font-size: 7.6pt; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.tgrid { margin-top: 3mm; display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; }
+.trip { border: 1.5px solid var(--ink); border-radius: 2mm; padding: 4mm 4.2mm 4.4mm; }
+.trip .t { font-family: "JetBrains Mono", monospace; font-size: 7.2pt; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--brand-ink); }
+.trip b { display: block; margin-top: 1.6mm; font-size: 15pt; font-weight: 800; letter-spacing: -.02em; line-height: 1.08; }
+.trip span { display: block; margin-top: 1.6mm; font-size: 8.8pt; color: var(--muted); line-height: 1.35; }
+
+/* what's included */
+.inc { padding: 0 16mm 6mm; display: flex; align-items: center; gap: 4mm; }
+.inc .lab { white-space: nowrap; font-family: "JetBrains Mono", monospace; font-size: 7.6pt; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 1.8mm; }
+.chips span { font-size: 8.2pt; font-weight: 600; background: var(--tint); color: var(--ink); padding: 1mm 2.6mm; border-radius: 10mm; }
+
+/* CTA */
+.cta { background: var(--ink); color: var(--paper); padding: 7mm 16mm 10mm;
+  display: grid; grid-template-columns: 1fr auto; gap: 10mm; align-items: center; }
+.cta .lab { font-size: 7.6pt; letter-spacing: .16em; text-transform: uppercase; color: #FF8A6B; }
+.cta .big { margin-top: 2.5mm; font-family: "JetBrains Mono", monospace; font-weight: 500; font-size: 26pt; letter-spacing: -.01em; line-height: 1; }
+.cta .lines { margin-top: 4mm; font-family: "JetBrains Mono", monospace; font-size: 8.6pt; color: #D9D1CA; }
+.qr { background: var(--paper); padding: 2.6mm; border-radius: 1.6mm; text-align: center; }
+.qr img { width: 24mm; height: 24mm; display: block; }
+.qr div { margin-top: 1.8mm; font-family: "JetBrains Mono", monospace; font-size: 6.6pt; letter-spacing: .1em; text-transform: uppercase; color: var(--ink); }
+.legal { position: absolute; left: 16mm; right: 16mm; bottom: 4mm; font-family: "JetBrains Mono", monospace; font-size: 6pt;
+  letter-spacing: .06em; color: #8E857E; display: flex; justify-content: space-between; }
+</style></head>
+<body>
+<div class="page">
+
+  <div class="top">
+    <img src="days-wordmark.png" alt="DAYS">
+    <div class="eyebrow mono">Jakarta Selatan</div>
+  </div>
+
+  <div class="hero">
+    <div class="kicker mono">Layanan visa &amp; perjalanan</div>
+    <h1>Urus visa,<br><em>tanpa ribet.</em></h1>
+  </div>
+
+  <div class="dest">
+    <div class="lab mono"><span>Visa yang kami urus</span><span>9 visa</span></div>
+    <div class="grid">
+      <div><span class="n">01</span><b>Schengen</b><span>Satu visa, hampir seluruh Eropa</span></div>
+      <div><span class="n">02</span><b>Schengen Seamen</b><span>Visa Pelaut, untuk awak kapal</span></div>
+      <div><span class="n">03</span><b>Inggris</b></div>
+      <div><span class="n">04</span><b>Amerika</b></div>
+      <div><span class="n">05</span><b>Australia</b></div>
+      <div><span class="n">06</span><b>Selandia Baru</b></div>
+      <div><span class="n">07</span><b>China</b></div>
+      <div><span class="n">08</span><b>Korea Selatan</b></div>
+      <div><span class="n">09</span><b>Jepang</b></div>
+    </div>
+  </div>
+
+  <div class="trips">
+    <div class="sec">Trip bersama DAYS</div>
+    <div class="tgrid">
+      <div class="trip"><div class="t">Private trip</div><b>Eropa &amp; Jepang</b><span>Tanggal dan ritme kamu, dirancang khusus untukmu.</span></div>
+      <div class="trip"><div class="t">Experience trip</div><b>F1 &amp; Australian Open</b><span>Akhir pekan balapan dan Grand Slam, semua beres.</span></div>
+      <div class="trip"><div class="t">Open trip</div><b>Gabung trip DAYS</b><span>Jadwal tetap, teman jalan seru. Tanya trip berikutnya.</span></div>
+    </div>
+  </div>
+
+  <div class="inc">
+    <div class="lab">Bantuan visa</div>
+    <div class="chips">
+      <span>Isi formulir</span><span>Checklist dokumen</span><span>Booking appointment</span>
+      <span>Tiket &amp; hotel</span><span>Latihan interview</span>
+    </div>
+  </div>
+
+  <div class="cta">
+    <div>
+      <div class="lab mono">Chat via WhatsApp</div>
+      <div class="big">+62 812-2000-0495</div>
+      <div class="lines">lets@talkaboutdays.com &nbsp;·&nbsp; talkaboutdays.com</div>
+    </div>
+    <div class="qr"><img src="wa-qr.svg" alt="WhatsApp QR code"><div>Scan untuk chat</div></div>
+  </div>
+  <div class="legal"><span>DAYS by PT Vakansi Media Global</span><span>Jl. Tebet Barat IX No. 2, Jakarta Selatan</span></div>
+</div>
+</body></html>
