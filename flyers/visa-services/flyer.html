@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>DAYS — Visa services</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,800;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* DAYS brand tokens — see DESIGN.md */
 :root {
@@ -14,60 +14,48 @@
 html, body { margin: 0; padding: 0; }
 body { background: var(--paper); color: var(--ink); font: 400 10pt/1.5 "Inter Tight", system-ui, sans-serif;
   -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-h1, h2, h3, p, ol, ul { margin: 0; padding: 0; }
+h1, h2, p, ul { margin: 0; padding: 0; }
 .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
 
 .page { width: 210mm; height: 297mm; overflow: hidden; position: relative; display: flex; flex-direction: column; }
 
-/* top */
-.top { display: flex; justify-content: space-between; align-items: center; padding: 11mm 16mm 0; }
-.top img { width: 30mm; display: block; }
-.eyebrow { font-size: 7.4pt; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); text-align: right; line-height: 1.6; }
+.top { display: flex; justify-content: space-between; align-items: center; padding: 13mm 16mm 0; }
+.top img { width: 32mm; display: block; }
+.eyebrow { font-size: 7.6pt; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 
-/* hero */
-.hero { padding: 7mm 16mm 0; }
-.kicker { display: inline-block; font-size: 7.4pt; font-weight: 500; letter-spacing: .14em; text-transform: uppercase;
-  color: var(--brand-ink); background: var(--tint); padding: 1.4mm 2.6mm; border-radius: 1mm; }
-h1 { margin-top: 4mm; font-size: 46pt; line-height: .95; font-weight: 800; letter-spacing: -.035em; }
+.hero { padding: 13mm 16mm 0; }
+.kicker { font-size: 8pt; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--brand-ink); }
+h1 { margin-top: 4mm; font-size: 72pt; line-height: .9; font-weight: 800; letter-spacing: -.04em; }
 h1 em { font-style: normal; color: var(--brand); }
-.lede { margin-top: 4mm; font-size: 11pt; line-height: 1.45; max-width: 165mm; }
-.id { margin-top: 2mm; font-size: 10pt; font-style: italic; font-weight: 500; color: var(--muted); }
+.sub { margin-top: 6mm; font-size: 14pt; line-height: 1.35; color: var(--muted); }
 
-/* destinations band */
-.band { margin-top: 5.5mm; background: var(--brand); color: #fff; padding: 5mm 16mm 5.5mm; }
-.band .lab { font-size: 7.2pt; letter-spacing: .14em; text-transform: uppercase; opacity: .85; }
-.dest { margin-top: 2.6mm; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.4mm 6mm; }
-.dest div { border-top: 1px solid rgba(255,255,255,.45); padding-top: 1.6mm; }
-.dest b { display: block; font-size: 11.5pt; font-weight: 800; letter-spacing: -.01em; line-height: 1.15; }
-.dest span { display: block; font-size: 7.6pt; line-height: 1.35; opacity: .92; }
+/* services */
+.services { padding: 11mm 16mm 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 10mm; }
+.svc { display: grid; grid-template-columns: 12mm 1fr; align-items: baseline; padding: 4.6mm 0; border-top: 1px solid var(--line); }
+.svc .n { font-family: "JetBrains Mono", monospace; font-size: 10pt; font-weight: 500; color: var(--brand); }
+.svc b { display: block; font-size: 15pt; font-weight: 700; letter-spacing: -.015em; line-height: 1.15; }
+.svc span { display: block; margin-top: 1mm; font-size: 9.6pt; color: var(--muted); }
 
-/* body */
-.body { padding: 5.5mm 16mm 0; flex: 1; display: flex; flex-direction: column; gap: 5mm; }
-h2 { font-size: 7.2pt; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
-  font-family: "JetBrains Mono", monospace; padding-bottom: 2mm; border-bottom: 1px solid var(--line); }
-.steps { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6mm; margin-top: 2.6mm; }
-.steps .n { font-family: "JetBrains Mono", monospace; font-size: 14pt; font-weight: 500; color: var(--brand); line-height: 1; }
-.steps b { display: block; margin-top: 1.4mm; font-size: 10.5pt; font-weight: 700; letter-spacing: -.01em; }
-.steps p { font-size: 8.4pt; color: var(--muted); margin-top: .8mm; line-height: 1.42; }
-.row { display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; }
-.ticks { list-style: none; }
-.ticks li { position: relative; padding: 1.15mm 0 1.15mm 4.6mm; font-size: 8.8pt; border-bottom: 1px solid var(--line); }
-.ticks li::before { content: ""; position: absolute; left: 0; top: 2.75mm; width: 1.8mm; height: 1.8mm; border-radius: 50%; background: var(--brand); }
-.note { margin-top: 3mm; background: var(--tint); border-radius: 1.6mm; padding: 3mm 3.8mm; font-size: 8.4pt; line-height: 1.45; }
-.note b { color: var(--brand-ink); }
+/* destinations */
+.band { margin-top: 8mm; background: var(--brand); color: #fff; padding: 7mm 16mm; }
+.band .lab { font-size: 7.6pt; letter-spacing: .16em; text-transform: uppercase; opacity: .85; }
+.band .list { margin-top: 2.5mm; font-size: 19pt; font-weight: 800; letter-spacing: -.02em; line-height: 1.25; }
+.band .list span { white-space: nowrap; }
+.band .list i { font-style: normal; opacity: .55; font-weight: 500; padding: 0 .6mm 0 1.2mm; }
 
-/* footer CTA */
-.cta { margin-top: 5mm; background: var(--ink); color: var(--paper); padding: 6mm 16mm 8mm;
+.also { padding: 6mm 16mm 6mm; font-size: 10.5pt; color: var(--muted); flex: 1; }
+.also b { color: var(--ink); font-weight: 600; }
+
+/* CTA */
+.cta { background: var(--ink); color: var(--paper); padding: 9mm 16mm 11mm;
   display: grid; grid-template-columns: 1fr auto; gap: 10mm; align-items: center; }
-.cta .lab { font-size: 7.4pt; letter-spacing: .14em; text-transform: uppercase; color: #FF8A6B; }
-.cta .big { margin-top: 2mm; font-size: 22pt; font-weight: 800; letter-spacing: -.02em; line-height: 1; }
-.cta .big span { font-family: "JetBrains Mono", monospace; font-weight: 500; font-size: 22pt; letter-spacing: -.01em; }
-.cta .lines { margin-top: 3mm; font-size: 9pt; line-height: 1.7; color: #D9D1CA; }
-.cta .lines .mono { font-size: 8.4pt; }
-.qr { background: var(--paper); padding: 2.4mm; border-radius: 1.6mm; text-align: center; }
-.qr img { width: 24mm; height: 24mm; display: block; }
+.cta .lab { font-size: 7.6pt; letter-spacing: .16em; text-transform: uppercase; color: #FF8A6B; }
+.cta .big { margin-top: 2.5mm; font-family: "JetBrains Mono", monospace; font-weight: 500; font-size: 26pt; letter-spacing: -.01em; line-height: 1; }
+.cta .lines { margin-top: 4mm; font-family: "JetBrains Mono", monospace; font-size: 8.6pt; color: #D9D1CA; }
+.qr { background: var(--paper); padding: 2.6mm; border-radius: 1.6mm; text-align: center; }
+.qr img { width: 27mm; height: 27mm; display: block; }
 .qr div { margin-top: 1.8mm; font-family: "JetBrains Mono", monospace; font-size: 6.6pt; letter-spacing: .1em; text-transform: uppercase; color: var(--ink); }
-.legal { position: absolute; left: 16mm; right: 16mm; bottom: 3.2mm; font-family: "JetBrains Mono", monospace; font-size: 6pt;
+.legal { position: absolute; left: 16mm; right: 16mm; bottom: 4mm; font-family: "JetBrains Mono", monospace; font-size: 6pt;
   letter-spacing: .06em; color: #8E857E; display: flex; justify-content: space-between; }
 </style></head>
 <body>
@@ -75,75 +63,39 @@ h2 { font-size: 7.2pt; font-weight: 500; letter-spacing: .14em; text-transform: 
 
   <div class="top">
     <img src="days-wordmark.png" alt="DAYS">
-    <div class="eyebrow mono">Visa desk<br>Tebet, South Jakarta</div>
+    <div class="eyebrow mono">South Jakarta</div>
   </div>
 
   <div class="hero">
-    <span class="kicker mono">Visa services · for friends &amp; family</span>
-    <h1>Trip booked?<br>Now the <em>visa.</em></h1>
-    <p class="lede">The flights are cheap and the plan is set. The only thing between you and Barcelona is a stack of forms and an appointment slot nobody can find. Hand it to us: we build your file, book your slot and walk you through it, so the next stamp in your passport is the easy part.</p>
-    <p class="id">Urus visa, tanpa ribet.</p>
+    <div class="kicker mono">Visa services</div>
+    <h1>Your visa,<br><em>handled.</em></h1>
+    <p class="sub">From the first checklist to your passport back in hand.</p>
+  </div>
+
+  <div class="services">
+    <div class="svc"><span class="n">01</span><div><b>Visa application</b><span>Forms filled and checked for you</span></div></div>
+    <div class="svc"><span class="n">02</span><div><b>Document checklist</b><span>Tailored to your job and trip</span></div></div>
+    <div class="svc"><span class="n">03</span><div><b>Appointment booking</b><span>Biometrics slots at the visa centre</span></div></div>
+    <div class="svc"><span class="n">04</span><div><b>Flight &amp; hotel bookings</b><span>For your application and your trip</span></div></div>
+    <div class="svc"><span class="n">05</span><div><b>Itinerary &amp; cover letter</b><span>Written and formatted for you</span></div></div>
+    <div class="svc"><span class="n">06</span><div><b>Interview prep</b><span>Briefed before you walk in</span></div></div>
   </div>
 
   <div class="band">
-    <div class="lab mono">Where we can get you</div>
-    <div class="dest">
-      <div><b>Schengen</b><span>France, Spain, Italy, Germany, NL &amp; more</span></div>
-      <div><b>United Kingdom</b><span>Standard visitor visa</span></div>
-      <div><b>United States</b><span>B1/B2 · DS-160 &amp; interview prep</span></div>
-      <div><b>Australia &amp; NZ</b><span>Visitor visas, online lodgement</span></div>
-      <div><b>Japan</b><span>Visa or e-passport waiver</span></div>
-      <div><b>South Korea</b><span>Tourist visa</span></div>
-      <div><b>Canada</b><span>Visitor visa</span></div>
-      <div><b>Somewhere else?</b><span>Ask. We'll tell you straight.</span></div>
-    </div>
+    <div class="lab mono">Destinations</div>
+    <div class="list">Schengen<i>/</i> UK<i>/</i> USA<i>/</i> Japan<i>/</i> Korea<i>/</i> Australia<i>/</i> <span>New Zealand</span><i>/</i> Canada<i>/</i> <span>&amp; more</span></div>
   </div>
 
-  <div class="body">
-    <section>
-      <h2>How it works</h2>
-      <ol class="steps">
-        <li><span class="n">01</span><b>Message us</b><p>Where, when and why you're going. Five minutes on WhatsApp is enough to start.</p></li>
-        <li><span class="n">02</span><b>Get your checklist</b><p>Built for you, whether you're employed, run a business, freelance, study or are retired.</p></li>
-        <li><span class="n">03</span><b>We build the file</b><p>Forms filled, itinerary and cover letter drafted, everything checked twice.</p></li>
-        <li><span class="n">04</span><b>Appointment, sorted</b><p>We book your biometrics slot, brief you before you go in, and track it until your passport is back.</p></li>
-      </ol>
-    </section>
-
-    <div class="row">
-      <section>
-        <h2>Built for</h2>
-        <ul class="ticks">
-          <li>First-timers and big families</li>
-          <li>Festival, F1 and sport weekends</li>
-          <li>Honeymoons and holidays</li>
-          <li>Business trips and conferences</li>
-          <li>Parents visiting kids abroad</li>
-        </ul>
-      </section>
-      <section>
-        <h2>And past the embassy</h2>
-        <ul class="ticks">
-          <li>Flights, stays and itineraries</li>
-          <li>Festival &amp; event trips across Europe</li>
-          <li>F1, tennis and big-match weekends</li>
-        </ul>
-        <p class="note"><b>Start early.</b> Schengen and UK slots disappear in peak season, so give us 6–8 weeks before you fly. We prepare and guide; the final decision is always the embassy's.</p>
-      </section>
-    </div>
-  </div>
+  <p class="also"><b>Also by DAYS:</b> festival trips, F1 &amp; sport weekends, flights and stays.</p>
 
   <div class="cta">
     <div>
-      <div class="lab mono">Chat with us on WhatsApp</div>
-      <div class="big"><span>+62 812-2000-0185</span></div>
-      <div class="lines">
-        <span class="mono">daysforward.id@gmail.com</span> &nbsp;·&nbsp; <span class="mono">talkaboutdays.com</span><br>
-        Jl. Tebet Barat IX No. 2, Tebet, South Jakarta
-      </div>
+      <div class="lab mono">WhatsApp us</div>
+      <div class="big">+62 812-2000-0185</div>
+      <div class="lines">daysforward.id@gmail.com &nbsp;·&nbsp; talkaboutdays.com</div>
     </div>
     <div class="qr"><img src="wa-qr.svg" alt="WhatsApp QR code"><div>Scan to chat</div></div>
   </div>
-  <div class="legal"><span>DAYS by PT Vakansi Media Global</span><span>A culture-driven travel concierge</span></div>
+  <div class="legal"><span>DAYS by PT Vakansi Media Global</span><span>Jl. Tebet Barat IX No. 2, South Jakarta</span></div>
 </div>
 </body></html>
