@@ -23,25 +23,34 @@ h1, p, ul { margin: 0; padding: 0; }
 .top img { width: 30mm; display: block; }
 .eyebrow { font-size: 7.6pt; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 
-.hero { padding: 9mm 16mm 0; }
+.hero { padding: 8mm 16mm 0; }
 .kicker { font-size: 8pt; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--brand-ink); }
-h1 { margin-top: 3mm; font-size: 50pt; line-height: .92; font-weight: 800; letter-spacing: -.035em; }
+h1 { margin-top: 2.5mm; font-size: 46pt; line-height: .92; font-weight: 800; letter-spacing: -.035em; }
 h1 em { font-style: normal; color: var(--brand); }
 
 /* destinations: the main event */
-.dest { margin-top: 8mm; background: var(--brand); color: #fff; padding: 7mm 16mm 3mm; flex: 1; display: flex; flex-direction: column; }
+.dest { margin-top: 7mm; background: var(--brand); color: #fff; padding: 6mm 16mm 2mm; }
 .dest .lab { font-size: 7.8pt; letter-spacing: .16em; text-transform: uppercase; opacity: .9; display: flex; justify-content: space-between; }
-.grid { margin-top: 3.5mm; flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr; gap: 0 7mm; }
-.grid div { border-top: 1.5px solid rgba(255,255,255,.5); padding: 2.6mm 0 4mm; display: flex; flex-direction: column; }
+.grid { margin-top: 3.5mm; flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 7mm; }
+.grid div { border-top: 1.5px solid rgba(255,255,255,.5); padding: 2.4mm 0 4mm; display: flex; flex-direction: column; }
 .grid .n { font-family: "JetBrains Mono", monospace; font-size: 8.4pt; font-weight: 500; opacity: .8; }
 .grid b { display: block; margin-top: 2mm; font-size: 23pt; font-weight: 800; letter-spacing: -.025em; line-height: 1; }
 .grid span { display: block; margin-top: 1.8mm; font-size: 9.4pt; opacity: .92; line-height: 1.3; }
 
+/* trips */
+.trips { padding: 6mm 16mm 0; flex: 1; }
+.sec { font-family: "JetBrains Mono", monospace; font-size: 7.6pt; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.tgrid { margin-top: 3mm; display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; }
+.trip { border: 1.5px solid var(--ink); border-radius: 2mm; padding: 4mm 4.2mm 4.4mm; }
+.trip .t { font-family: "JetBrains Mono", monospace; font-size: 7.2pt; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--brand-ink); }
+.trip b { display: block; margin-top: 1.6mm; font-size: 15pt; font-weight: 800; letter-spacing: -.02em; line-height: 1.08; }
+.trip span { display: block; margin-top: 1.6mm; font-size: 8.8pt; color: var(--muted); line-height: 1.35; }
+
 /* what's included */
-.inc { padding: 6mm 16mm 6.5mm; }
-.inc .lab { font-family: "JetBrains Mono", monospace; font-size: 7.6pt; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
-.chips { margin-top: 3mm; display: flex; flex-wrap: wrap; gap: 2.4mm; }
-.chips span { font-size: 9.4pt; font-weight: 600; background: var(--tint); color: var(--ink); padding: 1.3mm 3.2mm; border-radius: 10mm; }
+.inc { padding: 0 16mm 6mm; display: flex; align-items: center; gap: 4mm; }
+.inc .lab { white-space: nowrap; font-family: "JetBrains Mono", monospace; font-size: 7.6pt; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 1.8mm; }
+.chips span { font-size: 8.2pt; font-weight: 600; background: var(--tint); color: var(--ink); padding: 1mm 2.6mm; border-radius: 10mm; }
 
 /* CTA */
 .cta { background: var(--ink); color: var(--paper); padding: 7mm 16mm 10mm;
@@ -64,7 +73,7 @@ h1 em { font-style: normal; color: var(--brand); }
   </div>
 
   <div class="hero">
-    <div class="kicker mono">Visa services</div>
+    <div class="kicker mono">Visa &amp; travel services</div>
     <h1>Your visa,<br><em>handled.</em></h1>
   </div>
 
@@ -83,11 +92,20 @@ h1 em { font-style: normal; color: var(--brand); }
     </div>
   </div>
 
+  <div class="trips">
+    <div class="sec">Trips by DAYS</div>
+    <div class="tgrid">
+      <div class="trip"><div class="t">Private trip</div><b>Europe &amp; Japan</b><span>Your dates, your pace, planned around you.</span></div>
+      <div class="trip"><div class="t">Experience trip</div><b>F1 &amp; Australian Open</b><span>Race weekends and Grand Slam days, sorted.</span></div>
+      <div class="trip"><div class="t">Open trip</div><b>Join a DAYS departure</b><span>Set dates, good company. Ask what's next.</span></div>
+    </div>
+  </div>
+
   <div class="inc">
-    <div class="lab">We handle</div>
+    <div class="lab">Visa help</div>
     <div class="chips">
       <span>Application forms</span><span>Document checklist</span><span>Appointment booking</span>
-      <span>Flight &amp; hotel bookings</span><span>Itinerary &amp; cover letter</span><span>Interview prep</span>
+      <span>Flight &amp; hotel</span><span>Interview prep</span>
     </div>
   </div>
 
