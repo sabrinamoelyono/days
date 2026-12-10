@@ -10,7 +10,8 @@ HERE = Path(__file__).parent
 
 # (time, activity, picks) — picks are (label, names) pairs shown under the activity.
 DAYS = [
-    dict(n="01", date="Wed 30 Dec 2026", name="Intake", theme="light", rows=[
+    dict(n="01", date="Wed 30 Dec 2026", name="Intake", theme="light", photo="bar.jpg", main=6,
+         rx=("Take with", "pre-drinks on MITR Street", "Side effects", "forgetting what day it is"), rows=[
         ("10:00", "Jakarta to Bangkok", []),
         ("13:00", "Airport pick-up", []),
         ("15:00", "Pre-drinks on MITR Street", []),
@@ -19,7 +20,8 @@ DAYS = [
         ("", "Rest &amp; refresh", []),
         ("22:00", "Bar crawl", [("Route", "Find The Locker Room · Tichuca Rooftop Bar")]),
     ]),
-    dict(n="02", date="Thu 31 Dec 2026", name="The countdown", theme="dark", rows=[
+    dict(n="02", date="Thu 31 Dec 2026", name="The countdown", theme="dark", photo="chinatown-clean.jpg", main=6,
+         rx=("Take with", "comfortable shoes", "Side effects", "shopping bags, hugging strangers at midnight"), rows=[
         ("08:00", "Breakfast", []),
         ("09:00", "Song Wat &amp; Talat Noi", [
             ("Bread", "Ega Songwat / Wabi's"),
@@ -35,7 +37,8 @@ DAYS = [
         ("21:00", "New Year's Eve: Fatboy Slim", []),
         ("", "Back to the hotel", []),
     ]),
-    dict(n="03", date="Fri 01 Jan 2027", name="Aftercare", theme="light", rows=[
+    dict(n="03", date="Fri 01 Jan 2027", name="Aftercare", theme="light", photo="windmill.jpg", main=2,
+         rx=("Dosage", "one slow valley day", "Side effects", "too many flower photos"), rows=[
         ("", "Breakfast at the hotel, slow morning", []),
         ("10:00", "Lunch", [("Table", "Phed Mark / Som Tum Pot")]),
         ("11:00", "To Toscana Valley, Khao Yai", []),
@@ -45,7 +48,8 @@ DAYS = [
         ("19:00", "Dinner around Banthat Thong", []),
         ("21:00", "Bar crawl", [("Route", "Don't Open The Fridge · Dry Wave Cocktail · Muin")]),
     ]),
-    dict(n="04", date="Sat 02 Jan 2027", name="Discharge", theme="dark", rows=[
+    dict(n="04", date="Sat 02 Jan 2027", name="Discharge", theme="dark", photo="room.jpg", main=None,
+         rx=("Prognosis", "excellent", "Side effects", "already planning the next one"), rows=[
         ("10:00", "Hotel check-out", []),
         ("11:00", "To the airport", []),
         ("15:00", "Flight to Jakarta", []),
@@ -55,12 +59,24 @@ DAYS = [
 TOTAL = 10
 
 
-def rows_html(rows):
+MAIN_LABEL = {"01": "First session", "02": "The main event", "03": "The cure"}
+
+
+def rows_html(d):
     out = []
-    for t, act, picks in rows:
+    for i, (t, act, picks) in enumerate(d["rows"]):
         p = "".join(f'<div class="pk"><small>{l}</small><span>{v}</span></div>' for l, v in picks)
-        out.append(f'      <div class="row"><b class="t">{t or "·"}</b><div><p>{act}</p>{p}</div></div>')
+        main = i == d["main"]
+        tag = f'<em class="mt">★ {MAIN_LABEL[d["n"]]}</em>' if main else ""
+        out.append(f'      <div class="row{" main" if main else ""}"><b class="t">{t}</b><div>{tag}<p>{act}</p>{p}</div></div>')
     return "\n".join(out)
+
+
+def extras_html(d):
+    a, av, b, bv = d["rx"]
+    stamp = '\n  <div class="dstamp">Discharged<b>Prognosis: excellent</b></div>' if d["n"] == "04" else ""
+    return f'''  <div class="snap"><div style="background-image:url(img/{d["photo"]})"></div></div>
+  <div class="rxtag"><div class="h"><span>Rx · Day {d["n"]}</span><i>℞</i></div><p><small>{a}</small>{av}</p><p><small>{b}</small>{bv}</p></div>{stamp}'''
 
 
 def feed_section(i, d):
@@ -73,8 +89,9 @@ def feed_section(i, d):
   <div class="logo"></div>
   <div class="eyebrow mono">{d["date"]}</div>
   <h2><span class="wide">Day {d["n"]}</span><span class="it">{d["name"]}</span></h2>
+{extras_html(d)}
   <div class="tl">
-{rows_html(d["rows"])}
+{rows_html(d)}
   </div>{cta}
   <div class="chrome bot"><span>Girls Therapy · NYE Bangkok</span><span>{7 + i:02d} / {TOTAL:02d}</span></div>
 </section>'''
@@ -90,8 +107,9 @@ def story_section(i, d):
   <div class="hd"><span>Treatment schedule</span><span>Day {int(d["n"])} of 4</span></div>
   <div class="eb mono">{d["date"]}</div>
   <h2><span class="wide">Day {d["n"]}</span><span class="it">{d["name"]}</span></h2>
+{extras_html(d)}
   <div class="tl">
-{rows_html(d["rows"])}
+{rows_html(d)}
   </div>{cta}
   <div class="ft"><span>Girls Therapy · NYE Bangkok</span><span>{7 + i:02d} / {TOTAL:02d}</span></div>
 </section>'''

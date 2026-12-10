@@ -198,3 +198,26 @@ svg.line path { fill: none; stroke-width: 3; }
 .ds .pk span { font: italic 400 30px/1.25 "Bodoni Moda", serif; font-variation-settings: "opsz" 28; }
 .ds .cta { position: absolute; left: 110px; top: 1720px; font-size: 30px; font-weight: 500; border-bottom: 3px solid currentColor; padding-bottom: 8px; }
 .ds .cta span { margin-left: 14px; }
+
+/* -- day slides: snapshot, Rx tag, timeline line + dots, main event, discharge stamp -- */
+.ds .snap { position: absolute; z-index: 15; right: 110px; top: 250px; width: 470px; height: 360px; background: #fff; padding: 14px 14px 42px; transform: rotate(3.5deg); box-shadow: 0 18px 40px rgba(20,6,15,.35); }
+.ds .snap div { width: 100%; height: 100%; background-size: cover; background-position: center; }
+.ds .snap::before { content: ""; position: absolute; top: -18px; left: 50%; width: 156px; height: 34px; transform: translateX(-50%) rotate(-4deg); background: rgba(241,221,174,.75); }
+.ds .rxtag { position: absolute; z-index: 16; right: 120px; top: 650px; width: 420px; background: var(--butter); color: var(--ink); padding: 20px 24px 22px; transform: rotate(-4deg); box-shadow: 0 14px 30px rgba(20,6,15,.3); border-left: 10px solid var(--accent); }
+.ds .rxtag .h { display: flex; justify-content: space-between; align-items: center; font: 500 17px/1 "DM Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); border-bottom: 2px solid var(--ink); padding-bottom: 10px; margin-bottom: 10px; }
+.ds .rxtag .h i { font: italic 400 40px/.8 "Bodoni Moda", serif; }
+.ds .rxtag p { font: italic 400 30px/1.15 "Bodoni Moda", serif; font-variation-settings: "opsz" 28; padding: 6px 0; }
+.ds .rxtag p small { display: block; font: 500 15px/1.4 "DM Mono", monospace; font-style: normal; letter-spacing: .1em; text-transform: uppercase; opacity: .7; }
+.ds .tl { top: 880px; border-top: none; }
+.ds .tl::before { content: ""; position: absolute; left: 180px; top: 10px; bottom: 10px; border-left: 2px dashed currentColor; opacity: .45; }
+.ds .row { position: relative; grid-template-columns: 150px 1fr; column-gap: 60px; border-bottom: none; padding: 16px 0; }
+.ds .row::before { content: ""; position: absolute; left: 174px; top: 30px; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); }
+.dark.ds .row::before, .red.ds .row::before { background: var(--champ); }
+.ds .row .t { text-align: right; padding-right: 4px; }
+.ds .row.main > div { background: var(--accent); color: var(--butter); padding: 16px 22px 18px; margin: -16px 0; transform: rotate(-.6deg); box-shadow: 0 10px 24px rgba(20,6,15,.25); }
+.ds .row.main::before { width: 24px; height: 24px; left: 169px; top: 25px; background: var(--accent) !important; box-shadow: 0 0 0 5px rgba(215,25,90,.25); }
+.ds .row.main .t { color: var(--accent) !important; }
+.ds .row.main p { font-weight: 600; }
+.ds .mt { display: block; font: 500 17px/1 "DM Mono", monospace; font-style: normal; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 8px; opacity: .9; }
+.ds .dstamp { position: absolute; z-index: 30; left: 820px; top: 1240px; color: var(--accent); background: rgba(255,255,255,.04); border: 5px solid currentColor; border-radius: 14px; padding: 20px 40px 16px; transform: rotate(-9deg); text-align: center; font: 800 110px/1 "Bricolage Grotesque", sans-serif; font-stretch: 80%; text-transform: uppercase; letter-spacing: .04em; color: #FF4F8B; }
+.ds .dstamp b { display: block; font: 500 19px/1 "DM Mono", monospace; letter-spacing: .14em; margin-top: 10px; }
