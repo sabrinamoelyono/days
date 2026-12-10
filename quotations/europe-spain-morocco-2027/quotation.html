@@ -2,319 +2,259 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>DAYS — Spain &amp; Morocco Quotation · Pak Mustofa</title>
+<title>DAYS — Europe Trip Quotation · Pak Mustofa</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,800;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* DAYS brand tokens — see DESIGN.md */
+/* DAYS brand tokens — see DESIGN.md. Layout follows the original quotation; type is sized for easy reading. */
 :root {
   --brand: #EC5B39; --brand-ink: #C9431F; --ink: #1B1714; --paper: #FBF8F5;
-  --surface: #FFFFFF; --muted: #6E655E; --line: #E8E0D8; --tint: #FDEEE9; --body: #3A332E;
+  --muted: #6E655E; --line: #E8E0D8; --tint: #FDEEE9; --body: #2E2824;
 }
 @page { size: A4; margin: 0; }
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
 body {
-  background: var(--paper); color: var(--ink);
-  font: 400 9pt/1.5 "Inter Tight", system-ui, sans-serif;
+  background: #fff; color: var(--ink);
+  font: 400 10.5pt/1.45 "Inter Tight", Arial, sans-serif;
   -webkit-print-color-adjust: exact; print-color-adjust: exact;
 }
-h1, h2, h3, p, ul, dl, dd { margin: 0; }
-.mono, .run, .eyebrow, .facts dt, .num, td.n, th, .code, .foot, .stat .k, .stat .v, .note .code, .group td {
-  font-family: "JetBrains Mono", ui-monospace, monospace;
-}
+h1, h2, p, ul { margin: 0; }
 
-/* ---------- page frame ---------- */
 .page {
   width: 210mm; height: 297mm; overflow: hidden; position: relative;
-  padding: 0 18mm; background: var(--paper);
-  page-break-after: always; break-after: page;
+  padding: 9mm 15mm 0; page-break-after: always; break-after: page;
 }
 .page:last-child { page-break-after: auto; break-after: auto; }
-.run {
-  display: flex; align-items: center; justify-content: space-between;
-  height: 18mm; border-bottom: 1px solid var(--line);
-  font-size: 6.8pt; letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
-}
-.run img { height: 5.2mm; width: auto; }
-.run .pg { color: var(--brand-ink); font-weight: 500; }
-.body { padding-top: 8mm; }
-.foot {
-  position: absolute; left: 18mm; right: 18mm; bottom: 10mm;
-  display: flex; justify-content: space-between; padding-top: 3.5mm; border-top: 1px solid var(--line);
-  font-size: 6.4pt; letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
-}
 
-/* ---------- headings ---------- */
-.eyebrow { font-size: 7pt; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--brand-ink); margin-bottom: 3.5mm; }
-.opener h1 {
-  font-size: 30pt; line-height: 1; font-weight: 800; letter-spacing: -.03em;
-  padding-bottom: 4mm; border-bottom: 2.4pt solid var(--brand); margin-bottom: 3.5mm;
-}
+/* ---------- header ---------- */
+.head { display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 3mm; border-bottom: 2pt solid var(--brand); }
+.logo img { height: 8mm; width: auto; display: block; }
+.logo span { display: block; margin-top: 1.2mm; font-size: 7.5pt; font-weight: 600; letter-spacing: .12em; color: var(--ink); }
+.head .ref { text-align: right; font-size: 9pt; color: var(--muted); line-height: 1.5; }
+.head .ref b { color: var(--brand-ink); font-weight: 700; }
 
-.opener { margin-bottom: 6mm; }
-.opener h1 .amp { color: var(--brand); }
-.lede { font-size: 10.5pt; line-height: 1.5; max-width: 150mm; }
-.sub { font-size: 10pt; color: var(--muted); }
+.title { margin: 4.5mm 0 4mm; }
+.title h1 { font-size: 24pt; font-weight: 800; letter-spacing: -.015em; line-height: 1.1; }
+.title p { margin-top: 1.5mm; font-size: 11.5pt; color: var(--body); }
+
 h2 {
-  display: flex; align-items: baseline; gap: 3mm;
-  font-size: 13pt; font-weight: 800; letter-spacing: -.015em; margin: 0 0 3.5mm;
+  font-size: 12pt; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+  color: var(--brand-ink); margin: 0 0 2mm;
 }
-h2 .num { font-size: 7.4pt; font-weight: 500; color: var(--brand); letter-spacing: .04em; }
-section + section { margin-top: 6mm; }
-
-/* ---------- facts strip ---------- */
-.facts { display: grid; grid-template-columns: 1.1fr 1.3fr .8fr .9fr; margin-top: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.facts div { padding: 3mm 3mm 3.5mm 0; }
-.facts div + div { padding-left: 4mm; border-left: 1px solid var(--line); }
-.facts dt { font-size: 6.4pt; letter-spacing: .14em; text-transform: uppercase; color: var(--brand-ink); margin-bottom: 1.2mm; }
-.facts dd { font-size: 9.6pt; font-weight: 600; line-height: 1.3; }
-
-/* ---------- price summary ---------- */
-.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
-.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 3mm; padding: 4.5mm 5.5mm; }
-.stat .k { font-size: 6.6pt; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-.stat h3 { font-size: 12pt; font-weight: 600; letter-spacing: -.01em; margin: 1mm 0 3mm; }
-.stat .v { font-size: 20pt; font-weight: 500; color: var(--ink); letter-spacing: -.02em; line-height: 1; }
-.stat .v .cur { color: var(--brand); }
-.stat p { margin-top: 3mm; padding-top: 3mm; border-top: 1px solid var(--line); color: var(--body); font-size: 8.4pt; }
-.stat p b { font-weight: 600; color: var(--ink); }
-
-.note {
-  display: flex; gap: 4mm; align-items: flex-start;
-  background: var(--tint); border-left: 2.4pt solid var(--brand); padding: 3.2mm 5mm; margin-top: 4mm;
-  font-size: 8.4pt; color: var(--body);
-}
-.code {
-  display: inline-block; flex: none; font-size: 6.4pt; font-weight: 500; letter-spacing: .12em; text-transform: uppercase;
-  color: #fff; background: var(--brand); border-radius: 1.4mm; padding: 1mm 2mm;
-}
-
-/* ---------- include / exclude lists ---------- */
-.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; }
-.list { list-style: none; padding: 0; border-top: 1px solid var(--line); }
-.list li { display: grid; grid-template-columns: 5mm 1fr auto; gap: 1mm; padding: 1.5mm 0; border-bottom: 1px solid var(--line); font-size: 8.4pt; }
-.list li::before { content: "✓"; color: var(--brand); font-weight: 600; }
-.list.x li::before { content: "—"; color: var(--muted); }
-.list li .n { font-family: "JetBrains Mono", monospace; font-size: 7.6pt; color: var(--brand-ink); font-weight: 500; white-space: nowrap; }
-.list li small { display: block; color: var(--muted); font-size: 7.6pt; }
+section + section { margin-top: 4mm; }
 
 /* ---------- tables ---------- */
-table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); border-radius: 3mm; overflow: hidden; }
-thead th {
-  font-size: 6.2pt; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
-  text-align: left; padding: 2.6mm 3mm; border-bottom: 1px solid var(--ink); background: var(--surface);
+table { width: 100%; border-collapse: collapse; border: 1px solid var(--line); }
+th {
+  background: var(--ink); color: #fff; font-size: 9.5pt; font-weight: 600;
+  padding: 2.2mm 3mm; text-align: center; border-right: 1px solid #3A332E;
 }
-td { padding: 2mm 3mm; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 8.4pt; }
-td.n, th.n { text-align: right; white-space: nowrap; }
-td.n { font-size: 8pt; }
-td.d { font-family: "JetBrains Mono", monospace; font-size: 7.6pt; white-space: nowrap; color: var(--ink); }
-td.d.tbc { color: var(--muted); }
-td.i { font-family: "JetBrains Mono", monospace; font-size: 7.4pt; color: var(--brand); width: 8mm; }
-td .s { display: block; color: var(--muted); font-size: 7.6pt; margin-top: .4mm; }
-td .h { font-weight: 600; }
-tr.group td {
-  background: var(--paper); font-size: 6.4pt; letter-spacing: .14em; text-transform: uppercase; color: var(--brand-ink);
-  font-weight: 500; padding: 2mm 3mm;
-}
-tr.total td { border-bottom: 0; background: var(--ink); color: var(--paper); padding: 3.2mm 3mm; vertical-align: middle; }
-.tt td .s { display: inline; margin: 0 0 0 2mm; }
-.tt td .s::before { content: '· '; }
-.ht td.h { white-space: nowrap; }
-.ht { table-layout: fixed; }
-.ht td, .ht th { padding-left: 2.4mm; padding-right: 2.4mm; }
-.ht td.d { font-size: 7.2pt; }
-.ht td .s { font-size: 7.2pt; }
-tr.total td.l { font-family: "JetBrains Mono", monospace; font-size: 6.8pt; letter-spacing: .14em; text-transform: uppercase; }
-tr.total td.n { font-size: 11pt; font-weight: 500; color: #fff; }
-tr.total td.n .cur { color: var(--brand); }
+th:last-child { border-right: 0; }
+td { padding: 1.7mm 2.6mm; border-top: 1px solid var(--line); border-right: 1px solid var(--line); font-size: 10pt; vertical-align: middle; }
+td:last-child { border-right: 0; }
+tbody tr:nth-child(even) td { background: var(--paper); }
+.c { text-align: center; }
+.r { text-align: right; white-space: nowrap; }
+.b { font-weight: 700; }
+.sm { display: block; font-size: 8.8pt; color: var(--muted); }
+tr.total td { background: var(--tint) !important; border-top: 2pt solid var(--brand); font-weight: 800; font-size: 11pt; padding: 2.6mm; }
 
-.blocks { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5mm; margin-top: 6mm; }
-.block { border-top: 2.4pt solid var(--brand); padding-top: 3mm; font-size: 8.2pt; color: var(--body); }
-.block h3 { font-family: "JetBrains Mono", monospace; font-size: 6.6pt; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); margin-bottom: 2mm; }
-.block ul { padding-left: 3.5mm; }
-.block li + li { margin-top: 1mm; }
+/* hotel table */
+.ht th, .ht td { padding: 1.3mm 2mm; }
 
-.sign {
-  margin-top: 8mm; padding-top: 5mm; border-top: 1px solid var(--line);
-  display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 8mm;
+/* summary table */
+.sum td { padding: 2.4mm 3.5mm; font-size: 10.5pt; }
+.sum td.r { font-size: 13pt; font-weight: 800; }
+
+/* single-column lists as tables, like the original */
+.list td { padding: .7mm 4mm .7mm 9mm; text-indent: -5mm; }
+.list td::before { content: "•"; color: var(--brand); font-weight: 800; margin-right: 3mm; }
+.list.x td::before { color: var(--muted); }
+.list th { text-align: left; padding-left: 4mm; }
+
+.note {
+  margin-top: 3.5mm; padding: 2.4mm 4.5mm; background: var(--tint); border-left: 3pt solid var(--brand);
+  font-size: 10pt; color: var(--body);
 }
-.sign .big { font-size: 14pt; font-weight: 500; letter-spacing: -.01em; line-height: 1.35; max-width: 115mm; }
-.sign .contact { font-family: "JetBrains Mono", monospace; font-size: 7pt; line-height: 1.7; color: var(--muted); text-align: right; }
-.sign .contact b { color: var(--brand-ink); font-weight: 500; }
+.note b { color: var(--ink); }
+
+/* text blocks (pages 2 and 3) */
+.blk { margin-top: 4.5mm; }
+.blk p, .blk li { font-size: 10pt; color: var(--body); }
+.blk ul { padding-left: 5mm; }
+.blk li + li { margin-top: 1mm; }
+.blk + .blk { margin-top: 3mm; }
+
+/* ---------- footer ---------- */
+.foot {
+  position: absolute; left: 15mm; right: 15mm; bottom: 6mm;
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 3mm; border-top: 1px solid var(--line);
+  font-size: 8.5pt; color: var(--muted);
+}
+.foot b { color: var(--ink); font-weight: 600; }
+.foot .pg { font-weight: 700; color: var(--brand-ink); }
 </style>
 </head>
 <body>
 
-<!-- ================================================================ 01 SUMMARY -->
+<!-- ================================================================ PAGE 1 -->
 <div class="page">
-  <div class="run"><img src="days-wordmark.png" alt="DAYS"><span>Quotation · Pak Mustofa</span><span class="pg">01 / 03</span></div>
-  <div class="body">
-    <div class="opener">
-      <p class="eyebrow">Europe trip quotation · Prepared for Pak Mustofa</p>
-      <h1>Spain <span class="amp">&amp;</span> Morocco</h1>
-      <p class="lede">New Year’s Eve in Barcelona, the long drive south through Madrid, Córdoba and Granada, a ferry across the Strait, then Tangier, Casablanca and Marrakech before a final night back in Barcelona.</p>
-    </div>
-
-    <dl class="facts">
-      <div><dt>Dates</dt><dd>30 Dec 2026 – 11 Jan 2027</dd></div>
-      <div><dt>Route</dt><dd>Barcelona → Andalusia → Morocco → Barcelona</dd></div>
-      <div><dt>Duration</dt><dd>13 days · 12 nights</dd></div>
-      <div><dt>Cities</dt><dd>9 stays</dd></div>
-    </dl>
-
-    <section style="margin-top:6mm">
-      <h2><span class="num">01</span>Price summary</h2>
-      <div class="stats">
-        <div class="stat">
-          <span class="k">Land transport</span>
-          <h3>Coaster van, Spain &amp; Morocco</h3>
-          <div class="v"><span class="cur">€</span>13,750</div>
-          <p>15 service days with driver. Day-by-day breakdown on <b>page 02</b>.</p>
-        </div>
-        <div class="stat">
-          <span class="k">Hotel accommodation</span>
-          <h3>9 city stays</h3>
-          <div class="v"><span class="cur">Rp</span>147,516,000</div>
-          <p>Room allocation and nights on <b>page 03</b>. <b>Breakfast not included.</b></p>
-        </div>
-      </div>
-      <div class="note"><span class="code">Currency</span><span>Transport is quoted in EUR and hotels in IDR. No exchange rate was supplied, so the two totals are shown separately and are not combined.</span></div>
-    </section>
-
-    <section>
-      <div class="cols">
-        <div>
-          <h2><span class="num">02</span>Transport includes</h2>
-          <ul class="list">
-            <li>Coaster van service</li>
-            <li>Service duration as listed per day</li>
-            <li>Indonesian / English-speaking driver in Spain</li>
-            <li>English-speaking driver in Morocco</li>
-            <li>Road tax</li>
-            <li>Driver accommodation &amp; meals</li>
-            <li>Fuel &amp; parking</li>
-          </ul>
-        </div>
-        <div>
-          <h2><span class="num">03</span>Not included</h2>
-          <ul class="list x">
-            <li>Flight tickets</li>
-            <li><span>Passenger meals<small>Hotel breakfast not included</small></span></li>
-            <li><span>Entrance fees, guides, optional tours &amp; attractions</span></li>
-            <li>Itinerary changes during service</li>
-            <li>Travel insurance &amp; personal expenses</li>
-            <li><span>Driver tips</span><span class="n">€30 / hr</span></li>
-            <li><span>Service beyond 10 hrs / day</span><span class="n">€80 / hr</span></li>
-            <li><span>Optional Indonesian-speaking guide, Morocco<small>06–10 Jan 2027 · incl. guide hotel &amp; meals</small></span><span class="n">€1,600</span></li>
-          </ul>
-        </div>
-      </div>
-    </section>
+  <div class="head">
+    <div class="logo"><img src="days-wordmark.png" alt="DAYS"><span>TRAVEL &amp; EXPERIENCE</span></div>
+    <div class="ref"><b>PAK MUSTOFA</b><br>01 / Summary</div>
   </div>
-  <div class="foot"><span>DAYS · PT Vakansi Media Global</span><span>talkaboutdays.com</span></div>
-</div>
 
-<!-- ================================================================ 02 TRANSPORT -->
-<div class="page">
-  <div class="run"><img src="days-wordmark.png" alt="DAYS"><span>Quotation · Pak Mustofa</span><span class="pg">02 / 03</span></div>
-  <div class="body">
-    <div class="opener">
-      <p class="eyebrow">Land transportation</p>
-      <h1>On the road</h1>
-      <p class="sub">Coaster van with driver, day by day. Spain &amp; Morocco.</p>
-    </div>
+  <div class="title">
+    <h1>Europe Trip Quotation</h1>
+    <p>Spain &amp; Morocco &nbsp;|&nbsp; 30 December 2026 – 11 January 2027</p>
+  </div>
 
-    <table class="tt">
-      <thead><tr><th>No.</th><th>Date</th><th>Itinerary / service duration</th><th class="n">Total</th></tr></thead>
+  <section>
+    <h2>Price Summary</h2>
+    <table class="sum">
+      <colgroup><col style="width:30%"><col><col style="width:26%"></colgroup>
+      <thead><tr><th>Component</th><th>Description</th><th>Total</th></tr></thead>
       <tbody>
-        <tr class="group"><td colspan="4">Spain · Barcelona to Andalusia</td></tr>
-        <tr><td class="i">01</td><td class="d">30 Dec 2026</td><td><span class="h">Arrival Barcelona – hotel</span><span class="s">10 hrs</span></td><td class="n">€935</td></tr>
-        <tr><td class="i">02</td><td class="d">31 Dec 2026</td><td><span class="h">Barcelona city tour + New Year</span><span class="s">10 hrs</span></td><td class="n">€1,210</td></tr>
-        <tr><td class="i">03</td><td class="d">01 Jan 2027</td><td><span class="h">Barcelona – Madrid + New Year</span><span class="s">10 hrs</span></td><td class="n">€1,430</td></tr>
-        <tr><td class="i">04</td><td class="d">02 Jan 2027</td><td><span class="h">Madrid city tour</span><span class="s">10 hrs</span></td><td class="n">€1,320</td></tr>
-        <tr><td class="i">05</td><td class="d">03 Jan 2027</td><td><span class="h">Madrid – Córdoba</span><span class="s">10 hrs</span></td><td class="n">€1,100</td></tr>
-        <tr><td class="i">06</td><td class="d">04 Jan 2027</td><td><span class="h">Córdoba – Granada</span><span class="s">10 hrs</span></td><td class="n">€1,100</td></tr>
-        <tr><td class="i">07</td><td class="d">05 Jan 2027</td><td><span class="h">Granada – Seville</span><span class="s">10 hrs</span></td><td class="n">€1,100</td></tr>
-        <tr><td class="i">08</td><td class="d tbc">Not stated</td><td><span class="h">Seville – Tarifa + empty run to Madrid</span><span class="s">1,200 km</span></td><td class="n">€1,402</td></tr>
-        <tr class="group"><td colspan="4">Morocco · Tangier to Marrakech</td></tr>
-        <tr><td class="i">09</td><td class="d">06 Jan 2027</td><td><span class="h">Tangier port – hotel + city tour</span><span class="s">5 hrs</span></td><td class="n">€413</td></tr>
-        <tr><td class="i">10</td><td class="d">07 Jan 2027</td><td><span class="h">Tangier – Casablanca</span><span class="s">10 hrs</span></td><td class="n">€825</td></tr>
-        <tr><td class="i">11</td><td class="d">08 Jan 2027</td><td><span class="h">Casablanca – Marrakech</span><span class="s">10 hrs</span></td><td class="n">€825</td></tr>
-        <tr><td class="i">12</td><td class="d">09 Jan 2027</td><td><span class="h">Marrakech</span><span class="s">10 hrs</span></td><td class="n">€825</td></tr>
-        <tr><td class="i">13</td><td class="d tbc">Not stated</td><td><span class="h">Marrakech – Casablanca airport + empty run to Tangier</span></td><td class="n">€825</td></tr>
-        <tr class="group"><td colspan="4">Return · Barcelona</td></tr>
-        <tr><td class="i">14</td><td class="d">10 Jan 2027</td><td><span class="h">Barcelona airport – hotel</span></td><td class="n">€220</td></tr>
-        <tr><td class="i">15</td><td class="d">11 Jan 2027</td><td><span class="h">Barcelona – departure</span></td><td class="n">€220</td></tr>
-        <tr class="total"><td colspan="3" class="l">Total transport</td><td class="n"><span class="cur">€</span>13,750</td></tr>
+        <tr><td class="b">Land Transport</td><td>Coaster van services in Spain &amp; Morocco<span class="sm">Detailed breakdown on page 2</span></td><td class="r">€13,750</td></tr>
+        <tr><td class="b">Hotel Accommodation</td><td>9 city stays<span class="sm">Room allocation and nights on page 3</span><b>Breakfast not included</b></td><td class="r">Rp147,516,000</td></tr>
       </tbody>
     </table>
+  </section>
 
-    <div class="blocks" style="grid-template-columns:1fr 1.4fr">
-      <div class="block">
-        <h3>Service includes</h3>
-        <p>Coaster van · service duration as listed · Indonesian/English-speaking driver in Spain · English-speaking driver in Morocco · road tax · driver accommodation &amp; meals · fuel &amp; parking.</p>
-      </div>
-      <div class="block">
-        <h3>Exclusions &amp; extra charges</h3>
-        <p>Passenger flights, accommodation and meals · entrance and guide fees · optional tours and attractions · travel insurance · personal expenses · itinerary changes. Driver tips <span class="mono">€30/hr</span> · overtime beyond 10 hrs/day <span class="mono">€80/hr</span>. Optional Indonesian-speaking guide in Morocco (06–10 Jan 2027): <span class="mono">€1,600</span>, incl. guide accommodation and meals.</p>
-      </div>
-    </div>
-  </div>
-  <div class="foot"><span>DAYS · PT Vakansi Media Global</span><span>talkaboutdays.com</span></div>
-</div>
-
-<!-- ================================================================ 03 HOTELS -->
-<div class="page">
-  <div class="run"><img src="days-wordmark.png" alt="DAYS"><span>Quotation · Pak Mustofa</span><span class="pg">03 / 03</span></div>
-  <div class="body">
-    <div class="opener">
-      <p class="eyebrow">Hotel accommodation</p>
-      <h1>Where you stay</h1>
-      <p class="sub">Room and night allocation, Spain &amp; Morocco. All rates in IDR.</p>
-    </div>
-
-    <table class="ht">
-      <colgroup><col style="width:20mm"><col style="width:28mm"><col><col style="width:12mm"><col style="width:13mm"><col style="width:21mm"><col style="width:24mm"></colgroup>
-      <thead><tr><th>City</th><th>Dates</th><th>Hotel</th><th class="n">Rooms</th><th class="n">Nights</th><th class="n">Rate</th><th class="n">Total</th></tr></thead>
+  <section>
+    <h2>Transportation Includes</h2>
+    <table class="list">
+      <thead><tr><th>Included services</th></tr></thead>
       <tbody>
-        <tr><td class="h">Barcelona</td><td class="d">30 Dec – 01 Jan</td><td><span class="h">Mercedes Heritage Apartment</span><span class="s">3 bedroom · near Casa Batlló</span></td><td class="n">1</td><td class="n">2</td><td class="n">17,100,000</td><td class="n">34,200,000</td></tr>
-        <tr><td class="h">Madrid</td><td class="d">01 – 03 Jan</td><td><span class="h">Apartamentos Soho Boutique Gran Vía</span><span class="s">3 rooms · city centre</span></td><td class="n">3</td><td class="n">2</td><td class="n">7,600,000</td><td class="n">45,600,000</td></tr>
-        <tr><td class="h">Córdoba</td><td class="d">03 – 04 Jan</td><td><span class="h">Casa Arcadia</span><span class="s">3 bedroom · near the Mosque of Córdoba</span></td><td class="n">1</td><td class="n">1</td><td class="n">9,006,000</td><td class="n">9,006,000</td></tr>
-        <tr><td class="h">Granada</td><td class="d">04 – 05 Jan</td><td><span class="h">Seda Residence</span><span class="s">3 rooms · city centre, Granada Cathedral area</span></td><td class="n">3</td><td class="n">1</td><td class="n">6,840,000</td><td class="n">20,520,000</td></tr>
-        <tr><td class="h">Seville</td><td class="d">05 – 06 Jan</td><td><span class="h">Only YOU Hotel Sevilla</span><span class="s">3 rooms · city centre</span></td><td class="n">3</td><td class="n">1</td><td class="n">3,382,000</td><td class="n">10,146,000</td></tr>
-        <tr><td class="h">Tangier</td><td class="d">06 – 07 Jan</td><td><span class="h">Hilton Garden Inn Tanger City Center</span><span class="s">3 rooms · city centre</span></td><td class="n">3</td><td class="n">1</td><td class="n">1,824,000</td><td class="n">5,472,000</td></tr>
-        <tr><td class="h">Casablanca</td><td class="d">07 – 08 Jan</td><td><span class="h">The Casa Edition – Bel Azur Sea View</span><span class="s">3 bedroom · Hassan II Mosque</span></td><td class="n">1</td><td class="n">1</td><td class="n">5,700,000</td><td class="n">5,700,000</td></tr>
-        <tr><td class="h">Marrakech</td><td class="d">08 – 10 Jan</td><td><span class="h">Savoy Le Grand Hotel Marrakech</span><span class="s">3 rooms</span></td><td class="n">1</td><td class="n">2</td><td class="n">5,700,000</td><td class="n">11,400,000</td></tr>
-        <tr><td class="h">Barcelona</td><td class="d">10 – 11 Jan</td><td><span class="h">Mercedes Heritage Apartment</span><span class="s">3 bedroom · near Casa Batlló</span></td><td class="n">1</td><td class="n">1</td><td class="n">5,472,000</td><td class="n">5,472,000</td></tr>
-        <tr class="total"><td colspan="5" class="l">Total accommodation</td><td colspan="2" class="n"><span class="cur">Rp</span>147,516,000</td></tr>
+        <tr><td>Coaster van service</td></tr>
+        <tr><td>Service duration as mentioned</td></tr>
+        <tr><td>Indonesian/English-speaking driver in Spain</td></tr>
+        <tr><td>English-speaking driver in Morocco</td></tr>
+        <tr><td>Road tax</td></tr>
+        <tr><td>Driver accommodation</td></tr>
+        <tr><td>Fuel &amp; parking</td></tr>
+        <tr><td>Driver meals</td></tr>
       </tbody>
     </table>
+  </section>
 
-    <div class="blocks">
-      <div class="block">
-        <h3>Hotel notes</h3>
-        <ul>
-          <li>Dates, room quantities and night counts follow the supplied hotel quotation.</li>
-          <li>All rates are room only, without breakfast.</li>
-        </ul>
-      </div>
-      <div class="block">
-        <h3>Includes</h3>
-        <p>Hotel accommodation only.</p>
-      </div>
-      <div class="block">
-        <h3>Excludes</h3>
-        <p>Breakfast · passenger meals · personal expenses · any service not specifically listed in the hotel quotation.</p>
-      </div>
-    </div>
+  <section>
+    <h2>Not Included / Additional Costs</h2>
+    <table class="list x">
+      <thead><tr><th>Excluded services / extra charges</th></tr></thead>
+      <tbody>
+        <tr><td>Flight tickets</td></tr>
+        <tr><td>Passenger accommodation and meals (hotel breakfast not included)</td></tr>
+        <tr><td>Entrance fees, guide fees, optional tours and attraction costs</td></tr>
+        <tr><td>Itinerary changes requested during service</td></tr>
+        <tr><td>Travel insurance and personal expenses</td></tr>
+        <tr><td>Driver tips: <b>€30/hour</b></td></tr>
+        <tr><td>Service beyond 10 hours included per day: <b>€80/hour</b></td></tr>
+        <tr><td>Optional Indonesian-speaking guide in Morocco (06–10 Jan 2027): <b>€1,600</b>, including guide accommodation and meals under the group</td></tr>
+      </tbody>
+    </table>
+  </section>
 
-  <div class="sign">
-    <p class="big">We handle the road, the rooms and the crossing. You get New Year’s Eve in Barcelona and the medina in Marrakech.</p>
-    <p class="contact"><b>DAYS</b><br>daysforward.id@gmail.com<br>+62 812-2000-0185<br>talkaboutdays.com</p>
+  <div class="note"><b>Currency note:</b> Transport is quoted in EUR and hotels in IDR. No exchange rate was provided, so totals are shown separately.</div>
+
+  <div class="foot"><span><b>DAYS Travel &amp; Experience</b> &nbsp;|&nbsp; Europe</span><span class="pg">1</span></div>
+</div>
+
+<!-- ================================================================ PAGE 2 -->
+<div class="page">
+  <div class="head">
+    <div class="logo"><img src="days-wordmark.png" alt="DAYS"><span>TRAVEL &amp; EXPERIENCE</span></div>
+    <div class="ref"><b>PAK MUSTOFA</b><br>02 / Transport</div>
   </div>
+
+  <div class="title">
+    <h1>Land Transportation Details</h1>
+    <p>Coaster van service breakdown &nbsp;|&nbsp; Spain &amp; Morocco</p>
   </div>
-  <div class="foot"><span>DAYS · PT Vakansi Media Global</span><span>Jl. Tebet Barat IX No. 2, South Jakarta 12810</span></div>
+
+  <table>
+    <colgroup><col style="width:7%"><col style="width:22%"><col style="width:14%"><col><col style="width:13%"></colgroup>
+    <thead><tr><th>No.</th><th>Date</th><th>Service</th><th>Itinerary / Service Duration</th><th>Total (€)</th></tr></thead>
+    <tbody>
+      <tr><td class="c">1</td><td class="c">30 Dec 2026</td><td>Coaster van</td><td>Arrival Barcelona – hotel (10h)</td><td class="r">€935</td></tr>
+      <tr><td class="c">2</td><td class="c">31 Dec 2026</td><td>Coaster van</td><td>Barcelona city tour + New Year (10h)</td><td class="r">€1,210</td></tr>
+      <tr><td class="c">3</td><td class="c">01 Jan 2027</td><td>Coaster van</td><td>Barcelona – Madrid + New Year (10h)</td><td class="r">€1,430</td></tr>
+      <tr><td class="c">4</td><td class="c">02 Jan 2027</td><td>Coaster van</td><td>Madrid city tour (10h)</td><td class="r">€1,320</td></tr>
+      <tr><td class="c">5</td><td class="c">03 Jan 2027</td><td>Coaster van</td><td>Madrid – Cordoba (10h)</td><td class="r">€1,100</td></tr>
+      <tr><td class="c">6</td><td class="c">04 Jan 2027</td><td>Coaster van</td><td>Cordoba – Granada (10h)</td><td class="r">€1,100</td></tr>
+      <tr><td class="c">7</td><td class="c">05 Jan 2027</td><td>Coaster van</td><td>Granada – Sevilla (10h)</td><td class="r">€1,100</td></tr>
+      <tr><td class="c">8</td><td class="c">Not separately stated</td><td>Coaster van</td><td>Seville – Tarifa + empty run to Madrid (1,200 km)</td><td class="r">€1,402</td></tr>
+      <tr><td class="c">9</td><td class="c">06 Jan 2027</td><td>Coaster van</td><td>Tangier port – hotel + city tour (5h)</td><td class="r">€413</td></tr>
+      <tr><td class="c">10</td><td class="c">07 Jan 2027</td><td>Coaster van</td><td>Tangier – Casablanca (10h)</td><td class="r">€825</td></tr>
+      <tr><td class="c">11</td><td class="c">08 Jan 2027</td><td>Coaster van</td><td>Casablanca – Marrakech (10h)</td><td class="r">€825</td></tr>
+      <tr><td class="c">12</td><td class="c">09 Jan 2027</td><td>Coaster van</td><td>Marrakech (10h)</td><td class="r">€825</td></tr>
+      <tr><td class="c">13</td><td class="c">Not separately stated</td><td>Coaster van</td><td>Marrakech – Casablanca airport + empty run to Tangier</td><td class="r">€825</td></tr>
+      <tr><td class="c">14</td><td class="c">10 Jan 2027</td><td>Coaster van</td><td>Barcelona airport – hotel</td><td class="r">€220</td></tr>
+      <tr><td class="c">15</td><td class="c">11 Jan 2027</td><td>Coaster van</td><td>Barcelona – departure</td><td class="r">€220</td></tr>
+      <tr class="total"><td colspan="4" class="r">TOTAL TRANSPORT</td><td class="r">€13,750</td></tr>
+    </tbody>
+  </table>
+
+  <div class="blk">
+    <h2>Service Inclusions</h2>
+    <p>Coaster van · Service duration as listed · Indonesian/English-speaking driver in Spain · English-speaking driver in Morocco · Road tax · Driver accommodation · Fuel &amp; parking · Driver meals</p>
+  </div>
+  <div class="blk">
+    <h2>Exclusions &amp; Extra Charges</h2>
+    <p>Passenger flights, accommodation and meals · Entrance / guide fees · Optional tours and attraction costs · Travel insurance · Personal expenses · Itinerary changes · Driver tips <b>€30/hour</b> · Overtime beyond 10 hours/day <b>€80/hour</b>. Optional Indonesian-speaking guide in Morocco (06–10 Jan 2027): <b>€1,600</b> including guide accommodation and meals.</p>
+  </div>
+
+  <div class="foot"><span><b>DAYS Travel &amp; Experience</b> &nbsp;|&nbsp; Europe</span><span class="pg">2</span></div>
+</div>
+
+<!-- ================================================================ PAGE 3 -->
+<div class="page">
+  <div class="head">
+    <div class="logo"><img src="days-wordmark.png" alt="DAYS"><span>TRAVEL &amp; EXPERIENCE</span></div>
+    <div class="ref"><b>PAK MUSTOFA</b><br>03 / Hotels</div>
+  </div>
+
+  <div class="title">
+    <h1>Hotel Accommodation Details</h1>
+    <p>Spain &amp; Morocco &nbsp;|&nbsp; Room and night allocation</p>
+  </div>
+
+  <table class="ht">
+    <colgroup><col style="width:11.5%"><col style="width:13%"><col><col style="width:7.5%"><col style="width:6.5%"><col style="width:11.5%"><col style="width:12%"></colgroup>
+    <thead><tr><th>City</th><th>Dates</th><th>Hotel Information</th><th>Rooms</th><th>Night</th><th>Price (IDR)</th><th>Total (IDR)</th></tr></thead>
+    <tbody>
+      <tr><td class="b">Barcelona</td><td class="c" style="white-space:nowrap">30 Dec – 1 Jan</td><td>Mercedes Heritage Apartment<span class="sm">3 Bedroom – Near Casa Batlló</span></td><td class="c">1</td><td class="c">2</td><td class="r">17,100,000</td><td class="r">34,200,000</td></tr>
+      <tr><td class="b">Madrid</td><td class="c">1 – 3 Jan</td><td>Apartamentos Soho Boutique Gran Via<span class="sm">3 Room – City Center Area</span></td><td class="c">3</td><td class="c">2</td><td class="r">7,600,000</td><td class="r">45,600,000</td></tr>
+      <tr><td class="b">Cordoba</td><td class="c">3 – 4 Jan</td><td>Casa Arcadia<span class="sm">3 Bedroom – Near Mosque of Cordoba</span></td><td class="c">1</td><td class="c">1</td><td class="r">9,006,000</td><td class="r">9,006,000</td></tr>
+      <tr><td class="b">Granada</td><td class="c">4 – 5 Jan</td><td>Seda Residence<span class="sm">3 Room – City Center – Granada Cathedral Area</span></td><td class="c">3</td><td class="c">1</td><td class="r">6,840,000</td><td class="r">20,520,000</td></tr>
+      <tr><td class="b">Seville</td><td class="c">5 – 6 Jan</td><td>Only YOU Hotel Sevilla<span class="sm">3 Room – City Center</span></td><td class="c">3</td><td class="c">1</td><td class="r">3,382,000</td><td class="r">10,146,000</td></tr>
+      <tr><td class="b">Tangier</td><td class="c">6 – 7 Jan</td><td>Hilton Garden Inn Tanger City Center<span class="sm">3 Room – City Center</span></td><td class="c">3</td><td class="c">1</td><td class="r">1,824,000</td><td class="r">5,472,000</td></tr>
+      <tr><td class="b">Casablanca</td><td class="c">7 – 8 Jan</td><td>The Casa Edition – Bel Azur Sea View<span class="sm">3 Bedroom – Hassan II Mosque</span></td><td class="c">1</td><td class="c">1</td><td class="r">5,700,000</td><td class="r">5,700,000</td></tr>
+      <tr><td class="b">Marrakech</td><td class="c">8 – 10 Jan</td><td>Savoy Le Grand Hotel Marrakech<span class="sm">3 Room</span></td><td class="c">1</td><td class="c">2</td><td class="r">5,700,000</td><td class="r">11,400,000</td></tr>
+      <tr><td class="b">Barcelona</td><td class="c">10 – 11 Jan</td><td>Mercedes Heritage Apartment<span class="sm">3 Bedroom – Near Casa Batlló</span></td><td class="c">1</td><td class="c">1</td><td class="r">5,472,000</td><td class="r">5,472,000</td></tr>
+      <tr class="total"><td colspan="6">TOTAL</td><td class="r">147,516,000</td></tr>
+    </tbody>
+  </table>
+
+  <div class="blk">
+    <h2>Hotel Notes</h2>
+    <ul>
+      <li>Hotel dates, room quantities and night counts follow the supplied hotel quotation.</li>
+      <li>All hotel rates are without breakfast.</li>
+    </ul>
+  </div>
+  <div class="blk">
+    <h2>Hotel Includes</h2>
+    <p>Hotel accommodation only. Breakfast is not included.</p>
+  </div>
+  <div class="blk">
+    <h2>Hotel Excludes</h2>
+    <p>Breakfast · Passenger meals · Personal expenses · Other services not specifically listed in the hotel quotation.</p>
+  </div>
+
+  <div class="foot"><span><b>DAYS Travel &amp; Experience</b> &nbsp;|&nbsp; daysforward.id@gmail.com &nbsp;|&nbsp; +62 812-2000-0185</span><span class="pg">3</span></div>
 </div>
 
 </body>
