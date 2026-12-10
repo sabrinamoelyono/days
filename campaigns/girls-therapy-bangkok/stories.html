@@ -145,26 +145,24 @@ body { background: #444; font-family: "DM Sans", sans-serif; }
 .s6 .cta { position: absolute; left: 80px; right: 80px; top: 1490px; display: flex; justify-content: space-between; font: 500 26px/1 "DM Mono", monospace; letter-spacing: .1em; text-transform: uppercase;
   color: var(--blush); border-bottom: 3px solid var(--blush); padding-bottom: 12px; }
 
-/* ---------- 07 · TREATMENT SCHEDULE ---------- */
-.s7 .eb { position: absolute; left: 80px; top: 360px; font-size: 19px; font-weight: 500; color: var(--accent); }
-.s7 h2 { position: absolute; left: 80px; right: 80px; top: 395px; font-size: 84px; line-height: 1; }
-.s7 h2 .it { font-size: 100px; line-height: .7; }
-.s7 .sched { position: absolute; left: 80px; right: 80px; top: 500px; border-top: 3px solid var(--ink); }
-.s7 .day { display: grid; grid-template-columns: 200px 1fr; column-gap: 24px; padding: 24px 0 22px; border-bottom: 1.5px dashed var(--rule); }
-.s7 .dl b { display: block; font: 800 48px/.95 "Bricolage Grotesque", sans-serif; font-stretch: 80%; font-variation-settings: "opsz" 96; text-transform: uppercase; }
-.s7 .dl small { display: block; font: 500 14px/1 "DM Mono", monospace; letter-spacing: .1em; text-transform: uppercase; margin-top: 8px; }
-.s7 .dl em { display: block; font: italic 400 22px/1.1 "Bodoni Moda", serif; color: var(--accent); margin-top: 8px; }
-.s7 .route { font-size: 24px; line-height: 1.4; }
-.s7 .route .sep { font-style: normal; color: var(--accent); margin: 0 3px; }
-.s7 .notes { grid-column: 2; list-style: none; margin-top: 8px; border-left: 2px solid var(--accent); padding-left: 14px; }
-.s7 .notes li { display: inline; font: italic 400 23px/1.3 "Bodoni Moda", serif; font-variation-settings: "opsz" 28; }
-.s7 .notes li + li::before { content: " · "; font-style: normal; color: var(--accent); }
-.s7 .notes li.none { color: #7a5a6c; }
-.s7 .price { position: absolute; left: 80px; right: 80px; top: 1420px; background: var(--accent); color: var(--blush); padding: 16px 28px 18px; display: flex; align-items: flex-end; justify-content: space-between; }
-.s7 .price small { display: block; font: 500 15px/1 "DM Mono", monospace; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 6px; }
-.s7 .price b { font: 800 64px/1 "Bricolage Grotesque", sans-serif; font-stretch: 80%; font-variation-settings: "opsz" 96; }
-.s7 .price em { font: italic 400 32px/1.5 "Bodoni Moda", serif; }
-.s7 .cta { position: absolute; left: 80px; right: 80px; top: 1480px; display: flex; justify-content: space-between; font: 500 26px/1 "DM Mono", monospace; letter-spacing: .1em; text-transform: uppercase; border-bottom: 3px solid var(--ink); padding-bottom: 12px; }
+/* ---------- 07–10 · TREATMENT SCHEDULE (one day per slide) ---------- */
+.ds .eb { position: absolute; left: 80px; top: 370px; font-size: 20px; font-weight: 500; }
+.light.ds .eb { color: var(--accent); }
+.dark.ds .eb { color: var(--champ); }
+.ds h2 { position: absolute; left: 80px; right: 80px; top: 405px; }
+.ds h2 .wide { display: block; font-size: 150px; line-height: .9; }
+.dark.ds h2 .wide { color: var(--champ); }
+.ds h2 .it { display: block; font-size: 84px; line-height: 1.05; color: var(--accent); }
+.dark.ds h2 .it { color: var(--blush); }
+.ds .tl { position: absolute; left: 80px; right: 80px; top: 660px; border-top: 3px solid currentColor; }
+.ds .row { display: grid; grid-template-columns: 130px 1fr; padding: 15px 0 13px; border-bottom: 1.5px dashed var(--rule); }
+.ds .row .t { font: 800 32px/1 "Bricolage Grotesque", sans-serif; font-stretch: 80%; font-variation-settings: "opsz" 96; color: var(--accent); }
+.dark.ds .row .t { color: var(--champ); }
+.ds .row p { font-size: 28px; line-height: 1.15; }
+.ds .pk { display: grid; grid-template-columns: 92px 1fr; align-items: baseline; margin-top: 7px; }
+.ds .pk small { font: 500 13px/1 "DM Mono", monospace; letter-spacing: .1em; text-transform: uppercase; opacity: .75; }
+.ds .pk span { font: italic 400 23px/1.25 "Bodoni Moda", serif; font-variation-settings: "opsz" 28; }
+.ds .cta { position: absolute; left: 80px; right: 80px; top: 1490px; display: flex; justify-content: space-between; font: 500 26px/1 "DM Mono", monospace; letter-spacing: .1em; text-transform: uppercase; border-bottom: 3px solid currentColor; padding-bottom: 12px; }
 </style>
 </head>
 <body>
@@ -189,7 +187,7 @@ body { background: #444; font-family: "DM Sans", sans-serif; }
   </div>
   <div class="badge"><small>Travelling</small><b>30 Dec</b><i>to</i><b>02 Jan</b><small>2026 → 2027</small></div>
   <div class="tag wide">A culinary city by day.<br>An underground scene after dark.</div>
-  <div class="ft"><span>Girls Therapy · NYE Bangkok</span><span>01 / 07</span></div>
+  <div class="ft"><span>Girls Therapy · NYE Bangkok</span><span>01 / 10</span></div>
 </section>
 
 <!-- 02 · SAFE SPACE -->
@@ -200,7 +198,7 @@ body { background: #444; font-family: "DM Sans", sans-serif; }
   <div class="note"><div class="mono">Therapist's note</div><p>Patient expects to start the year well-rested. Results may vary.</p></div>
   <h2>Your <span class="it">safe space</span> is central, design-driven, and close to everything</h2>
   <p class="sub">The kind of room you actually want to come back to at 3am.</p>
-  <div class="ft"><span>Girls Therapy · NYE Bangkok</span><span>02 / 07</span></div>
+  <div class="ft"><span>Girls Therapy · NYE Bangkok</span><span>02 / 10</span></div>
 </section>
 
 <!-- 03 · TREATMENT -->
@@ -217,7 +215,7 @@ body { background: #444; font-family: "DM Sans", sans-serif; }
   </ul>
   <div class="ph bar" style="background-image:url(img/bar.jpg)"></div>
   <div class="ph street" style="background-image:url(img/street.jpg)"></div>
-  <div class="ft"><span>Girls Therapy · NYE Bangkok</span><span>03 / 07</span></div>
+  <div class="ft"><span>Girls Therapy · NYE Bangkok</span><span>03 / 10</span></div>
 </section>
 
 <!-- 04 · TWO SESSIONS -->
@@ -235,15 +233,15 @@ body { background: #444; font-family: "DM Sans", sans-serif; }
     <div class="pics"><div style="background-image:url(img/cocktail.jpg)"></div></div>
     <p><em>Let it all out —</em> the bars, the rooftops, and the one club night worth staying for.</p>
   </div>
-  <div class="ft"><span>Girls Therapy · NYE Bangkok</span><span>04 / 07</span></div>
+  <div class="ft"><span>Girls Therapy · NYE Bangkok</span><span>04 / 10</span></div>
 </section>
 
 <!-- 05 · COOL-DOWN -->
 <section class="st light s5">
   <div class="logo"></div>
-  <div class="hd"><span>Session 04</span><span>Day two</span></div>
-  <div class="eb mono">31 Dec · Toscana Valley, Khao Yai</div>
-  <h2 class="wide">Before the countdown,<span class="it">fresh air</span></h2>
+  <div class="hd"><span>Session 04</span><span>Day three</span></div>
+  <div class="eb mono">1 Jan · Toscana Valley, Khao Yai</div>
+  <h2 class="wide">After the countdown,<span class="it">the cool-down</span></h2>
   <div class="label">
     <div class="top"><span>Rx · Fresh air</span><span class="r">Take as needed</span></div>
     <div class="ph" style="background-image:url(img/windmill.jpg)"></div>
@@ -255,7 +253,7 @@ body { background: #444; font-family: "DM Sans", sans-serif; }
   </div>
   <div class="stamp">Doctor's<b>ORDERS</b>Slow down</div>
   <p class="copy">Rolling hills, fresh air, and a slower pace.<br>The side of Thailand most travellers never get to.</p>
-  <div class="ft"><span>Girls Therapy · NYE Bangkok</span><span>05 / 07</span></div>
+  <div class="ft"><span>Girls Therapy · NYE Bangkok</span><span>05 / 10</span></div>
 </section>
 
 <!-- 06 · FINE PRINT -->
@@ -274,39 +272,79 @@ body { background: #444; font-family: "DM Sans", sans-serif; }
   </ul>
   <div class="price"><div><small>From</small><b>Rp 18,900,000</b></div><em>/ pax</em></div>
   <div class="cta"><span>Book your session</span><span>→</span></div>
-  <div class="ft"><span>Girls Therapy · NYE Bangkok</span><span>06 / 07</span></div>
+  <div class="ft"><span>Girls Therapy · NYE Bangkok</span><span>06 / 10</span></div>
 </section>
 
-<!-- 07 · TREATMENT SCHEDULE -->
-<section class="st light s7">
+<!-- 07 · TREATMENT SCHEDULE · DAY 01 -->
+<section class="st light ds">
   <div class="logo"></div>
-  <div class="hd"><span>Session 06</span><span>Treatment schedule</span></div>
-  <div class="eb mono">30 Dec 2026 — 02 Jan 2027</div>
-  <h2 class="wide">Your treatment <span class="it">schedule</span></h2>
-  <div class="sched">
-    <div class="day">
-      <div class="dl"><b>Day 01</b><small>Wed 30 Dec</small><em>Intake</em></div>
-      <p class="route">Jakarta to Bangkok <i class="sep">→</i> Airport pick-up <i class="sep">→</i> Explore Talat Noi <i class="sep">→</i> Culinary experience <i class="sep">→</i> Dinner <i class="sep">→</i> Hotel check-in <i class="sep">→</i> Bar: Tichuca</p>
-      <ul class="notes"><li>Tam Lao Sor fish bowl, Talat Noi</li><li>Naam 1608 &amp; Teens of Thailand</li></ul>
-    </div>
-    <div class="day">
-      <div class="dl"><b>Day 02</b><small>Thu 31 Dec</small><em>Fresh air, then the countdown</em></div>
-      <p class="route">Breakfast at the hotel <i class="sep">→</i> Toscana Valley, Khao Yai <i class="sep">→</i> Lunch at Toscana Valley <i class="sep">→</i> Hokkaido Flower Park <i class="sep">→</i> Back to Bangkok <i class="sep">→</i> Dinner <i class="sep">→</i> New Year countdown at Aether BKK</p>
-      <ul class="notes"><li>Jeh O Chula</li><li>Thai Suki Yai</li><li>Som Seafood Here Duu</li></ul>
-    </div>
-    <div class="day">
-      <div class="dl"><b>Day 03</b><small>Fri 01 Jan</small><em>Aftercare</em></div>
-      <p class="route">Breakfast at the hotel <i class="sep">→</i> Free time <i class="sep">→</i> Lunch <i class="sep">→</i> Song Wat <i class="sep">→</i> Wat Arun <i class="sep">→</i> Dinner</p>
-      <ul class="notes"><li>Wat Arun ticket included</li><li>Supanniga Eating Room, Ari</li></ul>
-    </div>
-    <div class="day">
-      <div class="dl"><b>Day 04</b><small>Sat 02 Jan</small><em>Discharge</em></div>
-      <p class="route">Hotel check-out <i class="sep">→</i> Airport <i class="sep">→</i> Flight to KL <i class="sep">→</i> Layover, free time <i class="sep">→</i> Flight to Jakarta</p>
-      <ul class="notes"><li class="none">No notes. Go home glowing.</li></ul>
-    </div>
+  <div class="hd"><span>Treatment schedule</span><span>Day 1 of 4</span></div>
+  <div class="eb mono">Wed 30 Dec 2026</div>
+  <h2><span class="wide">Day 01</span><span class="it">Intake</span></h2>
+  <div class="tl">
+      <div class="row"><b class="t">10:00</b><div><p>Jakarta to Bangkok</p></div></div>
+      <div class="row"><b class="t">13:00</b><div><p>Airport pick-up</p></div></div>
+      <div class="row"><b class="t">15:00</b><div><p>Pre-drinks on MITR Street</p></div></div>
+      <div class="row"><b class="t">19:00</b><div><p>Dinner</p><div class="pk"><small>Table</small><span>Supanniga</span></div></div></div>
+      <div class="row"><b class="t">20:00</b><div><p>Hotel check-in</p></div></div>
+      <div class="row"><b class="t">·</b><div><p>Rest &amp; refresh</p></div></div>
+      <div class="row"><b class="t">22:00</b><div><p>Bar crawl</p><div class="pk"><small>Route</small><span>Find The Locker Room · Tichuca Rooftop Bar</span></div></div></div>
+  </div>
+  <div class="ft"><span>Girls Therapy · NYE Bangkok</span><span>07 / 10</span></div>
+</section>
+
+<!-- 08 · TREATMENT SCHEDULE · DAY 02 -->
+<section class="st dark ds">
+  <div class="logo"></div>
+  <div class="hd"><span>Treatment schedule</span><span>Day 2 of 4</span></div>
+  <div class="eb mono">Thu 31 Dec 2026</div>
+  <h2><span class="wide">Day 02</span><span class="it">The countdown</span></h2>
+  <div class="tl">
+      <div class="row"><b class="t">08:00</b><div><p>Breakfast</p></div></div>
+      <div class="row"><b class="t">09:00</b><div><p>Song Wat &amp; Talat Noi</p><div class="pk"><small>Bread</small><span>Ega Songwat / Wabi's</span></div><div class="pk"><small>Coffee</small><span>Local Boys Coffee / Song Wat Coffee Roaster</span></div><div class="pk"><small>Matcha</small><span>Matchamaru</span></div><div class="pk"><small>Pho</small><span>Song Viet</span></div><div class="pk"><small>Shop</small><span>Garçon · Copenn (perfume) · Tudi (eyewear)</span></div></div></div>
+      <div class="row"><b class="t">12:00</b><div><p>Lunch</p><div class="pk"><small>Table</small><span>Lim Lao Sar fishball noodle / Urai braised goose</span></div></div></div>
+      <div class="row"><b class="t">13:00</b><div><p>Shopping at Platinum Mall</p></div></div>
+      <div class="row"><b class="t">17:00</b><div><p>Back to the hotel</p></div></div>
+      <div class="row"><b class="t">20:00</b><div><p>Rest &amp; refresh, dinner</p></div></div>
+      <div class="row"><b class="t">21:00</b><div><p>New Year's Eve: Fatboy Slim</p></div></div>
+      <div class="row"><b class="t">·</b><div><p>Back to the hotel</p></div></div>
+  </div>
+  <div class="ft"><span>Girls Therapy · NYE Bangkok</span><span>08 / 10</span></div>
+</section>
+
+<!-- 09 · TREATMENT SCHEDULE · DAY 03 -->
+<section class="st light ds">
+  <div class="logo"></div>
+  <div class="hd"><span>Treatment schedule</span><span>Day 3 of 4</span></div>
+  <div class="eb mono">Fri 01 Jan 2027</div>
+  <h2><span class="wide">Day 03</span><span class="it">Aftercare</span></h2>
+  <div class="tl">
+      <div class="row"><b class="t">·</b><div><p>Breakfast at the hotel, slow morning</p></div></div>
+      <div class="row"><b class="t">10:00</b><div><p>Lunch</p><div class="pk"><small>Table</small><span>Phed Mark / Som Tum Pot</span></div></div></div>
+      <div class="row"><b class="t">11:00</b><div><p>To Toscana Valley, Khao Yai</p></div></div>
+      <div class="row"><b class="t">15:00</b><div><p>Café at Toscana Valley</p><div class="pk"><small>Café</small><span>Ravello</span></div></div></div>
+      <div class="row"><b class="t">16:00</b><div><p>Hokkaido Flower Park</p></div></div>
+      <div class="row"><b class="t">·</b><div><p>Back to Bangkok</p></div></div>
+      <div class="row"><b class="t">19:00</b><div><p>Dinner around Banthat Thong</p></div></div>
+      <div class="row"><b class="t">21:00</b><div><p>Bar crawl</p><div class="pk"><small>Route</small><span>Don't Open The Fridge · Dry Wave Cocktail · Muin</span></div></div></div>
+  </div>
+  <div class="ft"><span>Girls Therapy · NYE Bangkok</span><span>09 / 10</span></div>
+</section>
+
+<!-- 10 · TREATMENT SCHEDULE · DAY 04 -->
+<section class="st dark ds">
+  <div class="logo"></div>
+  <div class="hd"><span>Treatment schedule</span><span>Day 4 of 4</span></div>
+  <div class="eb mono">Sat 02 Jan 2027</div>
+  <h2><span class="wide">Day 04</span><span class="it">Discharge</span></h2>
+  <div class="tl">
+      <div class="row"><b class="t">10:00</b><div><p>Hotel check-out</p></div></div>
+      <div class="row"><b class="t">11:00</b><div><p>To the airport</p></div></div>
+      <div class="row"><b class="t">15:00</b><div><p>Flight to Jakarta</p></div></div>
+      <div class="row"><b class="t">19:00</b><div><p>Arrive in Jakarta</p></div></div>
   </div>
   <div class="cta"><span>Book your session</span><span>→</span></div>
-  <div class="ft"><span>Girls Therapy · NYE Bangkok</span><span>07 / 07</span></div>
+  <div class="ft"><span>Girls Therapy · NYE Bangkok</span><span>10 / 10</span></div>
 </section>
 
 </body>

@@ -15,9 +15,9 @@ Instagram cuts the primary text off at roughly 125 characters with "…more", so
 > Girls Therapy is four days in Bangkok over New Year's — 30 Dec to 2 Jan — with the girls who already know everything.
 >
 > Days are for the food: street stalls, neighbourhood kitchens, the tables worth booking.
-> Nights are the treatment: a bar crawl every night, a route through the neighbourhoods most people miss, and one New Year's Eve worth staying past midnight for.
+> Nights are the treatment: a bar crawl every night, a route through the neighbourhoods most people miss, and New Year's Eve with Fatboy Slim.
 >
-> And before the countdown, a day of fresh air in Khao Yai — because even therapy needs a breather.
+> Then, on New Year's Day, fresh air in Khao Yai — because even therapy needs a cool-down.
 >
 > Return flights from Jakarta, a design-led hotel in the middle of it all, private transport, every table and every door handled. You just show up.
 >
