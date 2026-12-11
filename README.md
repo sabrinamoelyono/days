@@ -3,10 +3,11 @@
 </p>
 
 <p align="center"><strong>PT Vakansi Media Global</strong><br>
-A culture-driven travel concierge shaping how you move through destinations, from festivals to local scenes.</p>
+Experience-driven travel media and global connector between Indonesia and Europe.</p>
 
 <p align="center">
   <a href="https://www.talkaboutdays.com/">talkaboutdays.com</a> ·
+  <a href="brand-profile/DAYS-Brand-Profile.pdf">Brand profile (PDF)</a> ·
   <a href="company-profile/DAYS-Company-Profile.pdf">Company profile (PDF)</a> ·
   <a href="DESIGN.md">Brand identity</a>
 </p>
@@ -15,11 +16,11 @@ A culture-driven travel concierge shaping how you move through destinations, fro
 
 ## Who we are
 
-PT Vakansi Media Global is the company behind **DAYS**, a travel concierge for people who travel *because of* something: a festival lineup, a race weekend, the urge to go somewhere wild.
+PT Vakansi Media Global is the company behind **DAYS**, a Jakarta travel company that plans journeys around the reason you want to go: a festival, a race weekend, a city, a view or a long lunch. We handle the details, including visas and passports, and leave room for the moments that make a trip yours.
 
-Every DAYS package is built around one moment, like Glastonbury in June, a Grand Prix weekend or a week in the Bornean rainforest. We handle the logistics so you can be fully there when it happens.
+We plan premium, approachable trips for Indonesian travellers aged 25–55: families, friends, solo travellers and groups. Trips are organised into five collections (City, Nature, Sports, Culinary, Leisure & Wellbeing, and Music Festival), and every trip includes visa and passport support. We've taken a group to Amsterdam Dance Event every year since 2022, and the team has handled visas and travel since 2018.
 
-We're based in Tebet, South Jakarta. Our travellers are Indonesian, and we build for Southeast Asian routes, time zones and cultural references.
+We're based in Tebet, South Jakarta, and work in English and Bahasa Indonesia. See the [brand profile](brand-profile/DAYS-Brand-Profile.pdf) for collections, services and open trips.
 
 ## Legal identity
 
@@ -96,9 +97,10 @@ All four are registered at the Tebet office for preparation, operations and comm
 |---|---|
 | `assets/days-wordmark.png` | DAYS wordmark, trimmed, transparent background |
 | `assets/days-logo-square.png` | DAYS wordmark on a 500 × 500 transparent square (for avatars and icons) |
-| `company-profile/DAYS-Company-Profile.pdf` | Company profile, 6-page A4 PDF |
+| `brand-profile/DAYS-Brand-Profile.pdf` | **Brand profile (2027)**, 13-page landscape A4: positioning, five collections, services, open trips, team. The source of truth for brand and voice. |
+| `company-profile/DAYS-Company-Profile.pdf` | Company profile (legal and corporate), 6-page A4 PDF |
 | `company-profile/index.html` | Company profile as a single self-contained web page |
-| `DESIGN.md` | Brand identity: logo use, colour, type, voice and naming |
+| `DESIGN.md` | Brand identity in text form, following the brand profile: positioning, collections, voice, naming, logo, colour and type |
 
 ---
 

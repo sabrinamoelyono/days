@@ -1,94 +1,164 @@
 # DAYS — Brand Identity
 
-DAYS is a culture-driven travel concierge for people who travel *because of* something: a festival lineup, a race weekend, a moment they don't want to miss. This document is the reference for how the brand looks, sounds and is named. For the legal and corporate profile of the company behind it, see [README.md](README.md). For the live brand as it appears to customers, see **[talkaboutdays.com](https://talkaboutdays.com)**.
+DAYS is an experience-driven travel media company and global connector between Indonesia and Europe. We plan trips around the reason you want to go: a festival, a race weekend, a city, a view or a long lunch.
+
+This document is the working reference for how the brand looks, sounds and is organised. It follows the **[DAYS Brand Profile](brand-profile/DAYS-Brand-Profile.pdf)** (2027), which in turn cites the *DAYS Brand Identity Guidelines v1.0*. When this file and the brand profile disagree, the brand profile wins. For the legal and corporate profile of the company, see [README.md](README.md). For the live brand, see **[talkaboutdays.com](https://talkaboutdays.com)** and Instagram **[@talkaboutdays](https://instagram.com/talkaboutdays)**.
 
 ## Positioning
 
-A culture-driven travel concierge shaping how you move through destinations, from festivals to local scenes.
+**Experience-driven travel media and global connector between Indonesia and Europe.**
+*Media perjalanan berbasis pengalaman dan penghubung global antara Indonesia dan Eropa.*
 
-**Audience:** 25–45, Jakarta-based young professionals to established career stage, disposable income, culturally fluent. Music and culture obsessives who know the difference between going to a festival and *doing* a festival. Affluent but not flashy — they want curation, not price tags. They've outgrown group tour culture and want something that feels theirs.
+DAYS is a Jakarta travel company that plans journeys around the reason you want to go. We handle the details, including visas and passports, and leave room for the moments that make a trip yours.
 
-**What moves them:** exclusivity without elitism, being early and in-the-know, the story they'll tell afterward, seamless logistics so they can be fully present, feeling like they belong in the room — even if the room is a muddy field in Somerset.
+**Headline:** Travel with personality. *Perjalanan dengan karakter.*
 
-**What we offer:**
-- Music festivals in Europe — Glastonbury, Primavera Sound, Dekmantel, Melt!, Roskilde
-- Motorsport and major sport — F1 Grand Prix weekends, the Australian Open, Wimbledon, Six Nations
-- Adventure and nature — *Into The Wild: Borneo*, Patagonia
-- Culture and city trips — Art Basel, Milan Design Week
+**Core idea:** let the reason for the trip lead. Every trip starts with why you're going, and everything else is built around it.
 
-Every package is named and curated, not sold off a shelf.
+**Brand line:** *Exploring travel, culture, and the days worth talking about.* The name, the handle (@talkaboutdays) and the sign-offs all play on this: *Days we've already talked about*, *Let's plan your next DAYS*.
 
-**DAYS is not:** a group tour operator, a budget travel hack, an exclusionary luxury brand, generic ("unforgettable journeys for the discerning traveler"), or a festival ticket reseller.
+**Instagram bio (current):** Experience-driven travel concierge. Trips built around music, culture & actual reasons.
+
+**Our promise:** make it feel personal, make the details clear, and leave room for the unexpected moments that make a trip yours.
+
+## Audience
+
+Premium, approachable trips for **Indonesian travellers aged 25–55**. Every trip is designed around interests, thoughtful choices and the people you travel with.
+
+**Who we travel with:** families, friends, solo travellers and groups. *Gaya perjalanan boleh berbeda; perhatian terhadap pengalaman tetap sama.*
+
+**Languages:** English and Bahasa Indonesia. Customer-facing materials are bilingual: English first, Indonesian beneath.
+
+## Proof points
+
+Use these as facts, exactly as stated, not as loose claims.
+
+| Figure | What it means |
+|---|---|
+| **5×** | Amsterdam Dance Event, every year 2022–2026 |
+| **1,000+** | visa applications processed since 2024 |
+| **97–98%** | visa approval rate |
+| **2018** | handling visas and travel since (the team's track record; the company, PT Vakansi Media Global, was established in 2024) |
+
+**Why book with DAYS:** *"We are not just agents; we've tested and vetted every aspect of the cities we suggest."* Our team has years of experience managing visa applications and has personally explored the destinations we recommend, so every suggestion comes from first-hand knowledge rather than a brochure.
+
+**Indonesia ↔ Europe:** ADE 2026 Asia Hub panel, Amsterdam (Sabrina Moelyono, "Connecting the Dots", 22 October 2026); Nusantara Elsewhere, Jakarta (pre-event talk ahead of the ADE 2026 departure).
+
+## Brand architecture: one DAYS, five collections
+
+*Satu DAYS, lima cara berangkat.* The wordmark stays constant; the colour and collection name tell travellers what kind of trip it is.
+
+**Let the reason for the trip lead.** Every trip gets one primary collection, chosen by its main motivation. Other experiences on the itinerary appear as supporting interests.
+
+| Collection | For | Campaign line | Kampanye | Example experiences |
+|---|---|---|---|---|
+| **City** | Travellers who follow their curiosity through neighbourhoods, culture and the city after dark. | **A city. Your pace.** | Jelajahi kota, sesuai ritmemu. | Tokyo neighbourhood walk · Bangkok after dark · Melbourne city break |
+| **Nature** | Journeys where the landscape is the reason to go, with time to appreciate the view. | **Room to breathe.** | Ruang untuk menikmati alam. | Lakeside escape · Mountain scenery · Coastal hideaway |
+| **Sports** | The thrill of being in the crowd or taking part: iconic events and active escapes. | **Be there. Be part of it.** | Saksikan aksinya. Rasakan serunya. | F1 weekend · Australian Open · Ski trip · Surf escape · Hiking trip |
+| **Culinary, Leisure & Wellbeing** | Good food, unhurried stays and time to feel restored. Discovery at a gentler pace. | **Take your time.** | Nikmati tanpa terburu-buru. | Culinary journey · Slow resort stay · Spa and wellbeing escape |
+| **Music Festival** | Journeys shaped by music, from the first set to the last shared memory. | **Follow the sound.** | Ikuti musiknya. Nikmati momennya. | Festival weekend · Multi-stage discovery · Music and city journey |
+
+Always write the full collection name. It's **Culinary, Leisure & Wellbeing**, not "Leisure & Wellbeing" or "Culinary".
+
+**Which collection leads:**
+
+| The trip | Leading collection | Why |
+|---|---|---|
+| Skiing, surfing or a hiking-focused trip | Sports | The activity is the reason to travel. |
+| A mountain or coastal scenery escape | Nature | The landscape and slower discovery lead. |
+| A festival trip with restaurants and sightseeing | Music Festival | Music is the anchor; City and Culinary are secondary. |
+| A food-led city break or a spa retreat | Culinary, Leisure & Wellbeing | Food, rest or restoration shapes the itinerary. |
+| A city break that includes one concert | City | The city experience remains the main draw. |
+
+## Services
+
+| Service | Collection | What it covers |
+|---|---|---|
+| **Festival Experience** | Music Festival | Journeys to the world's most iconic festivals, planned around the lineup, with access and perks. |
+| **Culinary & Leisure Journey** | Culinary, Leisure & Wellbeing | Local dining, food tours, cooking classes, optional wellness or a spa weekend. |
+| **Personalized Itinerary** | Any collection | Bespoke plans: accommodation, activities, transport, pre-departure. Already have a plan? We'll perfect it. |
+| **Visa & Passport Services** | Every trip | Visa application support, passport renewals, document checks before you fly. |
+
+**How it works:** 1. Start with the reason → 2. Plan the details → 3. Sort the paperwork → 4. Travel with a clear plan (a bilingual A4 itinerary: cover, day-by-day plan, useful-details page).
+
+## Open trips
+
+Open trips combine flexibility with curated experiences, and travellers join as a group. They're a core DAYS format, presented under **Days we've already talked about**.
+
+| Trip | Collection | Details |
+|---|---|---|
+| **ADE 2022–2026** | Music Festival | Amsterdam, every October. Five days and five nights, 1,000+ events in nearly 200 locations. Five editions running. |
+| **Seoul: Soft Days** | City | Seoul, 5 days 4 nights. A girls' trip: Seongsu-dong and Hannam-dong, cafés worth the queue, a skin consultation, good food every night. |
+| **Ski Trip 2024–25** | Sports | Niseko, Japan, Dec 2024 – Feb 2025. Led by an avid skier arranging snow trips in Japan since 2018. All levels. |
+
+Upcoming: **Primavera Sound, Barcelona 2027** (Music Festival).
+
+**Travel journal, *Cities Unwrapped*:** destinations told through the people, sounds and craft that shape them (Japan with Home Gravity, Jakarta through Reikko's sound, Amsterdam through ADE, Amsterdam through Goldie's Craft, Los Angeles through Danny's Mudshop).
+
+## Voice
+
+**Personality:** Curious · Warm · Confident · Considered.
+
+Specific, useful language from people who have been there first.
+
+**Do:**
+- Name real places, events and details ("Seongsu-dong", "five days and five nights, 1,000+ events").
+- Lead with the reason for the trip, then the practical detail.
+- Be clear about logistics: visas, timings, what's included. Clarity is part of the promise.
+- Write bilingually for customer-facing materials, with the Indonesian as a natural line, not a literal translation.
+- Use the collection's campaign line rather than inventing a new tagline per trip.
+
+**Don't:**
+- Use vague superlatives ("amazing", "unforgettable", "hidden gems").
+- Oversell or use excessive exclamation marks.
+- Sound like a brochure. Our credibility is first-hand knowledge.
+- Shorten or rename collections.
+
+## Naming
+
+Trip names are short and evocative, often **Place: Mood** or **Mood + Place**: *Seoul: Soft Days*, *Bangkok After Dark*, *Into The Wild: Borneo*. Recurring events keep the event name and add the year: *ADE 2027*, *Primavera Sound 2027*. Each named trip sits in exactly one collection.
 
 ## Logo
 
 | Asset | Use |
 |---|---|
-| `assets/days-wordmark.png` | Primary lock-up, trimmed to the wordmark, transparent background. Use on light or dark surfaces. |
-| `assets/days-logo-square.png` | Wordmark on a 500 × 500 transparent square. Use for avatars, favicons and social profile images. |
+| `assets/days-wordmark.png` | Primary lock-up, trimmed to the wordmark, transparent background. |
+| `assets/days-logo-square.png` | Wordmark on a 500 × 500 transparent square, for avatars and icons. |
 
-**Clear space:** keep clear space around the wordmark at least equal to the height of one letter.
+The wordmark stays constant across all collections. On a collection's colour panel it's set in navy (Sports) or yellow (Music Festival) where orange would lose contrast.
 
-**Minimum size:** don't run the wordmark narrower than ~80px wide — the rounded terminals on the D, A and S start to close up below that.
-
-**Don't:**
-- Don't recolor the wordmark outside the palette below.
-- Don't add a stroke, shadow, gradient or outline.
-- Don't stretch, skew or rotate it.
-- Don't place it on a background that drops its contrast (busy photography, low-contrast tints).
+**Clear space:** at least the height of one letter. **Minimum width:** ~80px.
+**Don't:** recolour outside the palette, add strokes, shadows or gradients, stretch or rotate, or place on low-contrast backgrounds.
 
 ## Colour
 
-| Token | Hex | Use | Contrast |
-|---|---|---|---|
-| DAYS Orange | `#EC5B39` | Primary brand colour — logo, accents, highlights | 3.4:1 on white/paper. Large text and graphics only; not for small body text. |
-| Brand Ink | `#C9431F` | Orange for text — links, emphasis on light backgrounds | 4.6–4.9:1 on white/paper. Passes for body text. |
-| Ink | `#1B1714` | Primary text, dark surfaces | 16.8:1 on paper |
-| Paper | `#FBF8F5` | Primary light background | — |
-| Muted | `#6E655E` | Secondary text, captions | 5.4:1 on paper |
-| Line | `#E8E0D8` | Borders, dividers | — |
-| Tint | `#FDEEE9` | Light orange fill, for badges and highlight blocks | — |
+**Core**
 
-Dark mode inverts Ink and Paper and lifts the orange slightly (`#F26A49` / `#FF8A6B`) to hold contrast on dark surfaces.
+| Token | Hex | Use |
+|---|---|---|
+| DAYS Orange | `#EC5B39` | Wordmark, accents, highlights. Large text and graphics only. |
+| Brand Ink | `#C9431F` | Orange for text (links, emphasis) on light backgrounds. |
+| Navy | `#2D2D63` | Headlines and primary text in brand materials; Music Festival panel. |
+| Ink | `#1B1714` | Body text and dark surfaces in documents. |
+| Paper | `#F6EFEA` | Warm light background. |
 
-**Rule of thumb:** DAYS Orange is a brand colour, not a text colour — use it for the logo, icons, dividers, large numerals and accents. For orange text (links, labels), use Brand Ink.
+**Collections** (sampled from the brand profile; confirm exact values against the Brand Identity Guidelines v1.0)
+
+| Collection | Panel colour | Motif |
+|---|---|---|
+| City | Orange `#E65E32` | Vertical columns |
+| Nature | Sky blue `#9BB5D9` | Waves |
+| Sports | Yellow `#F8E204` | Diagonal strokes |
+| Culinary, Leisure & Wellbeing | Sand `#ECCDA7` | Concentric arcs |
+| Music Festival | Navy `#2D2D63` | Sound bars |
+
+Backgrounds use soft gradients of the collection colours over Paper.
 
 ## Type
 
-- **Display / body:** Inter Tight (400 body, 500 medium, 600 semibold, 800 for headlines)
-- **Data / numbers / references:** JetBrains Mono, for registration numbers, decree references, dates and figures — anywhere precision matters more than warmth
+**Brand materials** (brand profile, campaigns, itineraries):
+- **Display:** DM Serif Display, for headlines and campaign lines.
+- **Body:** DM Sans.
+- **Labels:** small caps with wide tracking, for section eyebrows ("COLLECTION · CITY").
 
-Headlines are set tight (letter-spacing −0.01 to −0.02em) and bold. Body copy stays at comfortable line height (1.5–1.6) — the brand is confident, not loud.
-
-## Voice
-
-**Personality:**
-
-| Trait | In practice |
-|---|---|
-| Cool & editorial | Copy references culture with specificity. No generic adjectives. Names matter. |
-| Bold | We take a point of view. "This is the one," not "this might be nice." |
-| Luxury but approachable | Elevated language, never intimidating. A well-travelled friend who always knows the right place. |
-| Indonesian at heart | We understand the audience's context — time zones, flight routes, the Jakarta–Bali dynamic. |
-
-**Do:** write with confidence and cultural specificity ("Primavera Sound in May, when Barcelona is at its most electric"); mix short punchy sentences with longer evocative ones; name things with intention; trust the reader's intelligence; write in the second person.
-
-**Don't:** use travel clichés ("unforgettable journey," "hidden gems"); be vague ("great experiences," "amazing lineup"); sound corporate; oversell; use excessive exclamation marks; write like a brochure.
-
-**Tone by format:** social captions are punchy and atmospheric, often ending on an open note rather than a hard CTA. Package descriptions open with atmosphere, name 2–3 things DAYS provides, and close on a feeling, not a feature. Strategy docs are clear and confident, grounded in customer insight. Campaign concepts lead with one named big idea.
-
-## Naming
-
-DAYS packages are named like cultural events, not products — the way a festival names its stages or a label names its releases.
-
-**Principles:** evocative, not descriptive; often alliterative, atmospheric or referential; should feel like something you'd put on a poster.
-
-**Reference examples:** *Into The Wild: Borneo* · *Circuit Weekends* · *The Palma Edit* · *After Hours: Amsterdam*
-
-## Package structure
-
-Every DAYS package description moves through, even unlabelled:
-1. **The hook** — why this moment, why now
-2. **The experience** — what you actually do, see, feel
-3. **The curation layer** — what DAYS adds that you couldn't do alone
-4. **The feel** — how you'll leave feeling
+**Legal and data documents** (the company profile in `company-profile/`) still use Inter Tight with JetBrains Mono for registration numbers and figures. Move them to the brand type when they're next redesigned.
