@@ -2,54 +2,90 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>After Berlin · Dinner at Manzo</title>
+<title>DAYS — After Berlin · Dinner at Manzo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,800;1,400;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--brand:#EC5B39;--brand-ink:#C9431F;--ink:#1B1714;--paper:#FBF8F5;--muted:#6E655E}
+/* DAYS brand tokens — see DESIGN.md */
+:root{--brand:#EC5B39;--brand-ink:#C9431F;--ink:#1B1714;--paper:#FBF8F5;--muted:#6E655E;--line:#E8E0D8;--tint:#FDEEE9;}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font:400 22px/1.5 "Inter Tight",system-ui,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 @page{size:1080px 1350px;margin:0}
-body{font-family:"Inter Tight",system-ui,sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.f{width:1080px;height:1350px;overflow:hidden;background:var(--brand);padding:72px 64px 56px;display:flex;flex-direction:column;justify-content:space-between}
-.eyebrow{font:700 22px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase}
-h1{margin:22px 0 0 -10px;font-weight:900;text-transform:uppercase;line-height:.8;letter-spacing:-.055em}
-h1 span{display:block}
-h1 .a{font-size:210px;color:var(--paper)}
-h1 .b{font-size:262px;color:var(--ink)}
-.when{display:flex;gap:14px}
-.when div{background:var(--ink);color:var(--paper);font-weight:900;font-size:48px;letter-spacing:-.02em;padding:16px 30px;white-space:nowrap;border-radius:999px;text-transform:uppercase}
-.card{margin-right:14px;background:var(--paper);border:4px solid var(--ink);border-radius:18px;box-shadow:14px 14px 0 var(--ink);padding:36px 44px}
-.hd{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:18px;margin-bottom:20px;border-bottom:3px solid var(--ink)}
-.hd span{font-weight:900;font-size:32px;text-transform:uppercase}
-.hd strong{font:700 34px "JetBrains Mono",monospace;color:var(--brand-ink)}
-.row{display:grid;grid-template-columns:170px 1fr;gap:20px}
-.row+.row{margin-top:24px}
-.lbl{font:700 15px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--brand-ink);padding-top:9px}
-.row p{margin:0;font-size:34px;font-weight:800;line-height:1.2;letter-spacing:-.015em}
-.row p small{font-size:20px;font-weight:500;color:var(--muted);letter-spacing:0}
-.addon{margin-top:22px;padding-top:18px;border-top:2px dashed var(--ink);display:flex;justify-content:space-between;align-items:baseline}
-.addon p{margin:0;font-size:34px;font-weight:800}
-.addon p .lbl{padding:0;margin-right:16px}
-.addon strong{font:700 26px "JetBrains Mono",monospace}
-.fine{font:500 15px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.flyer{width:1080px;height:1350px;position:relative;overflow:hidden;padding:60px 80px 52px;display:flex;flex-direction:column}
+.flyer::before{content:"";position:absolute;right:-180px;top:-180px;width:560px;height:560px;border-radius:50%;background:var(--tint)}
+.top{position:relative;display:flex;justify-content:space-between;align-items:center;padding-bottom:28px;border-bottom:1px solid var(--line)}
+.top img{height:44px;display:block}
+.top .tag{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.eyebrow{position:relative;margin-top:44px;font-size:17px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--brand-ink)}
+h1{position:relative;margin:14px 0 0;font-size:150px;line-height:.9;font-weight:800;letter-spacing:-.04em}
+h1 span{color:var(--brand)}
+.lede{position:relative;margin:24px 0 0;max-width:780px;font-size:26px;line-height:1.45}
+.when{position:relative;margin-top:36px;display:grid;grid-template-columns:1.25fr .8fr 1fr;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+.when div{padding:20px 0 22px}
+.when div+div{padding-left:28px;border-left:1px solid var(--line)}
+.when dt{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.when dd{margin:6px 0 0;font-size:40px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.menu{position:relative;margin-top:34px;display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
+.menu h2{grid-column:1/-1;margin:0 0 22px;display:flex;justify-content:space-between;align-items:baseline;font-size:20px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.menu h2 .price{font-family:"JetBrains Mono",monospace;font-size:30px;font-weight:500;letter-spacing:0;color:var(--brand-ink);text-transform:none}
+.course .lbl{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.course p{margin:0;font-size:28px;font-weight:600;line-height:1.25;letter-spacing:-.01em}
+.course .or{display:block;margin:6px 0;font:400 15px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--brand-ink)}
+.course .note{margin-top:10px;font-size:18px;font-weight:400;color:var(--muted)}
+.addon{position:relative;background:var(--ink);color:var(--paper);border-radius:6px;padding:28px 36px;display:flex;justify-content:space-between;align-items:center;gap:32px}
+.addon .k{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#FF8A6B}
+.addon .v{margin-top:6px;font-size:30px;font-weight:800;letter-spacing:-.01em}
+.addon .s{margin-top:2px;font-size:19px;color:#CFC6BE}
+.addon .p{font-family:"JetBrains Mono",monospace;font-size:26px;white-space:nowrap;color:#FF8A6B;text-align:right}
+.addon .p small{display:block;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:#CFC6BE}
+.foot{position:relative;margin-top:26px;display:flex;justify-content:space-between;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 </style>
 </head>
 <body>
-<div class="f">
-  <div><div class="eyebrow">Asia Berlin Summit — the reunion</div>
-  <h1><span class="a">After</span><span class="b">Berlin!</span></h1></div>
-
-  <div class="when"><div>Mon 14 Dec</div><div>6.30 pm</div><div>@ Manzo</div></div>
-
-  <div class="card">
-    <div class="hd"><span>Dinner package</span><strong>IDR 275.000++/pax</strong></div>
-    <div class="row"><div class="lbl">Appetizer</div><p>Manzo Salad + Crispy Truffle Pizza <small>· one platter</small></p></div>
-    <div class="row"><div class="lbl">Main</div><p>Slow-Cooked Ragù Pappardelle<br><small>or</small> Oxtail Fried Rice</p></div>
-    <div class="addon"><p><span class="lbl">Add-on</span>Glühwein</p><strong>IDR 180.000++/person</strong></div>
+<div class="flyer">
+  <div class="top">
+    <img src="../../assets/days-wordmark.png" alt="DAYS">
+    <span class="tag mono">Table Talk · Vol. 01</span>
   </div>
 
-  <div class="fine">++ subject to tax &amp; service</div>
+  <div class="eyebrow mono">Asia Berlin Summit — the reunion</div>
+  <h1>After<br>Berlin<span>.</span></h1>
+  <p class="lede">The first table since Berlin. Same crew, the stories we haven't finished telling, and one long dinner back home in Jakarta.</p>
+
+  <dl class="when">
+    <div><dt class="mono">Date</dt><dd>Mon, 14 Dec 2026</dd></div>
+    <div><dt class="mono">Time</dt><dd>6.30 pm</dd></div>
+    <div><dt class="mono">Where</dt><dd>Manzo</dd></div>
+  </dl>
+
+  <section class="menu">
+    <h2>Dinner package <span class="price">IDR 275.000++ / pax</span></h2>
+    <div class="course">
+      <div class="lbl mono">Appetizer</div>
+      <p>Manzo Salad<br>+ Crispy Truffle Pizza</p>
+      <p class="note">Served together on one platter</p>
+    </div>
+    <div class="course">
+      <div class="lbl mono">Main — choose one</div>
+      <p>Slow-Cooked Ragù Pappardelle</p>
+      <span class="or">or</span>
+      <p>Oxtail Fried Rice</p>
+    </div>
+  </section>
+  <div style="flex:1;min-height:36px"></div>
+
+  <div class="addon">
+    <div>
+      <div class="k mono">Add-on</div>
+      <div class="v">Glühwein</div>
+      <div class="s">A Berlin December, poured in Jakarta.</div>
+    </div>
+    <div class="p">IDR 180.000++<small>per person</small></div>
+  </div>
+
+  <div class="foot mono"><span>talkaboutdays.com</span><span>++ subject to tax &amp; service</span></div>
 </div>
 </body>
 </html>
