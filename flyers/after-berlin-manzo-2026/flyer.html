@@ -2,90 +2,105 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>DAYS — After Berlin · Dinner at Manzo</title>
+<title>After Berlin · Dinner at Manzo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,800;1,400;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,800;0,900;1,800;1,900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* DAYS brand tokens — see DESIGN.md */
-:root{--brand:#EC5B39;--brand-ink:#C9431F;--ink:#1B1714;--paper:#FBF8F5;--muted:#6E655E;--line:#E8E0D8;--tint:#FDEEE9;}
+:root{--brand:#EC5B39;--brand-ink:#C9431F;--ink:#1B1714;--paper:#FBF8F5;--tint:#FDEEE9;--hot:#FF8A6B}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-body{background:var(--paper);color:var(--ink);font:400 22px/1.5 "Inter Tight",system-ui,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 @page{size:1080px 1350px;margin:0}
+body{font-family:"Inter Tight",system-ui,sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .mono{font-family:"JetBrains Mono",ui-monospace,monospace}
-.flyer{width:1080px;height:1350px;position:relative;overflow:hidden;padding:60px 80px 52px;display:flex;flex-direction:column}
-.flyer::before{content:"";position:absolute;right:-180px;top:-180px;width:560px;height:560px;border-radius:50%;background:var(--tint)}
-.top{position:relative;display:flex;justify-content:space-between;align-items:center;padding-bottom:28px;border-bottom:1px solid var(--line)}
-.top img{height:44px;display:block}
-.top .tag{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.eyebrow{position:relative;margin-top:44px;font-size:17px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--brand-ink)}
-h1{position:relative;margin:14px 0 0;font-size:150px;line-height:.9;font-weight:800;letter-spacing:-.04em}
-h1 span{color:var(--brand)}
-.lede{position:relative;margin:24px 0 0;max-width:780px;font-size:26px;line-height:1.45}
-.when{position:relative;margin-top:36px;display:grid;grid-template-columns:1.25fr .8fr 1fr;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
-.when div{padding:20px 0 22px}
-.when div+div{padding-left:28px;border-left:1px solid var(--line)}
-.when dt{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.when dd{margin:6px 0 0;font-size:40px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
-.menu{position:relative;margin-top:34px;display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
-.menu h2{grid-column:1/-1;margin:0 0 22px;display:flex;justify-content:space-between;align-items:baseline;font-size:20px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
-.menu h2 .price{font-family:"JetBrains Mono",monospace;font-size:30px;font-weight:500;letter-spacing:0;color:var(--brand-ink);text-transform:none}
-.course .lbl{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:14px}
-.course p{margin:0;font-size:28px;font-weight:600;line-height:1.25;letter-spacing:-.01em}
-.course .or{display:block;margin:6px 0;font:400 15px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--brand-ink)}
-.course .note{margin-top:10px;font-size:18px;font-weight:400;color:var(--muted)}
-.addon{position:relative;background:var(--ink);color:var(--paper);border-radius:6px;padding:28px 36px;display:flex;justify-content:space-between;align-items:center;gap:32px}
-.addon .k{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#FF8A6B}
-.addon .v{margin-top:6px;font-size:30px;font-weight:800;letter-spacing:-.01em}
-.addon .s{margin-top:2px;font-size:19px;color:#CFC6BE}
-.addon .p{font-family:"JetBrains Mono",monospace;font-size:26px;white-space:nowrap;color:#FF8A6B;text-align:right}
-.addon .p small{display:block;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:#CFC6BE}
-.foot{position:relative;margin-top:26px;display:flex;justify-content:space-between;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.f{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--brand)}
+
+/* background burst */
+.burst{position:absolute;right:-260px;top:150px;width:900px;height:900px;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.10) 0 6deg,transparent 6deg 12deg)}
+
+/* marquee strips */
+.strip{position:absolute;left:-40px;right:-40px;background:var(--ink);color:var(--paper);white-space:nowrap;overflow:hidden;
+  font:700 22px/1 "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;padding:18px 0}
+.strip b{color:var(--hot);font-weight:700;margin:0 18px}
+.strip.top{top:0}
+.strip.bot{bottom:34px;transform:rotate(-2.5deg);background:var(--paper);color:var(--ink);padding:16px 0}
+.strip.bot b{color:var(--brand)}
+
+/* headline */
+.eyebrow{position:absolute;left:64px;top:104px;font:700 22px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);
+  background:var(--paper);padding:10px 16px;transform:rotate(-2deg)}
+h1{position:absolute;left:52px;top:150px;margin:0;font-weight:900;text-transform:uppercase;line-height:.8;letter-spacing:-.055em}
+h1 .a{display:block;font-size:200px;color:var(--paper)}
+h1 .b{display:block;font-size:262px;color:var(--ink);margin-left:-8px}
+h1 .b i{font-style:normal;color:var(--paper)}
+
+.prost{position:absolute;right:48px;top:86px;width:236px;height:236px;border-radius:50%;background:var(--ink);color:var(--paper);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transform:rotate(12deg);
+  box-shadow:0 0 0 10px var(--brand),0 0 0 14px var(--ink)}
+.prost .big{font-size:56px;font-weight:900;line-height:.9;letter-spacing:-.03em;font-style:italic}
+.prost .sm{margin-top:10px;font:700 15px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--hot)}
+
+.lede{position:absolute;left:64px;top:580px;width:620px;margin:0;font-size:31px;line-height:1.25;font-weight:600;color:var(--ink)}
+.lede em{font-style:normal;background:var(--paper);padding:0 8px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+/* date pills */
+.pills{position:absolute;left:56px;top:700px;display:flex;gap:14px}
+.pill{background:var(--ink);color:var(--paper);font-weight:900;font-size:44px;letter-spacing:-.02em;padding:14px 26px;border-radius:999px;text-transform:uppercase}
+.pill:nth-child(1){transform:rotate(-3deg)}
+.pill:nth-child(2){transform:rotate(2deg);background:var(--paper);color:var(--ink)}
+.pill:nth-child(3){transform:rotate(-1.5deg)}
+
+/* menu card */
+.card{position:absolute;left:56px;top:812px;width:780px;background:var(--paper);border:4px solid var(--ink);border-radius:18px;
+  box-shadow:14px 14px 0 var(--ink);padding:28px 36px 30px;transform:rotate(-1.5deg)}
+.card .hd{display:flex;justify-content:space-between;align-items:baseline;border-bottom:3px dashed var(--ink);padding-bottom:16px;margin-bottom:18px}
+.card .hd span{font-weight:900;font-size:30px;text-transform:uppercase;letter-spacing:-.01em}
+.card .hd strong{font:700 34px "JetBrains Mono",monospace;color:var(--brand-ink)}
+.card .row{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:start}
+.card .row+.row{margin-top:16px}
+.card .lbl{font:700 15px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;background:var(--brand);color:var(--ink);padding:6px 10px;border-radius:6px;justify-self:start;margin-top:4px}
+.card p{margin:0;font-size:29px;font-weight:800;line-height:1.15;letter-spacing:-.015em}
+.card .note{font-size:18px;font-weight:500;color:#6E655E;margin-top:4px;letter-spacing:0}
+.card .or{display:inline-block;margin:6px 0;font:700 15px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--brand-ink)}
+
+/* glühwein sticker */
+.gw{position:absolute;right:46px;top:900px;width:270px;height:270px;border-radius:50%;background:var(--paper);border:4px solid var(--ink);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transform:rotate(-10deg);box-shadow:8px 8px 0 var(--ink)}
+.gw::before{content:"";position:absolute;inset:10px;border-radius:50%;border:2px dashed var(--brand)}
+.gw .k{font:700 14px "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--brand-ink)}
+.gw .v{font-size:46px;font-weight:900;letter-spacing:-.03em;line-height:1;margin:6px 0}
+.gw .p{font:700 22px "JetBrains Mono",monospace}
+.gw .s{font:500 13px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#6E655E;margin-top:4px}
+
+.fine{position:absolute;left:64px;bottom:118px;font:500 15px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);opacity:.8}
 </style>
 </head>
 <body>
-<div class="flyer">
-  <div class="top">
-    <img src="../../assets/days-wordmark.png" alt="DAYS">
-    <span class="tag mono">Table Talk · Vol. 01</span>
+<div class="f">
+  <div class="burst"></div>
+
+  <div class="strip top">Asia Berlin Summit<b>✺</b>The Reunion<b>✺</b>Asia Berlin Summit<b>✺</b>The Reunion<b>✺</b>Asia Berlin Summit<b>✺</b>The Reunion</div>
+
+  <div class="eyebrow">Table Talk · Vol. 01</div>
+  <h1><span class="a">After</span><span class="b">Berlin<i>!</i></span></h1>
+
+  <div class="prost"><div class="big">Prost,<br>Jakarta</div><div class="sm">The crew's back</div></div>
+
+  <p class="lede">First table since Berlin. Same faces, <em>louder stories</em>, one long dinner.</p>
+
+  <div class="pills"><div class="pill">Mon 14 Dec</div><div class="pill">6.30 pm</div><div class="pill">@ Manzo</div></div>
+
+  <div class="card">
+    <div class="hd"><span>Dinner package</span><strong>IDR 275K++/pax</strong></div>
+    <div class="row"><div class="lbl">Appetizer</div><div><p>Manzo Salad + Crispy Truffle Pizza</p><div class="note">One platter to share</div></div></div>
+    <div class="row"><div class="lbl">Main</div><div><p>Slow-Cooked Ragù Pappardelle</p><span class="or">— or —</span><p>Oxtail Fried Rice</p></div></div>
   </div>
 
-  <div class="eyebrow mono">Asia Berlin Summit — the reunion</div>
-  <h1>After<br>Berlin<span>.</span></h1>
-  <p class="lede">The first table since Berlin. Same crew, the stories we haven't finished telling, and one long dinner back home in Jakarta.</p>
+  <div class="gw"><div class="k">+ Add-on</div><div class="v">Glühwein</div><div class="p">IDR 180K++</div><div class="s">per person</div></div>
 
-  <dl class="when">
-    <div><dt class="mono">Date</dt><dd>Mon, 14 Dec 2026</dd></div>
-    <div><dt class="mono">Time</dt><dd>6.30 pm</dd></div>
-    <div><dt class="mono">Where</dt><dd>Manzo</dd></div>
-  </dl>
+  <div class="fine">IDR 275.000++ · Glühwein IDR 180.000++ · ++ tax &amp; service</div>
 
-  <section class="menu">
-    <h2>Dinner package <span class="price">IDR 275.000++ / pax</span></h2>
-    <div class="course">
-      <div class="lbl mono">Appetizer</div>
-      <p>Manzo Salad<br>+ Crispy Truffle Pizza</p>
-      <p class="note">Served together on one platter</p>
-    </div>
-    <div class="course">
-      <div class="lbl mono">Main — choose one</div>
-      <p>Slow-Cooked Ragù Pappardelle</p>
-      <span class="or">or</span>
-      <p>Oxtail Fried Rice</p>
-    </div>
-  </section>
-  <div style="flex:1;min-height:36px"></div>
-
-  <div class="addon">
-    <div>
-      <div class="k mono">Add-on</div>
-      <div class="v">Glühwein</div>
-      <div class="s">A Berlin December, poured in Jakarta.</div>
-    </div>
-    <div class="p">IDR 180.000++<small>per person</small></div>
-  </div>
-
-  <div class="foot mono"><span>talkaboutdays.com</span><span>++ subject to tax &amp; service</span></div>
+  <div class="strip bot">Pappardelle<b>✺</b>Truffle Pizza<b>✺</b>Oxtail Fried Rice<b>✺</b>Glühwein<b>✺</b>Pappardelle<b>✺</b>Truffle Pizza<b>✺</b>Oxtail Fried Rice<b>✺</b>Glühwein</div>
 </div>
 </body>
 </html>
