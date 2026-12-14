@@ -209,7 +209,7 @@ h1, h2, h3, p, ol, ul, dl, dd, figure { margin: 0; padding: 0; }
 .bar .pic { width: 23mm; height: 23mm; aspect-ratio: auto; border-radius: 1.6mm; }
 .bar .pic.ph i { font-size: 7pt; }
 .bar .pic.ph b { font-size: 5pt; }
-.nightbox { margin-top: 6mm; background: var(--accent); color: var(--blush); border-radius: 3mm; padding: 6mm 7mm; }
+.nightbox { margin-top: 8mm; background: var(--accent); color: var(--blush); border-radius: 3mm; padding: 6mm 7mm; }
 .nightbox .eyebrow { color: var(--blush); }
 .nightbox ol { list-style: none; margin-top: 2mm; }
 .nightbox li { display: grid; grid-template-columns: 18mm 1fr; padding: 2mm 0; border-top: 1px solid rgba(246,215,223,.35); font-size: 9.6pt; }

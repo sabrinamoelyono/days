@@ -37,9 +37,7 @@ TIPS = [
 HOODS = [
     ("Chinatown", "Yaowarat after dark", "Neon, street food and some of the best bars in Asia hidden in old shophouses. Messenger Service, G.O.D, Teens of Thailand and Hex Bar are all here — Soi Nana (not the Sukhumvit one) is the bar alley."),
     ("Talat Noi & Song Wat", "The creative riverside", "Old warehouses and Chinese-Thai shophouses turned into bakeries, coffee roasters, record bars and shops. Day 2 morning lives here; Clutch and Such A Small World too."),
-    ("Old Town", "Nang Loeng & Rattanakosin", "Bangkok's historic heart, slower and more local. Two of the trip's listening spots — Ssoundnamm by day and Yayyyyy Record Bar by night — are here."),
     ("Sukhumvit", "Thonglor & Phrom Phong", "Glossy, late and full of speakeasies. Find The Locker Room, Rabbit Hole, Tichuca, Bar 335 and Havana Social make the Day 1 route."),
-    ("Sathorn", "Jazz & natural wine", "Business by day, quietly good by night: smalls for jazz, Mod Kaew for natural wine."),
     ("Khao Yai", "The day trip", "Around three hours north-east of the city: rolling hills, fresh air, Toscana Valley and the Hokkaido Flower Park. The cool-down after the countdown."),
 ]
 
@@ -73,12 +71,10 @@ DAYTIME = [
     ("Matchamaru", "Talat Noi · Matcha", "For the matcha girls", "Day 2 · morning"),
     ("Song Viet", "Song Wat · Vietnamese", "Pho on Song Wat Road", "Day 2 · morning"),
     ("Such A Small World", "Talat Noi · Listening room & café", "Headphones, no walls", "Day 2 · daytime"),
-    ("Ssoundnamm", "Nang Loeng · Listening café", "Thai '80s and '90s on vinyl", "Day 2 · daytime"),
     ("Ravello", "Toscana Valley, Khao Yai · Café", "Coffee with a valley view", "Day 3 · 15:00"),
 ]
 DAYTIME_DESC = {
     "Such A Small World": "A co-playing space by a DJ-founded creative group: living-room corners, a listening room with headphones and a café. Open noon to 10pm.",
-    "Ssoundnamm": "Part café, part listening bar, playing Thai music from the '80s and '90s on real vinyl. Daytime only (9am–6pm), closed Wednesdays.",
 }
 
 SHOPS = [("Garçon", "Song Wat"), ("Copenn", "Perfume"), ("Tudi", "Eyewear")]
@@ -121,15 +117,6 @@ BARS = [
     ("Clutch", "Talat Noi · Records & bar", "Vintage speakers, concrete walls",
      "Second floor of The Warehouse Talad Noi: antique furniture, vintage speakers, music first. Open Tuesday to Friday, 6pm–2am.",
      "Day 3 · Chinatown route", "Chinatown"),
-    ("smalls", "Sathorn · Jazz bar", "The jazz session",
-     "A small, characterful jazz bar in Sathorn. Live sets, a crowd that listens.",
-     "Day 3 · Sathorn route", "Sathorn"),
-    ("Mod Kaew", "Sathorn · Natural wine", "Skin contact, low lights",
-     "Natural wine in Sathorn. The slower option for the last night.",
-     "Day 3 · Sathorn route", "Sathorn"),
-    ("Yayyyyy Record Bar", "Nang Loeng · Record bar", "As cosy as it gets",
-     "A record bar in the historic Nang Loeng neighbourhood of the Old Town. Small, warm, all about the music.",
-     "Day 3 · vinyl", "Vinyl"),
     ("aftersun Listening Bar", "Bang Bon · Listening bar", "A '70s room on the edge of town",
      "In a former dormitory room in Bang Bon: dark walls, low light, rotating taps and live vinyl sets. Open 5pm–midnight, closed Tuesdays. Far west — plan the ride.",
      "Day 3 · vinyl", "Vinyl"),
@@ -280,24 +267,25 @@ pages.append(page(9, opener("Restaurants", "Where to", "eat.", "The tables, coun
 pages.append(page(10, "".join(eat_card(i + 1, *EAT_ITEMS[i]) for i in range(2, 6))))
 
 day_items = [(n, a, l, DAYTIME_DESC.get(n, ""), w, "By day") for n, a, l, w in DAYTIME]
-pages.append(page(11, opener("Cafés & listening rooms", "By", "day.", "Day 2 morning lives in Song Wat and Talat Noi: bread, coffee, matcha, pho and records. Walk it slowly.", "9 picks · Song Wat · Talat Noi · Khao Yai")
+pages.append(page(11, opener("Cafés & listening rooms", "By", "day.", "Day 2 morning lives in Song Wat and Talat Noi: bread, coffee, matcha, pho and records. Walk it slowly.", "8 picks · Song Wat · Talat Noi · Khao Yai")
                   + '<div class="boxes">' + "".join(box(i + 1, *day_items[i]) for i in range(6)) + "</div>"))
 shops = "".join(f'<div><b>{e(n)}</b><span>{e(s)}</span></div>' for n, s in SHOPS)
-pages.append(page(12, '<div class="boxes">' + "".join(box(i + 1, *day_items[i]) for i in range(6, 9)) + "</div>"
+pages.append(page(12, '<div class="boxes">' + "".join(box(i + 1, *day_items[i]) for i in range(6, 8)) + "</div>"
                   + f'<div class="shopbox"><span class="k">Shop the street</span>{shops}</div>'))
 
-pages.append(page(13, opener("Bars", "Stay out", "late.", "The nights are the treatment. Every bar on the routes, grouped by night and neighbourhood: Sukhumvit on Day 1, Chinatown, Sathorn and the record bars on Day 3.", "19 bars · Chinatown · Sukhumvit · Sathorn · Vinyl")
+pages.append(page(13, opener("Bars", "Stay out", "late.", "The nights are the treatment. Every bar on the routes, grouped by night and neighbourhood: Sukhumvit on Day 1, Chinatown and Talat Noi on Day 3.", "16 bars · Sukhumvit · Chinatown · Talat Noi")
                   + '<div class="barlist">' + "".join(bar_row(i + 1, *BARS[i]) for i in range(6)) + "</div>", "dark"))
-pages.append(page(14, '<div class="barlist">' + "".join(bar_row(i + 1, *BARS[i]) for i in range(6, 13)) + "</div>", "dark"))
-pages.append(page(15, '<div class="barlist">' + "".join(bar_row(i + 1, *BARS[i]) for i in range(13, 19)) + "</div>", "dark"))
-
-pages.append(page(16, opener("New Year's Eve", "The", "countdown.", "Thursday 31 December. One room, one sound system, one reason to stay past midnight.")
-                  + tip_cards(NYE)
+pages.append(page(14, '<div class="barlist">' + "".join(bar_row(i + 1, *BARS[i]) for i in range(6, 12)) + "</div>", "dark"))
+pages.append(page(15, '<div class="barlist">' + "".join(bar_row(i + 1, *BARS[i]) for i in range(12, 16)) + "</div>"
                   + '''<div class="nightbox"><p class="eyebrow">The Bangkok bar night, prescribed</p><ol>
 <li><span class="t">19:00</span><span>First drink somewhere serious — Messenger Service sets the tone</span></li>
 <li><span class="t">20:00</span><span>Dinner, then a short rest. Nobody peaks at 9pm</span></li>
-<li><span class="t">22:00</span><span>Pick one neighbourhood and stay in it: Sukhumvit, Chinatown or Sathorn</span></li>
-<li><span class="t">01:00</span><span>One listening bar to land the night</span></li></ol></div>'''))
+<li><span class="t">22:00</span><span>Pick one neighbourhood and stay in it: Sukhumvit or Chinatown</span></li>
+<li><span class="t">01:00</span><span>One listening bar to land the night</span></li></ol></div>''', "dark"))
+
+pages.append(page(16, opener("New Year's Eve", "The", "countdown.", "Thursday 31 December. One room, one sound system, one reason to stay past midnight.")
+                  + tip_cards(NYE)
+))
 
 logi = "".join(f'<div class="logi"><h3>{e(t)}</h3><p>{e(b)}</p></div>' for t, b in LOGISTICS)
 pages.append(page(17, opener("Logistics", "On the", "ground.", "Arrival, transport, money and data. The practical bit, so the rest can be anything but.")

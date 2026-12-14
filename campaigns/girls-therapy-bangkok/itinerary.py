@@ -30,7 +30,7 @@ DAYS = [
             ("Matcha", "Matchamaru"),
             ("Pho", "Song Viet"),
             ("Shop", "Garçon · Copenn (perfume) · Tudi (eyewear)"),
-            ("Listen", "Such A Small World · Ssoundnamm"),
+            ("Listen", "Such A Small World"),
         ]),
         ("12:00", "Lunch", [("Table", "Lim Lao Sar fishball noodle / Urai braised goose")]),
         ("13:00", "Shopping at Platinum Mall", []),
@@ -50,8 +50,7 @@ DAYS = [
         ("21:00", "Bar crawl, pick your route", [
             ("Route", "Don't Open The Fridge · Dry Wave Cocktail · Muin"),
             ("Chinatown", "Teens of Thailand · G.O.D · Hex Bar · Clutch"),
-            ("Sathorn", "smalls (jazz) · Mod Kaew (natural wine)"),
-            ("Vinyl", "Yayyyyy Record Bar · aftersun Listening Bar"),
+            ("Vinyl", "aftersun Listening Bar"),
         ]),
     ]),
     dict(n="04", date="Sat 02 Jan 2027", name="Discharge", theme="dark", photo="room.jpg", main=None,
