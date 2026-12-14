@@ -46,7 +46,8 @@ DAYS = [
         ("16:00", "Hokkaido Flower Park", []),
         ("", "Back to Bangkok", []),
         ("19:00", "Dinner around Banthat Thong", []),
-        ("21:00", "Bar crawl", [("Route", "Don't Open The Fridge · Dry Wave Cocktail · Muin")]),
+        ("21:00", "Bar crawl", [("Route", "Don't Open The Fridge · Dry Wave Cocktail · Muin"),
+                                 ("Vinyl", "Yayyyyy Record Bar · aftersun Listening Bar")]),
     ]),
     dict(n="04", date="Sat 02 Jan 2027", name="Discharge", theme="dark", photo="room.jpg", main=None,
          rx=("Prognosis", "excellent", "Side effects", "already planning the next one"), rows=[
