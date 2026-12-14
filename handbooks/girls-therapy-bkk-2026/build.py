@@ -290,7 +290,7 @@ pages.append(page(16, opener("New Year's Eve", "The", "countdown.", "Thursday 31
 logi = "".join(f'<div class="logi"><h3>{e(t)}</h3><p>{e(b)}</p></div>' for t, b in LOGISTICS)
 pages.append(page(17, opener("Logistics", "On the", "ground.", "Arrival, transport, money and data. The practical bit, so the rest can be anything but.")
                   + f'<div class="logis">{logi}</div>'
-                  + '<aside class="contact"><p class="eyebrow">Your DAYS lead</p><p>Your DAYS trip lead is on WhatsApp the whole way. If anything goes sideways — hotel, bookings, transport, a bar that\'s closed — that\'s your first call.</p></aside>'))
+                  + '<aside class="contact"><p class="eyebrow">Your DAYS lead</p><p>Your DAYS trip lead is on WhatsApp the whole way. If anything goes sideways — hotel, bookings, transport, a bar that\'s closed — that\'s your first call.</p><p class="phones">WhatsApp &nbsp;+62 812-2000-0185 &nbsp;/&nbsp; +62 818-0690-0911 (Uty)</p></aside>'))
 
 pages.append('''<section class="page closing">
   <img class="cover-mark" src="img/days-champ.png" alt="DAYS">
@@ -298,7 +298,7 @@ pages.append('''<section class="page closing">
     <p class="big">You didn't book this trip to tick a box. You booked it because some years need a group chat, and this one needed Bangkok.</p>
     <p>We built this guide so you spend zero time figuring out where to eat, drink or be — and all of it doing exactly that, with your girls. The rest is yours.</p></div>
   <div class="stamp">Discharged<small>Prognosis: excellent</small></div>
-  <p class="sign">DAYS · Jakarta · New Year's 2026 &nbsp;·&nbsp; talkaboutdays.com</p>
+  <p class="sign">DAYS · Jakarta · New Year's 2026 &nbsp;·&nbsp; talkaboutdays.com<br>WhatsApp +62 812-2000-0185 / +62 818-0690-0911 (Uty)</p>
 </section>''')
 
 css = (HERE / "handbook.css").read_text()
