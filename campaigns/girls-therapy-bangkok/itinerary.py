@@ -127,10 +127,11 @@ def splice(html, sections):
     return html[:start] + "\n\n".join(sections) + "\n\n" + html[end:]
 
 
-for fname, make in (("slides.html", feed_section), ("stories.html", story_section)):
-    p = HERE / fname
-    h = p.read_text()
-    h = re.sub(r"(\d\d) / 0[67]</span>", lambda m: f"{m.group(1)} / {TOTAL:02d}</span>", h)
-    h = splice(h, [make(i, d) for i, d in enumerate(DAYS)])
-    p.write_text(h)
-print("wrote slides 07–10")
+if __name__ == "__main__":
+    for fname, make in (("slides.html", feed_section), ("stories.html", story_section)):
+        p = HERE / fname
+        h = p.read_text()
+        h = re.sub(r"(\d\d) / 0[67]</span>", lambda m: f"{m.group(1)} / {TOTAL:02d}</span>", h)
+        h = splice(h, [make(i, d) for i, d in enumerate(DAYS)])
+        p.write_text(h)
+    print("wrote slides 07–10")
