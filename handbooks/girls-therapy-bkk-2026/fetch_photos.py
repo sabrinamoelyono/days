@@ -38,7 +38,7 @@ SOURCES = {
     "dry-wave-cocktail": ["bars/dry-wave-cocktail-studio", "bars/dry-wave"],
     "muin": ["bars/muin", "restaurants/muin"],
     "supanniga-eating-room": ["restaurants/supanniga-eating-room"],
-    "lim-lao-sar": ["restaurants/lim-lao-ngow", "restaurants/lim-lao-sar"],
+    "lim-lao-sar": ["restaurants/lim-lao-sar"],  # not lim-lao-ngow: that is a different shop
     "urai-braised-goose": ["restaurants/urai-braised-goose"],
     "phed-mark": ["restaurants/phed-mark"],
     "som-tum-pot": ["restaurants/som-tum-pot"],
