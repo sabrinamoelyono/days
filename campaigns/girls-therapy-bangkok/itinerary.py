@@ -18,7 +18,7 @@ DAYS = [
         ("19:00", "Dinner", [("Table", "Supanniga")]),
         ("20:00", "Hotel check-in", []),
         ("", "Rest &amp; refresh", []),
-        ("22:00", "Bar crawl", [("Route", "Find The Locker Room · Tichuca Rooftop Bar · Freaking Out The Neighbour")]),
+        ("22:00", "Bar crawl", [("Route", "Find The Locker Room · Tichuca Rooftop Bar · Rabbit Hole")]),
     ]),
     dict(n="02", date="Thu 31 Dec 2026", name="The countdown", theme="dark", photo="chinatown-clean.jpg", main=6,
          rx=("Take with", "comfortable shoes", "Side effects", "shopping bags, hugging strangers at midnight"), rows=[
