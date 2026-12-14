@@ -11,14 +11,15 @@ HERE = Path(__file__).parent
 # (time, activity, picks) — picks are (label, names) pairs shown under the activity.
 DAYS = [
     dict(n="01", date="Wed 30 Dec 2026", name="Intake", theme="light", photo="bar.jpg", main=6,
-         rx=("Take with", "pre-drinks on MITR Street", "Side effects", "forgetting what day it is"), rows=[
+         rx=("Take with", "Messenger Service", "Side effects", "forgetting what day it is"), rows=[
         ("10:00", "Jakarta to Bangkok", []),
         ("13:00", "Airport pick-up", []),
-        ("15:00", "Pre-drinks on MITR Street", []),
-        ("19:00", "Dinner", [("Table", "Supanniga")]),
-        ("20:00", "Hotel check-in", []),
+        ("15:00", "Hotel check-in", []),
         ("", "Rest &amp; refresh", []),
-        ("22:00", "Bar crawl", [("Route", "Find The Locker Room · Tichuca Rooftop Bar · Rabbit Hole")]),
+        ("19:00", "First drink", [("Bar", "Messenger Service, Chinatown")]),
+        ("20:00", "Dinner", [("Table", "Supanniga")]),
+        ("22:00", "Bar crawl", [("Route", "Find The Locker Room · Tichuca Rooftop Bar · Rabbit Hole"),
+                                 ("Or", "Bar 335 · Havana Social · Abandoned Mansion")]),
     ]),
     dict(n="02", date="Thu 31 Dec 2026", name="The countdown", theme="dark", photo="chinatown-clean.jpg", main=6,
          rx=("Take with", "comfortable shoes", "Side effects", "shopping bags, hugging strangers at midnight"), rows=[
@@ -29,13 +30,13 @@ DAYS = [
             ("Matcha", "Matchamaru"),
             ("Pho", "Song Viet"),
             ("Shop", "Garçon · Copenn (perfume) · Tudi (eyewear)"),
+            ("Listen", "Such A Small World · Ssoundnamm"),
         ]),
         ("12:00", "Lunch", [("Table", "Lim Lao Sar fishball noodle / Urai braised goose")]),
         ("13:00", "Shopping at Platinum Mall", []),
         ("17:00", "Back to the hotel", []),
         ("20:00", "Rest &amp; refresh, dinner", []),
-        ("21:00", "New Year's Eve: Fatboy Slim", []),
-        ("", "Back to the hotel", []),
+        ("21:00", "New Year's Eve: Fatboy Slim", [("Pre-party", "Aether (optional)")]),
     ]),
     dict(n="03", date="Fri 01 Jan 2027", name="Aftercare", theme="light", photo="windmill.jpg", main=2,
          rx=("Dosage", "one slow valley day", "Side effects", "too many flower photos"), rows=[
@@ -46,8 +47,12 @@ DAYS = [
         ("16:00", "Hokkaido Flower Park", []),
         ("", "Back to Bangkok", []),
         ("19:00", "Dinner around Banthat Thong", []),
-        ("21:00", "Bar crawl", [("Route", "Don't Open The Fridge · Dry Wave Cocktail · Muin"),
-                                 ("Vinyl", "Yayyyyy Record Bar · aftersun Listening Bar")]),
+        ("21:00", "Bar crawl, pick your route", [
+            ("Route", "Don't Open The Fridge · Dry Wave Cocktail · Muin"),
+            ("Chinatown", "Teens of Thailand · G.O.D · Hex Bar · Clutch"),
+            ("Sathorn", "smalls (jazz) · Mod Kaew (natural wine)"),
+            ("Vinyl", "Yayyyyy Record Bar · aftersun Listening Bar"),
+        ]),
     ]),
     dict(n="04", date="Sat 02 Jan 2027", name="Discharge", theme="dark", photo="room.jpg", main=None,
          rx=("Prognosis", "excellent", "Side effects", "already planning the next one"), rows=[
