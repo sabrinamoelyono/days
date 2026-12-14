@@ -154,26 +154,32 @@ LOGISTICS = [
 ]
 
 
+NYE = [
+    ("Pre", "The pre-party", "Aether is the optional warm-up before the main event. Go if you want the night to start early; skip it if you'd rather save yourselves for midnight."),
+    ("Main", "The main event", "New Year's Eve with Fatboy Slim from 21:00. Get in early: the best spot is the one you claim before the room fills."),
+    ("Move", "Getting there & back", "Private transport is booked around the schedule. If you go off-script, expect Grab prices to surge around midnight — book before the countdown, not after."),
+    ("Wear", "What to wear", "Something you can dance in for four hours, shoes you can stand in for six. One small bag with a zip for your phone and cards."),
+    ("00:00", "The countdown", "Find each other before midnight. Pick a meeting point the moment you arrive — phones die, signal drops, crowds move."),
+    ("AM", "The morning after", "Day 3 starts slow on purpose: breakfast at the hotel, lunch at 10:00, then fresh air in Khao Yai. Hydrate before bed. Your future self will notice."),
+]
+
 # ---------------------------------------------------------------- components
 
 venue_missing = []
+CAMPAIGN = HERE.parent.parent / "campaigns" / "girls-therapy-bangkok" / "export"
 
 
 def num(i):
     return f'<span class="num">{i:02d}</span>'
 
 
-def head(n):
-    return f'''<header class="run"><img class="mark" src="img/days-cherry.png" alt="DAYS"><span>{e(RUNNING)}</span><span class="pg">{n:02d}</span></header>'''
-
-
-def head_dark(n):
-    return head(n).replace("days-cherry.png", "days-champ.png")
+def head(n, dark=False):
+    mark = "days-champ.png" if dark else "days-cherry.png"
+    return f'''<header class="run"><img class="mark" src="img/{mark}" alt="DAYS"><span>{e(RUNNING)}</span><span class="pg">{n:02d}</span></header>'''
 
 
 def page(n, body, cls=""):
-    h = head_dark(n) if "dark" in cls else head(n)
-    return f'<section class="page {cls}">{h}<div class="body">{body}</div></section>'
+    return f'<section class="page {cls}">{head(n, "dark" in cls)}<div class="body">{body}</div></section>'
 
 
 def opener(eyebrow, title, it, lede, meta=None):
@@ -182,31 +188,58 @@ def opener(eyebrow, title, it, lede, meta=None):
     return f'''<div class="opener"><p class="eyebrow">{e(eyebrow)}</p><h1>{e(title)}{it_html}</h1><p class="lede">{e(lede)}</p>{m}</div>'''
 
 
-def photo(name):
+def photo(name, cls=""):
     s = slug(name)
     if (HERE / "img" / "venues" / f"{s}.jpg").exists():
-        return f'<img class="pic" src="img/venues/{s}.jpg" alt="{e(name)}">'
+        return f'<img class="pic {cls}" src="img/venues/{s}.jpg" alt="{e(name)}">'
     venue_missing.append(s)
-    return f'<div class="pic ph"><b>Photo</b><i>{e(name)}</i></div>'
+    return f'<div class="pic ph {cls}"><b>Photo</b><i>{e(name)}</i></div>'
 
 
-def card(i, name, area, line, body, when, tag):
-    return f'''<article class="card">{photo(name)}
-  <div class="top">{num(i)}<span class="tag">{e(tag)}</span></div>
+def eat_card(i, name, area, line, body, when, tag, feat=False):
+    return f'''<article class="eat{' feat' if feat else ''}"><div>
+  <div class="top">{num(i)}<span class="tag{' solid' if feat else ''}">{e(tag)}</span></div>
   <h2>{e(name)}</h2><p class="area">{e(area)}</p><p class="line">{e(line)}</p>
-  <p class="desc">{e(body)}</p><p class="when">{e(when)}</p>
+  <p class="desc">{e(body)}</p><p class="when">{e(when)}</p></div>{photo(name, "sq")}
 </article>'''
 
 
-def cards(items, start, three=False):
-    return f'<div class="cards{" three" if three else ""}">' + "".join(card(start + i, *it) for i, it in enumerate(items)) + "</div>"
+def box(i, name, area, line, body, when, tag):
+    d = f'<p class="desc">{e(body)}</p>' if body else ""
+    return f'''<article class="box"><div>
+  <div class="top">{num(i)}<span class="tag">{e(tag)}</span></div>
+  <h2>{e(name)}</h2><p class="area">{e(area)}</p><p class="line">{e(line)}</p>{d}<p class="when">{e(when)}</p></div>{photo(name)}
+</article>'''
 
 
-def strip_tags(s):
-    return re.sub(r"<[^>]+>", "", s).replace("&amp;", "&")
+def bar_row(i, name, area, line, body, when, tag):
+    return f'''<article class="bar">{num(i)}
+  <div><h2>{e(name)}<span class="area">{e(area)}</span><span class="tag">{e(tag)}</span></h2>
+  <p class="line">{e(line)}</p><p class="desc">{e(body)}</p><p class="when">{e(when)}</p></div>{photo(name)}
+</article>'''
+
+
+def tip_cards(items):
+    return '<div class="tips cards2">' + "".join(
+        f'<div class="tip"><span class="code">{e(c)}</span><h3>{e(t)}</h3><p>{e(b)}</p></div>' for c, t, b in items) + "</div>"
+
+
+def day_slide_img(n):
+    """Copy the campaign's day slide into img/days/, trimming its slide-number footer."""
+    from PIL import Image
+    src = sorted(CAMPAIGN.glob(f"girls-therapy-{6 + n:02d}-day-{n}.png"))
+    out = HERE / "img" / "days" / f"day-{n}.jpg"
+    out.parent.mkdir(exist_ok=True)
+    if src:
+        im = Image.open(src[0]).convert("RGB")
+        im.crop((0, 0, im.width, im.height - 170)).save(out, quality=90)
+    return f"img/days/day-{n}.jpg"
 
 
 # ---------------------------------------------------------------- pages
+# Same section order as the Primavera handbook: cover · the guide · before you land ·
+# the city decoded · (treatment schedule) · where to eat · the daytime boxes · stay out late ·
+# the main event · on the ground · closing.
 
 pages = []
 pages.append('''<section class="page cover">
@@ -222,54 +255,52 @@ pages.append('''<section class="page cover">
   <dl class="facts"><div><dt>Dates</dt><dd>30 Dec — 02 Jan</dd></div><div><dt>The night</dt><dd>NYE with Fatboy Slim</dd></div><div><dt>Course</dt><dd>4 days, 3 nights</dd></div></dl>
 </section>''')
 
-toc = [("Before you land", "Pre-session notes", 3), ("Bangkok, decoded", "The city", 4), ("Treatment schedule", "Day by day", 5),
-       ("Where to eat", "Restaurants", 6), ("By day", "Cafés, coffee & listening", 8), ("After dark", "Bars", 9),
-       ("On the ground", "Logistics", 15)]
+toc = [("Before you land", "Pre-session notes", 3), ("Bangkok, decoded", "The city", 4),
+       ("Treatment schedule", "Day by day", 5), ("Where to eat", "Restaurants", 9),
+       ("By day", "Cafés & listening rooms", 11), ("Stay out late", "Bars", 13),
+       ("The countdown", "New Year's Eve", 16), ("On the ground", "Logistics", 17)]
 toc_html = "".join(f'<li><span class="num">{p:02d}</span><span class="t">{e(t)}</span><span class="s">{e(s)}</span></li>' for t, s, p in toc)
-pages.append(page(2, opener("Inside", "Your", "file.", "Everything we'd tell a friend flying in for New Year's: where to eat, where to drink, which neighbourhood is which, and how the four days run. Built by DAYS so you spend zero time searching and all of it being there.")
+pages.append(page(2, opener("Inside", "The", "guide.", "Everything we'd tell a friend flying in for New Year's: where to eat, where to drink, which neighbourhood is which, and how the four days run. Built by DAYS so you spend zero time searching and all of it being there.")
                   + f'<ol class="toc">{toc_html}</ol>'))
 
-tips = "".join(f'<div class="tip"><span class="code">{e(c)}</span><h3>{e(t)}</h3><p>{e(b)}</p></div>' for c, t, b in TIPS)
-pages.append(page(3, opener("Pre-session notes", "Before you", "land.", "Six things to know before you touch down in Bangkok.") + f'<div class="tips">{tips}</div>'))
+pages.append(page(3, opener("Pre-session notes", "Before you", "land.", "Everything you need to know before you touch down in Bangkok.") + tip_cards(TIPS)))
 
 hoods = "".join(f'<div class="hood"><div><h2>{e(n)}</h2><p class="kick">{e(k)}</p></div><p class="desc">{e(d)}</p></div>' for n, k, d in HOODS)
-pages.append(page(4, '<div class="band" style="background-image:url(img/street.jpg)"><span class="cap">Bangkok after dark</span></div>'
-                  + opener("The city", "Bangkok,", "decoded.", "A city of neighbourhoods that feel like different cities. Here's where the trip takes you.") + f'<div class="hoods">{hoods}</div>'))
+pages.append(page(4, opener("The city", "Bangkok,", "decoded.", "A city of neighbourhoods that feel like different cities, each with its own pace, its own regulars, its own rules.") + f'<div class="hoods">{hoods}</div>'))
 
-sched = []
-for d in DAYS:
-    items = []
-    for i, (t, act, _picks) in enumerate(d["rows"]):
-        items.append(f'<li class="{"main" if i == d["main"] else ""}"><span class="t">{e(t)}</span><span>{e(strip_tags(act))}</span></li>')
-    sched.append(f'''<div class="sday"><div class="hd"><b>Day {d["n"]}</b><span>{e(d["date"])}</span></div>
-<p class="nm">{e(d["name"])}</p><ol>{"".join(items)}</ol></div>''')
-pages.append(page(5, opener("Day by day", "Treatment", "schedule.", "Four days, two kinds of session: the days are for the food, the nights are the treatment. Every venue in the schedule has its own page in this guide.")
-                  + f'<div class="sched">{"".join(sched)}</div>', "dark"))
+for n in range(1, 5):
+    pages.append(page(4 + n, f'<img class="dayslide" src="{day_slide_img(n)}" alt="Day {n}">'
+                      + f'<p class="daynote">Treatment schedule · Day {n} of 4</p>', "dark" if n % 2 == 0 else ""))
 
-pages.append(page(6, opener("Restaurants", "Where to", "eat.", "The tables, counters and street-food roads in your schedule.", "6 picks · Day 1 to Day 3") + cards(EAT[:2], 1)))
-pages.append(page(7, cards(EAT[2:], 3)))
+EAT_ITEMS = [(*r, i == 0) for i, r in enumerate(EAT)]
+callout = '''<aside class="callout flat"><span class="code">Rx</span><div><p class="k">Book these first</p>
+<p>Supanniga on Day 1 and the New Year's Eve tables fill up early. Your DAYS lead books everything in the schedule — tell us now if you want to add a table.</p></div></aside>'''
+pages.append(page(9, opener("Restaurants", "Where to", "eat.", "The tables, counters and street-food roads on your schedule. Eat like a local, share everything.", "6 picks · Day 1 to Day 3")
+                  + callout + "".join(eat_card(i + 1, *EAT_ITEMS[i]) for i in range(2))))
+pages.append(page(10, "".join(eat_card(i + 1, *EAT_ITEMS[i]) for i in range(2, 6))))
 
 day_items = [(n, a, l, DAYTIME_DESC.get(n, ""), w, "By day") for n, a, l, w in DAYTIME]
+pages.append(page(11, opener("Cafés & listening rooms", "By", "day.", "Day 2 morning lives in Song Wat and Talat Noi: bread, coffee, matcha, pho and records. Walk it slowly.", "9 picks · Song Wat · Talat Noi · Khao Yai")
+                  + '<div class="boxes">' + "".join(box(i + 1, *day_items[i]) for i in range(6)) + "</div>"))
 shops = "".join(f'<div><b>{e(n)}</b><span>{e(s)}</span></div>' for n, s in SHOPS)
-pages.append(page(8, opener("Cafés, coffee & listening", "By", "day.", "Day 2 morning in Song Wat and Talat Noi, plus the Khao Yai coffee stop.")
-                  + cards(day_items[:6], 1, three=True)))
-pages.append(page(9, cards(day_items[6:], 7, three=True)
-                  + f'<div class="shops"><span class="k">Shop the street</span>{shops}</div>'
-                  + opener("Bars", "After", "dark.", "The nights are the treatment. Every bar on the routes, grouped by night and neighbourhood.", "19 bars · Chinatown · Sukhumvit · Sathorn · Vinyl").replace('class="opener"', 'class="opener" style="margin-top:9mm"'),
-                  "dark"))
-pages.append(page(10, cards(BARS[0:4], 1), "dark"))
-pages.append(page(11, cards(BARS[4:8], 5), "dark"))
-pages.append(page(12, cards(BARS[8:12], 9), "dark"))
-pages.append(page(13, cards(BARS[12:16], 13), "dark"))
-pages.append(page(14, cards(BARS[16:19], 17)
-                  + '''<div class="night"><p class="eyebrow">How to do a Bangkok bar night</p><ol>
+pages.append(page(12, '<div class="boxes">' + "".join(box(i + 1, *day_items[i]) for i in range(6, 9)) + "</div>"
+                  + f'<div class="shopbox"><span class="k">Shop the street</span>{shops}</div>'))
+
+pages.append(page(13, opener("Bars", "Stay out", "late.", "The nights are the treatment. Every bar on the routes, grouped by night and neighbourhood: Sukhumvit on Day 1, Chinatown, Sathorn and the record bars on Day 3.", "19 bars · Chinatown · Sukhumvit · Sathorn · Vinyl")
+                  + '<div class="barlist">' + "".join(bar_row(i + 1, *BARS[i]) for i in range(6)) + "</div>", "dark"))
+pages.append(page(14, '<div class="barlist">' + "".join(bar_row(i + 1, *BARS[i]) for i in range(6, 13)) + "</div>", "dark"))
+pages.append(page(15, '<div class="barlist">' + "".join(bar_row(i + 1, *BARS[i]) for i in range(13, 19)) + "</div>", "dark"))
+
+pages.append(page(16, opener("New Year's Eve", "The", "countdown.", "Thursday 31 December. One room, one sound system, one reason to stay past midnight.")
+                  + tip_cards(NYE)
+                  + '''<div class="nightbox"><p class="eyebrow">The Bangkok bar night, prescribed</p><ol>
 <li><span class="t">19:00</span><span>First drink somewhere serious — Messenger Service sets the tone</span></li>
 <li><span class="t">20:00</span><span>Dinner, then a short rest. Nobody peaks at 9pm</span></li>
 <li><span class="t">22:00</span><span>Pick one neighbourhood and stay in it: Sukhumvit, Chinatown or Sathorn</span></li>
-<li><span class="t">01:00</span><span>One listening bar to land the night</span></li></ol></div>''', "dark"))
+<li><span class="t">01:00</span><span>One listening bar to land the night</span></li></ol></div>'''))
 
 logi = "".join(f'<div class="logi"><h3>{e(t)}</h3><p>{e(b)}</p></div>' for t, b in LOGISTICS)
-pages.append(page(15, opener("Logistics", "On the", "ground.", "Arrival, transport, money and data. The practical bit, so the rest can be anything but.")
+pages.append(page(17, opener("Logistics", "On the", "ground.", "Arrival, transport, money and data. The practical bit, so the rest can be anything but.")
                   + f'<div class="logis">{logi}</div>'
                   + '<aside class="contact"><p class="eyebrow">Your DAYS lead</p><p>Your DAYS trip lead is on WhatsApp the whole way. If anything goes sideways — hotel, bookings, transport, a bar that\'s closed — that\'s your first call.</p></aside>'))
 

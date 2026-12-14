@@ -156,6 +156,72 @@ h1, h2, h3, p, ol, ul, dl, dd, figure { margin: 0; padding: 0; }
 .night li { display: grid; grid-template-columns: 18mm 1fr; padding: 1.6mm 0; border-bottom: 1px dashed var(--rule); font-size: 9.4pt; }
 .night li .t { font: 800 11pt/1.2 "Bricolage Grotesque", sans-serif; font-stretch: 80%; color: var(--accent); }
 .dark .night li .t { color: var(--champ); }
+
+/* =====================================================================
+   Primavera-handbook components, in Girls Therapy style
+   (same structure as handbooks/primavera-bcn-2026: tip cards, horizontal
+   restaurant cards with the photo on the right, two-column boxes, bar rows)
+   ===================================================================== */
+.opener h1 + .lede { padding-top: 4mm; border-top: 2.4pt solid var(--accent); }
+.dark .opener h1 + .lede { border-top-color: var(--champ); }
+
+/* tip cards (Before you land, New Year's Eve) */
+.tips.cards2 { gap: 5mm; }
+.tips.cards2 .tip { background: #FFF7F9; border: 1px solid rgba(215,25,90,.22); border-radius: 3mm; padding: 6mm; border-top-width: 1px; }
+.dark .tips.cards2 .tip { background: rgba(255,255,255,.05); border-color: rgba(241,221,174,.3); }
+.tips.cards2 .code { display: inline-block; background: var(--accent); color: var(--blush); padding: 1mm 2.2mm; border-radius: 1.2mm; margin-bottom: 3mm; }
+.dark .tips.cards2 .code { background: var(--champ); color: var(--plum); }
+
+/* treatment schedule pages: the campaign day slides */
+.dayslide { width: 100%; display: block; border-radius: 2mm; box-shadow: 0 6px 22px rgba(34,9,31,.25); }
+.daynote { font: 500 7pt/1.5 "DM Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-top: 4mm; text-align: center; }
+
+/* restaurants: horizontal card, photo right */
+.eat { display: grid; grid-template-columns: 1fr 50mm; gap: 6mm; background: #FFF7F9; border: 1px solid rgba(215,25,90,.22); border-radius: 3mm; padding: 5.5mm 6mm; margin-bottom: 5mm; }
+.eat.feat { border: 1.4px solid var(--accent); }
+.eat .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5mm; }
+.eat h2 { font: 800 21pt/1.02 "Bricolage Grotesque", sans-serif; font-stretch: 80%; font-variation-settings: "opsz" 96; text-transform: uppercase; margin-bottom: 1.2mm; }
+.eat .line, .box .line { font: italic 600 10.5pt/1.3 "Bodoni Moda", serif; font-variation-settings: "opsz" 28; color: var(--accent); margin: 2mm 0 1.6mm; }
+.eat .desc { font-size: 9pt; }
+.eat .pic { width: 50mm; height: 50mm; aspect-ratio: auto; border-radius: 2mm; }
+.pic.ph.sq i { font-size: 10pt; }
+
+/* daytime: two-column boxes with a thumbnail */
+.boxes { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+.box { display: grid; grid-template-columns: 1fr 25mm; gap: 3.5mm; background: #FFF7F9; border: 1px solid rgba(215,25,90,.22); border-radius: 3mm; padding: 4.5mm 5mm; }
+.box .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.4mm; }
+.box h2 { font: 800 13.5pt/1.05 "Bricolage Grotesque", sans-serif; font-stretch: 80%; text-transform: uppercase; }
+.box .area { margin-top: 1mm; }
+.box .desc { font-size: 8.4pt; line-height: 1.45; }
+.box .pic { width: 25mm; height: 25mm; aspect-ratio: auto; border-radius: 1.6mm; }
+.box .pic.ph i { font-size: 7.5pt; }
+.box .pic.ph b { font-size: 5pt; }
+.shopbox { margin-top: 5mm; background: var(--plum); color: var(--blush); border-radius: 3mm; padding: 5mm 6mm; display: grid; grid-template-columns: 34mm repeat(3, 1fr); gap: 4mm; align-items: baseline; }
+.shopbox .k { font: 500 7pt/1 "DM Mono", monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--champ); }
+.shopbox b { font: 800 13pt/1 "Bricolage Grotesque", sans-serif; font-stretch: 80%; text-transform: uppercase; display: block; }
+.shopbox span { font: italic 400 9.5pt/1.3 "Bodoni Moda", serif; }
+
+/* bars: rows with a thumbnail */
+.barlist { border-top: 2px solid currentColor; }
+.bar { display: grid; grid-template-columns: 9mm 1fr 23mm; gap: 4mm; align-items: start; padding: 3.6mm 0; border-bottom: 1px dashed var(--rule); }
+.bar .num { padding-top: 1.4mm; }
+.bar h2 { font: 800 14pt/1.05 "Bricolage Grotesque", sans-serif; font-stretch: 80%; text-transform: uppercase; }
+.bar h2 .area { font-family: "DM Mono", monospace; font-weight: 400; font-size: 6.6pt; letter-spacing: .1em; margin-left: 2mm; vertical-align: 2px; }
+.bar .tag { margin-left: 1.5mm; vertical-align: 3px; }
+.bar .line { font: italic 600 9.8pt/1.3 "Bodoni Moda", serif; font-variation-settings: "opsz" 28; color: var(--champ); margin: 1mm 0 .6mm; }
+.bar .desc { font-size: 8.6pt; line-height: 1.45; }
+.bar .when { font: 500 6.6pt/1 "DM Mono", monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-top: 1.2mm; }
+.bar .pic { width: 23mm; height: 23mm; aspect-ratio: auto; border-radius: 1.6mm; }
+.bar .pic.ph i { font-size: 7pt; }
+.bar .pic.ph b { font-size: 5pt; }
+.nightbox { margin-top: 6mm; background: var(--accent); color: var(--blush); border-radius: 3mm; padding: 6mm 7mm; }
+.nightbox .eyebrow { color: var(--blush); }
+.nightbox ol { list-style: none; margin-top: 2mm; }
+.nightbox li { display: grid; grid-template-columns: 18mm 1fr; padding: 2mm 0; border-top: 1px solid rgba(246,215,223,.35); font-size: 9.6pt; }
+.nightbox .t { font: 800 11pt/1.2 "Bricolage Grotesque", sans-serif; font-stretch: 80%; }
+
+/* restaurant callout: flat version */
+.callout.flat { transform: none; border-radius: 3mm; }
 </style></head>
 <body><section class="page cover">
   <div class="ph" style="background-image:url(img/chinatown-clean.jpg)"></div><div class="shade"></div>
@@ -168,151 +234,120 @@ h1, h2, h3, p, ol, ul, dl, dd, figure { margin: 0; padding: 0; }
   <div class="rxslip"><div class="h"><b>Rx</b><span>Patient: you + the girls<br>30 Dec 2026 — 02 Jan 2027</span></div>
     <dl><dt>Prescribed</dt><dd>New Year's in Bangkok</dd><dt>Dosage</dt><dd>Taken nightly, after dark</dd><dt>Side effects</dt><dd>Sore feet, no regrets</dd></dl></div>
   <dl class="facts"><div><dt>Dates</dt><dd>30 Dec — 02 Jan</dd></div><div><dt>The night</dt><dd>NYE with Fatboy Slim</dd></div><div><dt>Course</dt><dd>4 days, 3 nights</dd></div></dl>
-</section><section class="page "><header class="run"><img class="mark" src="img/days-cherry.png" alt="DAYS"><span>Girls Therapy · After Dark: Bangkok · NYE 2026</span><span class="pg">02</span></header><div class="body"><div class="opener"><p class="eyebrow">Inside</p><h1>Your <span class="it">file.</span></h1><p class="lede">Everything we&#x27;d tell a friend flying in for New Year&#x27;s: where to eat, where to drink, which neighbourhood is which, and how the four days run. Built by DAYS so you spend zero time searching and all of it being there.</p></div><ol class="toc"><li><span class="num">03</span><span class="t">Before you land</span><span class="s">Pre-session notes</span></li><li><span class="num">04</span><span class="t">Bangkok, decoded</span><span class="s">The city</span></li><li><span class="num">05</span><span class="t">Treatment schedule</span><span class="s">Day by day</span></li><li><span class="num">06</span><span class="t">Where to eat</span><span class="s">Restaurants</span></li><li><span class="num">08</span><span class="t">By day</span><span class="s">Cafés, coffee &amp; listening</span></li><li><span class="num">09</span><span class="t">After dark</span><span class="s">Bars</span></li><li><span class="num">15</span><span class="t">On the ground</span><span class="s">Logistics</span></li></ol></div></section><section class="page "><header class="run"><img class="mark" src="img/days-cherry.png" alt="DAYS"><span>Girls Therapy · After Dark: Bangkok · NYE 2026</span><span class="pg">03</span></header><div class="body"><div class="opener"><p class="eyebrow">Pre-session notes</p><h1>Before you <span class="it">land.</span></h1><p class="lede">Six things to know before you touch down in Bangkok.</p></div><div class="tips"><div class="tip"><span class="code">Time</span><h3>No jet lag</h3><p>Bangkok runs on the same clock as Jakarta (UTC+7). Land, drop your bags, and the day is still yours.</p></div><div class="tip"><span class="code">Heat</span><h3>The good season</h3><p>Late December is Bangkok&#x27;s cool, dry season — warm days around 30°C, easier evenings. Light layers, one cover-up for air-con.</p></div><div class="tip"><span class="code">Move</span><h3>Grab, boats, MRT</h3><p>Grab is the default for getting around. For Chinatown and Talat Noi, the MRT stops at Wat Mangkon; the river boats are the scenic option.</p></div><div class="tip"><span class="code">Cash</span><h3>Baht in your pocket</h3><p>Bars and restaurants take cards; street stalls, noodle shops and markets want cash. Keep some baht on you at all times.</p></div><div class="tip"><span class="code">Book</span><h3>Book the big ones</h3><p>New Year&#x27;s Eve tables, Supanniga and the cocktail bars fill up. Your DAYS lead handles the bookings in the schedule — tell us early if you want to add one.</p></div><div class="tip"><span class="code">Holiday</span><h3>1 Jan is a public holiday</h3><p>Some places change their hours on New Year&#x27;s Day. Everything in this guide is worth a quick check before you head out.</p></div></div></div></section><section class="page "><header class="run"><img class="mark" src="img/days-cherry.png" alt="DAYS"><span>Girls Therapy · After Dark: Bangkok · NYE 2026</span><span class="pg">04</span></header><div class="body"><div class="band" style="background-image:url(img/street.jpg)"><span class="cap">Bangkok after dark</span></div><div class="opener"><p class="eyebrow">The city</p><h1>Bangkok, <span class="it">decoded.</span></h1><p class="lede">A city of neighbourhoods that feel like different cities. Here&#x27;s where the trip takes you.</p></div><div class="hoods"><div class="hood"><div><h2>Chinatown</h2><p class="kick">Yaowarat after dark</p></div><p class="desc">Neon, street food and some of the best bars in Asia hidden in old shophouses. Messenger Service, G.O.D, Teens of Thailand and Hex Bar are all here — Soi Nana (not the Sukhumvit one) is the bar alley.</p></div><div class="hood"><div><h2>Talat Noi &amp; Song Wat</h2><p class="kick">The creative riverside</p></div><p class="desc">Old warehouses and Chinese-Thai shophouses turned into bakeries, coffee roasters, record bars and shops. Day 2 morning lives here; Clutch and Such A Small World too.</p></div><div class="hood"><div><h2>Old Town</h2><p class="kick">Nang Loeng &amp; Rattanakosin</p></div><p class="desc">Bangkok&#x27;s historic heart, slower and more local. Two of the trip&#x27;s listening spots — Ssoundnamm by day and Yayyyyy Record Bar by night — are here.</p></div><div class="hood"><div><h2>Sukhumvit</h2><p class="kick">Thonglor &amp; Phrom Phong</p></div><p class="desc">Glossy, late and full of speakeasies. Find The Locker Room, Rabbit Hole, Tichuca, Bar 335 and Havana Social make the Day 1 route.</p></div><div class="hood"><div><h2>Sathorn</h2><p class="kick">Jazz &amp; natural wine</p></div><p class="desc">Business by day, quietly good by night: smalls for jazz, Mod Kaew for natural wine.</p></div><div class="hood"><div><h2>Khao Yai</h2><p class="kick">The day trip</p></div><p class="desc">Around three hours north-east of the city: rolling hills, fresh air, Toscana Valley and the Hokkaido Flower Park. The cool-down after the countdown.</p></div></div></div></section><section class="page dark"><header class="run"><img class="mark" src="img/days-champ.png" alt="DAYS"><span>Girls Therapy · After Dark: Bangkok · NYE 2026</span><span class="pg">05</span></header><div class="body"><div class="opener"><p class="eyebrow">Day by day</p><h1>Treatment <span class="it">schedule.</span></h1><p class="lede">Four days, two kinds of session: the days are for the food, the nights are the treatment. Every venue in the schedule has its own page in this guide.</p></div><div class="sched"><div class="sday"><div class="hd"><b>Day 01</b><span>Wed 30 Dec 2026</span></div>
-<p class="nm">Intake</p><ol><li class=""><span class="t">10:00</span><span>Jakarta to Bangkok</span></li><li class=""><span class="t">13:00</span><span>Airport pick-up</span></li><li class=""><span class="t">15:00</span><span>Hotel check-in</span></li><li class=""><span class="t"></span><span>Rest &amp; refresh</span></li><li class=""><span class="t">19:00</span><span>First drink</span></li><li class=""><span class="t">20:00</span><span>Dinner</span></li><li class="main"><span class="t">22:00</span><span>Bar crawl</span></li></ol></div><div class="sday"><div class="hd"><b>Day 02</b><span>Thu 31 Dec 2026</span></div>
-<p class="nm">The countdown</p><ol><li class=""><span class="t">08:00</span><span>Breakfast</span></li><li class=""><span class="t">09:00</span><span>Song Wat &amp; Talat Noi</span></li><li class=""><span class="t">12:00</span><span>Lunch</span></li><li class=""><span class="t">13:00</span><span>Shopping at Platinum Mall</span></li><li class=""><span class="t">17:00</span><span>Back to the hotel</span></li><li class=""><span class="t">20:00</span><span>Rest &amp; refresh, dinner</span></li><li class="main"><span class="t">21:00</span><span>New Year&#x27;s Eve: Fatboy Slim</span></li></ol></div><div class="sday"><div class="hd"><b>Day 03</b><span>Fri 01 Jan 2027</span></div>
-<p class="nm">Aftercare</p><ol><li class=""><span class="t"></span><span>Breakfast at the hotel, slow morning</span></li><li class=""><span class="t">10:00</span><span>Lunch</span></li><li class="main"><span class="t">11:00</span><span>To Toscana Valley, Khao Yai</span></li><li class=""><span class="t">15:00</span><span>Café at Toscana Valley</span></li><li class=""><span class="t">16:00</span><span>Hokkaido Flower Park</span></li><li class=""><span class="t"></span><span>Back to Bangkok</span></li><li class=""><span class="t">19:00</span><span>Dinner around Banthat Thong</span></li><li class=""><span class="t">21:00</span><span>Bar crawl, pick your route</span></li></ol></div><div class="sday"><div class="hd"><b>Day 04</b><span>Sat 02 Jan 2027</span></div>
-<p class="nm">Discharge</p><ol><li class=""><span class="t">10:00</span><span>Hotel check-out</span></li><li class=""><span class="t">11:00</span><span>To the airport</span></li><li class=""><span class="t">15:00</span><span>Flight to Jakarta</span></li><li class=""><span class="t">19:00</span><span>Arrive in Jakarta</span></li></ol></div></div></div></section><section class="page "><header class="run"><img class="mark" src="img/days-cherry.png" alt="DAYS"><span>Girls Therapy · After Dark: Bangkok · NYE 2026</span><span class="pg">06</span></header><div class="body"><div class="opener"><p class="eyebrow">Restaurants</p><h1>Where to <span class="it">eat.</span></h1><p class="lede">The tables, counters and street-food roads in your schedule.</p><p class="meta">6 picks · Day 1 to Day 3</p></div><div class="cards"><article class="card"><img class="pic" src="img/venues/supanniga-eating-room.jpg" alt="Supanniga Eating Room">
-  <div class="top"><span class="num">01</span><span class="tag">Dinner</span></div>
+</section><section class="page "><header class="run"><img class="mark" src="img/days-cherry.png" alt="DAYS"><span>Girls Therapy · After Dark: Bangkok · NYE 2026</span><span class="pg">02</span></header><div class="body"><div class="opener"><p class="eyebrow">Inside</p><h1>The <span class="it">guide.</span></h1><p class="lede">Everything we&#x27;d tell a friend flying in for New Year&#x27;s: where to eat, where to drink, which neighbourhood is which, and how the four days run. Built by DAYS so you spend zero time searching and all of it being there.</p></div><ol class="toc"><li><span class="num">03</span><span class="t">Before you land</span><span class="s">Pre-session notes</span></li><li><span class="num">04</span><span class="t">Bangkok, decoded</span><span class="s">The city</span></li><li><span class="num">05</span><span class="t">Treatment schedule</span><span class="s">Day by day</span></li><li><span class="num">09</span><span class="t">Where to eat</span><span class="s">Restaurants</span></li><li><span class="num">11</span><span class="t">By day</span><span class="s">Cafés &amp; listening rooms</span></li><li><span class="num">13</span><span class="t">Stay out late</span><span class="s">Bars</span></li><li><span class="num">16</span><span class="t">The countdown</span><span class="s">New Year&#x27;s Eve</span></li><li><span class="num">17</span><span class="t">On the ground</span><span class="s">Logistics</span></li></ol></div></section><section class="page "><header class="run"><img class="mark" src="img/days-cherry.png" alt="DAYS"><span>Girls Therapy · After Dark: Bangkok · NYE 2026</span><span class="pg">03</span></header><div class="body"><div class="opener"><p class="eyebrow">Pre-session notes</p><h1>Before you <span class="it">land.</span></h1><p class="lede">Everything you need to know before you touch down in Bangkok.</p></div><div class="tips cards2"><div class="tip"><span class="code">Time</span><h3>No jet lag</h3><p>Bangkok runs on the same clock as Jakarta (UTC+7). Land, drop your bags, and the day is still yours.</p></div><div class="tip"><span class="code">Heat</span><h3>The good season</h3><p>Late December is Bangkok&#x27;s cool, dry season — warm days around 30°C, easier evenings. Light layers, one cover-up for air-con.</p></div><div class="tip"><span class="code">Move</span><h3>Grab, boats, MRT</h3><p>Grab is the default for getting around. For Chinatown and Talat Noi, the MRT stops at Wat Mangkon; the river boats are the scenic option.</p></div><div class="tip"><span class="code">Cash</span><h3>Baht in your pocket</h3><p>Bars and restaurants take cards; street stalls, noodle shops and markets want cash. Keep some baht on you at all times.</p></div><div class="tip"><span class="code">Book</span><h3>Book the big ones</h3><p>New Year&#x27;s Eve tables, Supanniga and the cocktail bars fill up. Your DAYS lead handles the bookings in the schedule — tell us early if you want to add one.</p></div><div class="tip"><span class="code">Holiday</span><h3>1 Jan is a public holiday</h3><p>Some places change their hours on New Year&#x27;s Day. Everything in this guide is worth a quick check before you head out.</p></div></div></div></section><section class="page "><header class="run"><img class="mark" src="img/days-cherry.png" alt="DAYS"><span>Girls Therapy · After Dark: Bangkok · NYE 2026</span><span class="pg">04</span></header><div class="body"><div class="opener"><p class="eyebrow">The city</p><h1>Bangkok, <span class="it">decoded.</span></h1><p class="lede">A city of neighbourhoods that feel like different cities, each with its own pace, its own regulars, its own rules.</p></div><div class="hoods"><div class="hood"><div><h2>Chinatown</h2><p class="kick">Yaowarat after dark</p></div><p class="desc">Neon, street food and some of the best bars in Asia hidden in old shophouses. Messenger Service, G.O.D, Teens of Thailand and Hex Bar are all here — Soi Nana (not the Sukhumvit one) is the bar alley.</p></div><div class="hood"><div><h2>Talat Noi &amp; Song Wat</h2><p class="kick">The creative riverside</p></div><p class="desc">Old warehouses and Chinese-Thai shophouses turned into bakeries, coffee roasters, record bars and shops. Day 2 morning lives here; Clutch and Such A Small World too.</p></div><div class="hood"><div><h2>Old Town</h2><p class="kick">Nang Loeng &amp; Rattanakosin</p></div><p class="desc">Bangkok&#x27;s historic heart, slower and more local. Two of the trip&#x27;s listening spots — Ssoundnamm by day and Yayyyyy Record Bar by night — are here.</p></div><div class="hood"><div><h2>Sukhumvit</h2><p class="kick">Thonglor &amp; Phrom Phong</p></div><p class="desc">Glossy, late and full of speakeasies. Find The Locker Room, Rabbit Hole, Tichuca, Bar 335 and Havana Social make the Day 1 route.</p></div><div class="hood"><div><h2>Sathorn</h2><p class="kick">Jazz &amp; natural wine</p></div><p class="desc">Business by day, quietly good by night: smalls for jazz, Mod Kaew for natural wine.</p></div><div class="hood"><div><h2>Khao Yai</h2><p class="kick">The day trip</p></div><p class="desc">Around three hours north-east of the city: rolling hills, fresh air, Toscana Valley and the Hokkaido Flower Park. The cool-down after the countdown.</p></div></div></div></section><section class="page "><header class="run"><img class="mark" src="img/days-cherry.png" alt="DAYS"><span>Girls Therapy · After Dark: Bangkok · NYE 2026</span><span class="pg">05</span></header><div class="body"><img class="dayslide" src="img/days/day-1.jpg" alt="Day 1"><p class="daynote">Treatment schedule · Day 1 of 4</p></div></section><section class="page dark"><header class="run"><img class="mark" src="img/days-champ.png" alt="DAYS"><span>Girls Therapy · After Dark: Bangkok · NYE 2026</span><span class="pg">06</span></header><div class="body"><img class="dayslide" src="img/days/day-2.jpg" alt="Day 2"><p class="daynote">Treatment schedule · Day 2 of 4</p></div></section><section class="page "><header class="run"><img class="mark" src="img/days-cherry.png" alt="DAYS"><span>Girls Therapy · After Dark: Bangkok · NYE 2026</span><span class="pg">07</span></header><div class="body"><img class="dayslide" src="img/days/day-3.jpg" alt="Day 3"><p class="daynote">Treatment schedule · Day 3 of 4</p></div></section><section class="page dark"><header class="run"><img class="mark" src="img/days-champ.png" alt="DAYS"><span>Girls Therapy · After Dark: Bangkok · NYE 2026</span><span class="pg">08</span></header><div class="body"><img class="dayslide" src="img/days/day-4.jpg" alt="Day 4"><p class="daynote">Treatment schedule · Day 4 of 4</p></div></section><section class="page "><header class="run"><img class="mark" src="img/days-cherry.png" alt="DAYS"><span>Girls Therapy · After Dark: Bangkok · NYE 2026</span><span class="pg">09</span></header><div class="body"><div class="opener"><p class="eyebrow">Restaurants</p><h1>Where to <span class="it">eat.</span></h1><p class="lede">The tables, counters and street-food roads on your schedule. Eat like a local, share everything.</p><p class="meta">6 picks · Day 1 to Day 3</p></div><aside class="callout flat"><span class="code">Rx</span><div><p class="k">Book these first</p>
+<p>Supanniga on Day 1 and the New Year's Eve tables fill up early. Your DAYS lead books everything in the schedule — tell us now if you want to add a table.</p></div></aside><article class="eat feat"><div>
+  <div class="top"><span class="num">01</span><span class="tag solid">Dinner</span></div>
   <h2>Supanniga Eating Room</h2><p class="area">Bangkok · Thai home cooking</p><p class="line">Family recipes, properly done</p>
-  <p class="desc">Home-style Thai cooking built on family recipes from Trat and Khon Kaen. Order more than you think, share everything.</p><p class="when">Day 1 · 20:00 dinner</p>
-</article><article class="card"><div class="pic ph"><b>Photo</b><i>Lim Lao Sar</i></div>
+  <p class="desc">Home-style Thai cooking built on family recipes from Trat and Khon Kaen. Order more than you think, share everything.</p><p class="when">Day 1 · 20:00 dinner</p></div><img class="pic sq" src="img/venues/supanniga-eating-room.jpg" alt="Supanniga Eating Room">
+</article><article class="eat"><div>
   <div class="top"><span class="num">02</span><span class="tag">Lunch</span></div>
   <h2>Lim Lao Sar</h2><p class="area">Chinatown · Fishball noodles</p><p class="line">The Chinatown noodle stop</p>
-  <p class="desc">Bouncy fishballs, clear broth, an old-school counter. Eat fast, eat well, move on.</p><p class="when">Day 2 · 12:00 lunch</p>
-</article></div></div></section><section class="page "><header class="run"><img class="mark" src="img/days-cherry.png" alt="DAYS"><span>Girls Therapy · After Dark: Bangkok · NYE 2026</span><span class="pg">07</span></header><div class="body"><div class="cards"><article class="card"><div class="pic ph"><b>Photo</b><i>Urai Braised Goose</i></div>
+  <p class="desc">Bouncy fishballs, clear broth, an old-school counter. Eat fast, eat well, move on.</p><p class="when">Day 2 · 12:00 lunch</p></div><div class="pic ph sq"><b>Photo</b><i>Lim Lao Sar</i></div>
+</article></div></section><section class="page "><header class="run"><img class="mark" src="img/days-cherry.png" alt="DAYS"><span>Girls Therapy · After Dark: Bangkok · NYE 2026</span><span class="pg">10</span></header><div class="body"><article class="eat"><div>
   <div class="top"><span class="num">03</span><span class="tag">Option</span></div>
   <h2>Urai Braised Goose</h2><p class="area">Chinatown · Braised goose</p><p class="line">The other lunch option</p>
-  <p class="desc">Slow-braised goose, the Teochew way. The alternative to noodles if you want something richer.</p><p class="when">Day 2 · 12:00 lunch</p>
-</article><article class="card"><div class="pic ph"><b>Photo</b><i>Phed Mark</i></div>
+  <p class="desc">Slow-braised goose, the Teochew way. The alternative to noodles if you want something richer.</p><p class="when">Day 2 · 12:00 lunch</p></div><div class="pic ph sq"><b>Photo</b><i>Urai Braised Goose</i></div>
+</article><article class="eat"><div>
   <div class="top"><span class="num">04</span><span class="tag">Lunch</span></div>
   <h2>Phed Mark</h2><p class="area">Ekkamai · Pad kra pao</p><p class="line">Spicy basil, done right</p>
-  <p class="desc">A whole menu built around pad kra pao, from food YouTuber Mark Wiens. Choose your spice level honestly.</p><p class="when">Day 3 · 10:00 lunch</p>
-</article><article class="card"><div class="pic ph"><b>Photo</b><i>Som Tum Pot</i></div>
+  <p class="desc">A whole menu built around pad kra pao, from food YouTuber Mark Wiens. Choose your spice level honestly.</p><p class="when">Day 3 · 10:00 lunch</p></div><div class="pic ph sq"><b>Photo</b><i>Phed Mark</i></div>
+</article><article class="eat"><div>
   <div class="top"><span class="num">05</span><span class="tag">Option</span></div>
   <h2>Som Tum Pot</h2><p class="area">Bangkok · Papaya salad</p><p class="line">Som tum before the road trip</p>
-  <p class="desc">Papaya salad and Isaan plates, the right fuel before three hours to Khao Yai.</p><p class="when">Day 3 · 10:00 lunch</p>
-</article><article class="card"><div class="pic ph"><b>Photo</b><i>Banthat Thong</i></div>
+  <p class="desc">Papaya salad and Isaan plates, the right fuel before three hours to Khao Yai.</p><p class="when">Day 3 · 10:00 lunch</p></div><div class="pic ph sq"><b>Photo</b><i>Som Tum Pot</i></div>
+</article><article class="eat"><div>
   <div class="top"><span class="num">06</span><span class="tag">Street food</span></div>
   <h2>Banthat Thong</h2><p class="area">Near Chula · Street food road</p><p class="line">Dinner, wherever smells best</p>
-  <p class="desc">A whole road of street food near Chulalongkorn University. We walk it and stop wherever the queue is longest.</p><p class="when">Day 3 · 19:00 dinner</p>
-</article></div></div></section><section class="page "><header class="run"><img class="mark" src="img/days-cherry.png" alt="DAYS"><span>Girls Therapy · After Dark: Bangkok · NYE 2026</span><span class="pg">08</span></header><div class="body"><div class="opener"><p class="eyebrow">Cafés, coffee &amp; listening</p><h1>By <span class="it">day.</span></h1><p class="lede">Day 2 morning in Song Wat and Talat Noi, plus the Khao Yai coffee stop.</p></div><div class="cards three"><article class="card"><div class="pic ph"><b>Photo</b><i>Ega Songwat</i></div>
+  <p class="desc">A whole road of street food near Chulalongkorn University. We walk it and stop wherever the queue is longest.</p><p class="when">Day 3 · 19:00 dinner</p></div><div class="pic ph sq"><b>Photo</b><i>Banthat Thong</i></div>
+</article></div></section><section class="page "><header class="run"><img class="mark" src="img/days-cherry.png" alt="DAYS"><span>Girls Therapy · After Dark: Bangkok · NYE 2026</span><span class="pg">11</span></header><div class="body"><div class="opener"><p class="eyebrow">Cafés &amp; listening rooms</p><h1>By <span class="it">day.</span></h1><p class="lede">Day 2 morning lives in Song Wat and Talat Noi: bread, coffee, matcha, pho and records. Walk it slowly.</p><p class="meta">9 picks · Song Wat · Talat Noi · Khao Yai</p></div><div class="boxes"><article class="box"><div>
   <div class="top"><span class="num">01</span><span class="tag">By day</span></div>
-  <h2>Ega Songwat</h2><p class="area">Song Wat · Bakery</p><p class="line">Bread for breakfast</p>
-  <p class="desc"></p><p class="when">Day 2 · morning</p>
-</article><article class="card"><div class="pic ph"><b>Photo</b><i>Wabi&#x27;s</i></div>
+  <h2>Ega Songwat</h2><p class="area">Song Wat · Bakery</p><p class="line">Bread for breakfast</p><p class="when">Day 2 · morning</p></div><div class="pic ph "><b>Photo</b><i>Ega Songwat</i></div>
+</article><article class="box"><div>
   <div class="top"><span class="num">02</span><span class="tag">By day</span></div>
-  <h2>Wabi&#x27;s</h2><p class="area">Song Wat · Bakery</p><p class="line">The other bread stop</p>
-  <p class="desc"></p><p class="when">Day 2 · morning</p>
-</article><article class="card"><div class="pic ph"><b>Photo</b><i>Local Boys Coffee</i></div>
+  <h2>Wabi&#x27;s</h2><p class="area">Song Wat · Bakery</p><p class="line">The other bread stop</p><p class="when">Day 2 · morning</p></div><div class="pic ph "><b>Photo</b><i>Wabi&#x27;s</i></div>
+</article><article class="box"><div>
   <div class="top"><span class="num">03</span><span class="tag">By day</span></div>
-  <h2>Local Boys Coffee</h2><p class="area">Song Wat · Coffee</p><p class="line">Coffee, round one</p>
-  <p class="desc"></p><p class="when">Day 2 · morning</p>
-</article><article class="card"><div class="pic ph"><b>Photo</b><i>Song Wat Coffee Roaster</i></div>
+  <h2>Local Boys Coffee</h2><p class="area">Song Wat · Coffee</p><p class="line">Coffee, round one</p><p class="when">Day 2 · morning</p></div><div class="pic ph "><b>Photo</b><i>Local Boys Coffee</i></div>
+</article><article class="box"><div>
   <div class="top"><span class="num">04</span><span class="tag">By day</span></div>
-  <h2>Song Wat Coffee Roaster</h2><p class="area">Song Wat · Coffee</p><p class="line">Coffee, round two</p>
-  <p class="desc"></p><p class="when">Day 2 · morning</p>
-</article><article class="card"><div class="pic ph"><b>Photo</b><i>Matchamaru</i></div>
+  <h2>Song Wat Coffee Roaster</h2><p class="area">Song Wat · Coffee</p><p class="line">Coffee, round two</p><p class="when">Day 2 · morning</p></div><div class="pic ph "><b>Photo</b><i>Song Wat Coffee Roaster</i></div>
+</article><article class="box"><div>
   <div class="top"><span class="num">05</span><span class="tag">By day</span></div>
-  <h2>Matchamaru</h2><p class="area">Talat Noi · Matcha</p><p class="line">For the matcha girls</p>
-  <p class="desc"></p><p class="when">Day 2 · morning</p>
-</article><article class="card"><div class="pic ph"><b>Photo</b><i>Song Viet</i></div>
+  <h2>Matchamaru</h2><p class="area">Talat Noi · Matcha</p><p class="line">For the matcha girls</p><p class="when">Day 2 · morning</p></div><div class="pic ph "><b>Photo</b><i>Matchamaru</i></div>
+</article><article class="box"><div>
   <div class="top"><span class="num">06</span><span class="tag">By day</span></div>
-  <h2>Song Viet</h2><p class="area">Song Wat · Vietnamese</p><p class="line">Pho on Song Wat Road</p>
-  <p class="desc"></p><p class="when">Day 2 · morning</p>
-</article></div></div></section><section class="page dark"><header class="run"><img class="mark" src="img/days-champ.png" alt="DAYS"><span>Girls Therapy · After Dark: Bangkok · NYE 2026</span><span class="pg">09</span></header><div class="body"><div class="cards three"><article class="card"><img class="pic" src="img/venues/such-a-small-world.jpg" alt="Such A Small World">
+  <h2>Song Viet</h2><p class="area">Song Wat · Vietnamese</p><p class="line">Pho on Song Wat Road</p><p class="when">Day 2 · morning</p></div><div class="pic ph "><b>Photo</b><i>Song Viet</i></div>
+</article></div></div></section><section class="page "><header class="run"><img class="mark" src="img/days-cherry.png" alt="DAYS"><span>Girls Therapy · After Dark: Bangkok · NYE 2026</span><span class="pg">12</span></header><div class="body"><div class="boxes"><article class="box"><div>
   <div class="top"><span class="num">07</span><span class="tag">By day</span></div>
-  <h2>Such A Small World</h2><p class="area">Talat Noi · Listening room &amp; café</p><p class="line">Headphones, no walls</p>
-  <p class="desc">A co-playing space by a DJ-founded creative group: living-room corners, a listening room with headphones and a café. Open noon to 10pm.</p><p class="when">Day 2 · daytime</p>
-</article><article class="card"><img class="pic" src="img/venues/ssoundnamm.jpg" alt="Ssoundnamm">
+  <h2>Such A Small World</h2><p class="area">Talat Noi · Listening room &amp; café</p><p class="line">Headphones, no walls</p><p class="desc">A co-playing space by a DJ-founded creative group: living-room corners, a listening room with headphones and a café. Open noon to 10pm.</p><p class="when">Day 2 · daytime</p></div><img class="pic " src="img/venues/such-a-small-world.jpg" alt="Such A Small World">
+</article><article class="box"><div>
   <div class="top"><span class="num">08</span><span class="tag">By day</span></div>
-  <h2>Ssoundnamm</h2><p class="area">Nang Loeng · Listening café</p><p class="line">Thai &#x27;80s and &#x27;90s on vinyl</p>
-  <p class="desc">Part café, part listening bar, playing Thai music from the &#x27;80s and &#x27;90s on real vinyl. Daytime only (9am–6pm), closed Wednesdays.</p><p class="when">Day 2 · daytime</p>
-</article><article class="card"><div class="pic ph"><b>Photo</b><i>Ravello</i></div>
+  <h2>Ssoundnamm</h2><p class="area">Nang Loeng · Listening café</p><p class="line">Thai &#x27;80s and &#x27;90s on vinyl</p><p class="desc">Part café, part listening bar, playing Thai music from the &#x27;80s and &#x27;90s on real vinyl. Daytime only (9am–6pm), closed Wednesdays.</p><p class="when">Day 2 · daytime</p></div><img class="pic " src="img/venues/ssoundnamm.jpg" alt="Ssoundnamm">
+</article><article class="box"><div>
   <div class="top"><span class="num">09</span><span class="tag">By day</span></div>
-  <h2>Ravello</h2><p class="area">Toscana Valley, Khao Yai · Café</p><p class="line">Coffee with a valley view</p>
-  <p class="desc"></p><p class="when">Day 3 · 15:00</p>
-</article></div><div class="shops"><span class="k">Shop the street</span><div><b>Garçon</b><span>Song Wat</span></div><div><b>Copenn</b><span>Perfume</span></div><div><b>Tudi</b><span>Eyewear</span></div></div><div class="opener" style="margin-top:9mm"><p class="eyebrow">Bars</p><h1>After <span class="it">dark.</span></h1><p class="lede">The nights are the treatment. Every bar on the routes, grouped by night and neighbourhood.</p><p class="meta">19 bars · Chinatown · Sukhumvit · Sathorn · Vinyl</p></div></div></section><section class="page dark"><header class="run"><img class="mark" src="img/days-champ.png" alt="DAYS"><span>Girls Therapy · After Dark: Bangkok · NYE 2026</span><span class="pg">10</span></header><div class="body"><div class="cards"><article class="card"><img class="pic" src="img/venues/messenger-service.jpg" alt="Messenger Service">
-  <div class="top"><span class="num">01</span><span class="tag">First drink</span></div>
-  <h2>Messenger Service</h2><p class="area">Chinatown · Cocktails</p><p class="line">The first drink of the trip</p>
-  <p class="desc">Now in Baan Trok Tua Ngork, a century-old shophouse on Santiphap Road. Serious cocktails, no theatrics, evenings only.</p><p class="when">Day 1 · 19:00</p>
-</article><article class="card"><div class="pic ph"><b>Photo</b><i>Find The Locker Room</i></div>
-  <div class="top"><span class="num">02</span><span class="tag">Route</span></div>
-  <h2>Find The Locker Room</h2><p class="area">Thonglor · Speakeasy</p><p class="line">Find the door first</p>
-  <p class="desc">A Thonglor speakeasy hidden behind a wall of lockers. Part of the fun is getting in.</p><p class="when">Day 1 · 22:00 route</p>
-</article><article class="card"><img class="pic" src="img/venues/tichuca-rooftop-bar.jpg" alt="Tichuca Rooftop Bar">
-  <div class="top"><span class="num">03</span><span class="tag">Route</span></div>
-  <h2>Tichuca Rooftop Bar</h2><p class="area">Sukhumvit · Rooftop</p><p class="line">The view of the night</p>
-  <p class="desc">A jungle-styled rooftop high above Sukhumvit. Go for the skyline, stay for one more.</p><p class="when">Day 1 · 22:00 route</p>
-</article><article class="card"><img class="pic" src="img/venues/rabbit-hole.jpg" alt="Rabbit Hole">
-  <div class="top"><span class="num">04</span><span class="tag">Route</span></div>
-  <h2>Rabbit Hole</h2><p class="area">Thonglor · Cocktails</p><p class="line">Down the rabbit hole</p>
-  <p class="desc">Multi-level cocktail bar on Thonglor, open 7pm to 2am. The last stop that turns into two.</p><p class="when">Day 1 · 22:00 route</p>
-</article></div></div></section><section class="page dark"><header class="run"><img class="mark" src="img/days-champ.png" alt="DAYS"><span>Girls Therapy · After Dark: Bangkok · NYE 2026</span><span class="pg">11</span></header><div class="body"><div class="cards"><article class="card"><img class="pic" src="img/venues/bar-335.jpg" alt="Bar 335">
-  <div class="top"><span class="num">05</span><span class="tag">Or</span></div>
-  <h2>Bar 335</h2><p class="area">Phrom Phong · Cocktails</p><p class="line">Quiet, serious, very good</p>
-  <p class="desc">Discreet bar on Sukhumvit 39 with a cocktail menu that changes almost daily. An escape from Sukhumvit&#x27;s louder side.</p><p class="when">Day 1 · alternative</p>
-</article><article class="card"><img class="pic" src="img/venues/havana-social.jpg" alt="Havana Social">
-  <div class="top"><span class="num">06</span><span class="tag">Or</span></div>
-  <h2>Havana Social</h2><p class="area">Sukhumvit Soi 11 · Cuban</p><p class="line">Dial in</p>
-  <p class="desc">A Cuban-themed speakeasy you enter through a phone booth. Live music, rum and a room that feels like 1950s Havana.</p><p class="when">Day 1 · alternative</p>
-</article><article class="card"><img class="pic" src="img/venues/abandoned-mansion.jpg" alt="Abandoned Mansion">
-  <div class="top"><span class="num">07</span><span class="tag">Or</span></div>
-  <h2>Abandoned Mansion</h2><p class="area">Sukhumvit · Bar</p><p class="line">One for the Sukhumvit route</p>
-  <p class="desc">On the Day 1 list as a Sukhumvit alternative. Pair it with Bar 335 or Havana Social.</p><p class="when">Day 1 · alternative</p>
-</article><article class="card"><div class="pic ph"><b>Photo</b><i>Aether</i></div>
-  <div class="top"><span class="num">08</span><span class="tag">Option</span></div>
-  <h2>Aether</h2><p class="area">Bangkok · Pre-party</p><p class="line">Before the countdown</p>
-  <p class="desc">The optional New Year&#x27;s Eve pre-party, before Fatboy Slim takes over at 21:00.</p><p class="when">Day 2 · pre-party</p>
-</article></div></div></section><section class="page dark"><header class="run"><img class="mark" src="img/days-champ.png" alt="DAYS"><span>Girls Therapy · After Dark: Bangkok · NYE 2026</span><span class="pg">12</span></header><div class="body"><div class="cards"><article class="card"><img class="pic" src="img/venues/teens-of-thailand.jpg" alt="Teens of Thailand">
-  <div class="top"><span class="num">09</span><span class="tag">Chinatown</span></div>
-  <h2>Teens of Thailand</h2><p class="area">Chinatown · Soi Nana · Gin</p><p class="line">Tiny, wooden, always full</p>
-  <p class="desc">The gin bar that put Chinatown&#x27;s Soi Nana on the map. Small room, big gin list, a crowd that spills onto the street.</p><p class="when">Day 3 · Chinatown route</p>
-</article><article class="card"><img class="pic" src="img/venues/g-o-d.jpg" alt="G.O.D">
-  <div class="top"><span class="num">10</span><span class="tag">Chinatown</span></div>
-  <h2>G.O.D</h2><p class="area">Chinatown · Cocktails</p><p class="line">Genius On Drugs</p>
-  <p class="desc">On Asia&#x27;s 50 Best Bars list. The team builds whole bars around one idea — they&#x27;ve done G&amp;T, wild honey, even vinegar.</p><p class="when">Day 3 · Chinatown route</p>
-</article><article class="card"><img class="pic" src="img/venues/hex-bar.jpg" alt="Hex Bar">
-  <div class="top"><span class="num">11</span><span class="tag">Chinatown</span></div>
-  <h2>Hex Bar</h2><p class="area">Chinatown · Soi Wanit 1</p><p class="line">Coffee by day, spells by night</p>
-  <p class="desc">A quiet café in the day, a craft cocktail bar at night, with a supernatural interior that leans into it.</p><p class="when">Day 3 · Chinatown route</p>
-</article><article class="card"><img class="pic" src="img/venues/clutch.jpg" alt="Clutch">
-  <div class="top"><span class="num">12</span><span class="tag">Chinatown</span></div>
-  <h2>Clutch</h2><p class="area">Talat Noi · Records &amp; bar</p><p class="line">Vintage speakers, concrete walls</p>
-  <p class="desc">Second floor of The Warehouse Talad Noi: antique furniture, vintage speakers, music first. Open Tuesday to Friday, 6pm–2am.</p><p class="when">Day 3 · Chinatown route</p>
-</article></div></div></section><section class="page dark"><header class="run"><img class="mark" src="img/days-champ.png" alt="DAYS"><span>Girls Therapy · After Dark: Bangkok · NYE 2026</span><span class="pg">13</span></header><div class="body"><div class="cards"><article class="card"><div class="pic ph"><b>Photo</b><i>smalls</i></div>
-  <div class="top"><span class="num">13</span><span class="tag">Sathorn</span></div>
-  <h2>smalls</h2><p class="area">Sathorn · Jazz bar</p><p class="line">The jazz session</p>
-  <p class="desc">A small, characterful jazz bar in Sathorn. Live sets, a crowd that listens.</p><p class="when">Day 3 · Sathorn route</p>
-</article><article class="card"><div class="pic ph"><b>Photo</b><i>Mod Kaew</i></div>
-  <div class="top"><span class="num">14</span><span class="tag">Sathorn</span></div>
-  <h2>Mod Kaew</h2><p class="area">Sathorn · Natural wine</p><p class="line">Skin contact, low lights</p>
-  <p class="desc">Natural wine in Sathorn. The slower option for the last night.</p><p class="when">Day 3 · Sathorn route</p>
-</article><article class="card"><img class="pic" src="img/venues/yayyyyy-record-bar.jpg" alt="Yayyyyy Record Bar">
-  <div class="top"><span class="num">15</span><span class="tag">Vinyl</span></div>
-  <h2>Yayyyyy Record Bar</h2><p class="area">Nang Loeng · Record bar</p><p class="line">As cosy as it gets</p>
-  <p class="desc">A record bar in the historic Nang Loeng neighbourhood of the Old Town. Small, warm, all about the music.</p><p class="when">Day 3 · vinyl</p>
-</article><article class="card"><img class="pic" src="img/venues/aftersun-listening-bar.jpg" alt="aftersun Listening Bar">
-  <div class="top"><span class="num">16</span><span class="tag">Vinyl</span></div>
-  <h2>aftersun Listening Bar</h2><p class="area">Bang Bon · Listening bar</p><p class="line">A &#x27;70s room on the edge of town</p>
-  <p class="desc">In a former dormitory room in Bang Bon: dark walls, low light, rotating taps and live vinyl sets. Open 5pm–midnight, closed Tuesdays. Far west — plan the ride.</p><p class="when">Day 3 · vinyl</p>
-</article></div></div></section><section class="page dark"><header class="run"><img class="mark" src="img/days-champ.png" alt="DAYS"><span>Girls Therapy · After Dark: Bangkok · NYE 2026</span><span class="pg">14</span></header><div class="body"><div class="cards"><article class="card"><div class="pic ph"><b>Photo</b><i>Don&#x27;t Open The Fridge</i></div>
-  <div class="top"><span class="num">17</span><span class="tag">Route</span></div>
-  <h2>Don&#x27;t Open The Fridge</h2><p class="area">Bangkok · Bar</p><p class="line">On the Day 3 route</p>
-  <p class="desc">Part of the original Day 3 crawl from your treatment schedule.</p><p class="when">Day 3 · 21:00 route</p>
-</article><article class="card"><img class="pic" src="img/venues/dry-wave-cocktail.jpg" alt="Dry Wave Cocktail">
-  <div class="top"><span class="num">18</span><span class="tag">Route</span></div>
-  <h2>Dry Wave Cocktail</h2><p class="area">Bangkok · Cocktails</p><p class="line">On the Day 3 route</p>
-  <p class="desc">Part of the original Day 3 crawl from your treatment schedule.</p><p class="when">Day 3 · 21:00 route</p>
-</article><article class="card"><div class="pic ph"><b>Photo</b><i>Muin</i></div>
-  <div class="top"><span class="num">19</span><span class="tag">Route</span></div>
-  <h2>Muin</h2><p class="area">Bangkok · Bar</p><p class="line">On the Day 3 route</p>
-  <p class="desc">Part of the original Day 3 crawl from your treatment schedule.</p><p class="when">Day 3 · 21:00 route</p>
-</article></div><div class="night"><p class="eyebrow">How to do a Bangkok bar night</p><ol>
+  <h2>Ravello</h2><p class="area">Toscana Valley, Khao Yai · Café</p><p class="line">Coffee with a valley view</p><p class="when">Day 3 · 15:00</p></div><div class="pic ph "><b>Photo</b><i>Ravello</i></div>
+</article></div><div class="shopbox"><span class="k">Shop the street</span><div><b>Garçon</b><span>Song Wat</span></div><div><b>Copenn</b><span>Perfume</span></div><div><b>Tudi</b><span>Eyewear</span></div></div></div></section><section class="page dark"><header class="run"><img class="mark" src="img/days-champ.png" alt="DAYS"><span>Girls Therapy · After Dark: Bangkok · NYE 2026</span><span class="pg">13</span></header><div class="body"><div class="opener"><p class="eyebrow">Bars</p><h1>Stay out <span class="it">late.</span></h1><p class="lede">The nights are the treatment. Every bar on the routes, grouped by night and neighbourhood: Sukhumvit on Day 1, Chinatown, Sathorn and the record bars on Day 3.</p><p class="meta">19 bars · Chinatown · Sukhumvit · Sathorn · Vinyl</p></div><div class="barlist"><article class="bar"><span class="num">01</span>
+  <div><h2>Messenger Service<span class="area">Chinatown · Cocktails</span><span class="tag">First drink</span></h2>
+  <p class="line">The first drink of the trip</p><p class="desc">Now in Baan Trok Tua Ngork, a century-old shophouse on Santiphap Road. Serious cocktails, no theatrics, evenings only.</p><p class="when">Day 1 · 19:00</p></div><img class="pic " src="img/venues/messenger-service.jpg" alt="Messenger Service">
+</article><article class="bar"><span class="num">02</span>
+  <div><h2>Find The Locker Room<span class="area">Thonglor · Speakeasy</span><span class="tag">Route</span></h2>
+  <p class="line">Find the door first</p><p class="desc">A Thonglor speakeasy hidden behind a wall of lockers. Part of the fun is getting in.</p><p class="when">Day 1 · 22:00 route</p></div><div class="pic ph "><b>Photo</b><i>Find The Locker Room</i></div>
+</article><article class="bar"><span class="num">03</span>
+  <div><h2>Tichuca Rooftop Bar<span class="area">Sukhumvit · Rooftop</span><span class="tag">Route</span></h2>
+  <p class="line">The view of the night</p><p class="desc">A jungle-styled rooftop high above Sukhumvit. Go for the skyline, stay for one more.</p><p class="when">Day 1 · 22:00 route</p></div><img class="pic " src="img/venues/tichuca-rooftop-bar.jpg" alt="Tichuca Rooftop Bar">
+</article><article class="bar"><span class="num">04</span>
+  <div><h2>Rabbit Hole<span class="area">Thonglor · Cocktails</span><span class="tag">Route</span></h2>
+  <p class="line">Down the rabbit hole</p><p class="desc">Multi-level cocktail bar on Thonglor, open 7pm to 2am. The last stop that turns into two.</p><p class="when">Day 1 · 22:00 route</p></div><img class="pic " src="img/venues/rabbit-hole.jpg" alt="Rabbit Hole">
+</article><article class="bar"><span class="num">05</span>
+  <div><h2>Bar 335<span class="area">Phrom Phong · Cocktails</span><span class="tag">Or</span></h2>
+  <p class="line">Quiet, serious, very good</p><p class="desc">Discreet bar on Sukhumvit 39 with a cocktail menu that changes almost daily. An escape from Sukhumvit&#x27;s louder side.</p><p class="when">Day 1 · alternative</p></div><img class="pic " src="img/venues/bar-335.jpg" alt="Bar 335">
+</article><article class="bar"><span class="num">06</span>
+  <div><h2>Havana Social<span class="area">Sukhumvit Soi 11 · Cuban</span><span class="tag">Or</span></h2>
+  <p class="line">Dial in</p><p class="desc">A Cuban-themed speakeasy you enter through a phone booth. Live music, rum and a room that feels like 1950s Havana.</p><p class="when">Day 1 · alternative</p></div><img class="pic " src="img/venues/havana-social.jpg" alt="Havana Social">
+</article></div></div></section><section class="page dark"><header class="run"><img class="mark" src="img/days-champ.png" alt="DAYS"><span>Girls Therapy · After Dark: Bangkok · NYE 2026</span><span class="pg">14</span></header><div class="body"><div class="barlist"><article class="bar"><span class="num">07</span>
+  <div><h2>Abandoned Mansion<span class="area">Sukhumvit · Bar</span><span class="tag">Or</span></h2>
+  <p class="line">One for the Sukhumvit route</p><p class="desc">On the Day 1 list as a Sukhumvit alternative. Pair it with Bar 335 or Havana Social.</p><p class="when">Day 1 · alternative</p></div><img class="pic " src="img/venues/abandoned-mansion.jpg" alt="Abandoned Mansion">
+</article><article class="bar"><span class="num">08</span>
+  <div><h2>Aether<span class="area">Bangkok · Pre-party</span><span class="tag">Option</span></h2>
+  <p class="line">Before the countdown</p><p class="desc">The optional New Year&#x27;s Eve pre-party, before Fatboy Slim takes over at 21:00.</p><p class="when">Day 2 · pre-party</p></div><div class="pic ph "><b>Photo</b><i>Aether</i></div>
+</article><article class="bar"><span class="num">09</span>
+  <div><h2>Teens of Thailand<span class="area">Chinatown · Soi Nana · Gin</span><span class="tag">Chinatown</span></h2>
+  <p class="line">Tiny, wooden, always full</p><p class="desc">The gin bar that put Chinatown&#x27;s Soi Nana on the map. Small room, big gin list, a crowd that spills onto the street.</p><p class="when">Day 3 · Chinatown route</p></div><img class="pic " src="img/venues/teens-of-thailand.jpg" alt="Teens of Thailand">
+</article><article class="bar"><span class="num">10</span>
+  <div><h2>G.O.D<span class="area">Chinatown · Cocktails</span><span class="tag">Chinatown</span></h2>
+  <p class="line">Genius On Drugs</p><p class="desc">On Asia&#x27;s 50 Best Bars list. The team builds whole bars around one idea — they&#x27;ve done G&amp;T, wild honey, even vinegar.</p><p class="when">Day 3 · Chinatown route</p></div><img class="pic " src="img/venues/g-o-d.jpg" alt="G.O.D">
+</article><article class="bar"><span class="num">11</span>
+  <div><h2>Hex Bar<span class="area">Chinatown · Soi Wanit 1</span><span class="tag">Chinatown</span></h2>
+  <p class="line">Coffee by day, spells by night</p><p class="desc">A quiet café in the day, a craft cocktail bar at night, with a supernatural interior that leans into it.</p><p class="when">Day 3 · Chinatown route</p></div><img class="pic " src="img/venues/hex-bar.jpg" alt="Hex Bar">
+</article><article class="bar"><span class="num">12</span>
+  <div><h2>Clutch<span class="area">Talat Noi · Records &amp; bar</span><span class="tag">Chinatown</span></h2>
+  <p class="line">Vintage speakers, concrete walls</p><p class="desc">Second floor of The Warehouse Talad Noi: antique furniture, vintage speakers, music first. Open Tuesday to Friday, 6pm–2am.</p><p class="when">Day 3 · Chinatown route</p></div><img class="pic " src="img/venues/clutch.jpg" alt="Clutch">
+</article><article class="bar"><span class="num">13</span>
+  <div><h2>smalls<span class="area">Sathorn · Jazz bar</span><span class="tag">Sathorn</span></h2>
+  <p class="line">The jazz session</p><p class="desc">A small, characterful jazz bar in Sathorn. Live sets, a crowd that listens.</p><p class="when">Day 3 · Sathorn route</p></div><div class="pic ph "><b>Photo</b><i>smalls</i></div>
+</article></div></div></section><section class="page dark"><header class="run"><img class="mark" src="img/days-champ.png" alt="DAYS"><span>Girls Therapy · After Dark: Bangkok · NYE 2026</span><span class="pg">15</span></header><div class="body"><div class="barlist"><article class="bar"><span class="num">14</span>
+  <div><h2>Mod Kaew<span class="area">Sathorn · Natural wine</span><span class="tag">Sathorn</span></h2>
+  <p class="line">Skin contact, low lights</p><p class="desc">Natural wine in Sathorn. The slower option for the last night.</p><p class="when">Day 3 · Sathorn route</p></div><div class="pic ph "><b>Photo</b><i>Mod Kaew</i></div>
+</article><article class="bar"><span class="num">15</span>
+  <div><h2>Yayyyyy Record Bar<span class="area">Nang Loeng · Record bar</span><span class="tag">Vinyl</span></h2>
+  <p class="line">As cosy as it gets</p><p class="desc">A record bar in the historic Nang Loeng neighbourhood of the Old Town. Small, warm, all about the music.</p><p class="when">Day 3 · vinyl</p></div><img class="pic " src="img/venues/yayyyyy-record-bar.jpg" alt="Yayyyyy Record Bar">
+</article><article class="bar"><span class="num">16</span>
+  <div><h2>aftersun Listening Bar<span class="area">Bang Bon · Listening bar</span><span class="tag">Vinyl</span></h2>
+  <p class="line">A &#x27;70s room on the edge of town</p><p class="desc">In a former dormitory room in Bang Bon: dark walls, low light, rotating taps and live vinyl sets. Open 5pm–midnight, closed Tuesdays. Far west — plan the ride.</p><p class="when">Day 3 · vinyl</p></div><img class="pic " src="img/venues/aftersun-listening-bar.jpg" alt="aftersun Listening Bar">
+</article><article class="bar"><span class="num">17</span>
+  <div><h2>Don&#x27;t Open The Fridge<span class="area">Bangkok · Bar</span><span class="tag">Route</span></h2>
+  <p class="line">On the Day 3 route</p><p class="desc">Part of the original Day 3 crawl from your treatment schedule.</p><p class="when">Day 3 · 21:00 route</p></div><div class="pic ph "><b>Photo</b><i>Don&#x27;t Open The Fridge</i></div>
+</article><article class="bar"><span class="num">18</span>
+  <div><h2>Dry Wave Cocktail<span class="area">Bangkok · Cocktails</span><span class="tag">Route</span></h2>
+  <p class="line">On the Day 3 route</p><p class="desc">Part of the original Day 3 crawl from your treatment schedule.</p><p class="when">Day 3 · 21:00 route</p></div><img class="pic " src="img/venues/dry-wave-cocktail.jpg" alt="Dry Wave Cocktail">
+</article><article class="bar"><span class="num">19</span>
+  <div><h2>Muin<span class="area">Bangkok · Bar</span><span class="tag">Route</span></h2>
+  <p class="line">On the Day 3 route</p><p class="desc">Part of the original Day 3 crawl from your treatment schedule.</p><p class="when">Day 3 · 21:00 route</p></div><div class="pic ph "><b>Photo</b><i>Muin</i></div>
+</article></div></div></section><section class="page "><header class="run"><img class="mark" src="img/days-cherry.png" alt="DAYS"><span>Girls Therapy · After Dark: Bangkok · NYE 2026</span><span class="pg">16</span></header><div class="body"><div class="opener"><p class="eyebrow">New Year&#x27;s Eve</p><h1>The <span class="it">countdown.</span></h1><p class="lede">Thursday 31 December. One room, one sound system, one reason to stay past midnight.</p></div><div class="tips cards2"><div class="tip"><span class="code">Pre</span><h3>The pre-party</h3><p>Aether is the optional warm-up before the main event. Go if you want the night to start early; skip it if you&#x27;d rather save yourselves for midnight.</p></div><div class="tip"><span class="code">Main</span><h3>The main event</h3><p>New Year&#x27;s Eve with Fatboy Slim from 21:00. Get in early: the best spot is the one you claim before the room fills.</p></div><div class="tip"><span class="code">Move</span><h3>Getting there &amp; back</h3><p>Private transport is booked around the schedule. If you go off-script, expect Grab prices to surge around midnight — book before the countdown, not after.</p></div><div class="tip"><span class="code">Wear</span><h3>What to wear</h3><p>Something you can dance in for four hours, shoes you can stand in for six. One small bag with a zip for your phone and cards.</p></div><div class="tip"><span class="code">00:00</span><h3>The countdown</h3><p>Find each other before midnight. Pick a meeting point the moment you arrive — phones die, signal drops, crowds move.</p></div><div class="tip"><span class="code">AM</span><h3>The morning after</h3><p>Day 3 starts slow on purpose: breakfast at the hotel, lunch at 10:00, then fresh air in Khao Yai. Hydrate before bed. Your future self will notice.</p></div></div><div class="nightbox"><p class="eyebrow">The Bangkok bar night, prescribed</p><ol>
 <li><span class="t">19:00</span><span>First drink somewhere serious — Messenger Service sets the tone</span></li>
 <li><span class="t">20:00</span><span>Dinner, then a short rest. Nobody peaks at 9pm</span></li>
 <li><span class="t">22:00</span><span>Pick one neighbourhood and stay in it: Sukhumvit, Chinatown or Sathorn</span></li>
-<li><span class="t">01:00</span><span>One listening bar to land the night</span></li></ol></div></div></section><section class="page "><header class="run"><img class="mark" src="img/days-cherry.png" alt="DAYS"><span>Girls Therapy · After Dark: Bangkok · NYE 2026</span><span class="pg">15</span></header><div class="body"><div class="opener"><p class="eyebrow">Logistics</p><h1>On the <span class="it">ground.</span></h1><p class="lede">Arrival, transport, money and data. The practical bit, so the rest can be anything but.</p></div><div class="logis"><div class="logi"><h3>Arrival</h3><p>Flights from Jakarta and an airport pick-up are included. Your DAYS lead meets you on arrival on 30 December.</p></div><div class="logi"><h3>Getting around</h3><p>Private transport is included for the schedule. For anything extra, Grab is the easiest option; the MRT and river boats are good for Chinatown and Talat Noi.</p></div><div class="logi"><h3>Money</h3><p>Thai baht. Cards work in bars, restaurants and malls; street food, noodle shops and markets are cash. Wise or Jenius-style cards avoid bad exchange rates.</p></div><div class="logi"><h3>Phone &amp; data</h3><p>Check your Indonesian roaming package, or pick up a tourist SIM (AIS, TrueMove H or dtac) or an eSIM at the airport.</p></div><div class="logi"><h3>Dress</h3><p>Light clothes for the day, something you&#x27;d wear to a rooftop for the night, and shoes you can walk Chinatown in. A light layer for air-con and Khao Yai evenings.</p></div><div class="logi"><h3>Day 4</h3><p>Check-out at 10:00, airport at 11:00, flight to Jakarta at 15:00. Pack the night before — you&#x27;ll thank yourself.</p></div></div><aside class="contact"><p class="eyebrow">Your DAYS lead</p><p>Your DAYS trip lead is on WhatsApp the whole way. If anything goes sideways — hotel, bookings, transport, a bar that's closed — that's your first call.</p></aside></div></section><section class="page closing">
+<li><span class="t">01:00</span><span>One listening bar to land the night</span></li></ol></div></div></section><section class="page "><header class="run"><img class="mark" src="img/days-cherry.png" alt="DAYS"><span>Girls Therapy · After Dark: Bangkok · NYE 2026</span><span class="pg">17</span></header><div class="body"><div class="opener"><p class="eyebrow">Logistics</p><h1>On the <span class="it">ground.</span></h1><p class="lede">Arrival, transport, money and data. The practical bit, so the rest can be anything but.</p></div><div class="logis"><div class="logi"><h3>Arrival</h3><p>Flights from Jakarta and an airport pick-up are included. Your DAYS lead meets you on arrival on 30 December.</p></div><div class="logi"><h3>Getting around</h3><p>Private transport is included for the schedule. For anything extra, Grab is the easiest option; the MRT and river boats are good for Chinatown and Talat Noi.</p></div><div class="logi"><h3>Money</h3><p>Thai baht. Cards work in bars, restaurants and malls; street food, noodle shops and markets are cash. Wise or Jenius-style cards avoid bad exchange rates.</p></div><div class="logi"><h3>Phone &amp; data</h3><p>Check your Indonesian roaming package, or pick up a tourist SIM (AIS, TrueMove H or dtac) or an eSIM at the airport.</p></div><div class="logi"><h3>Dress</h3><p>Light clothes for the day, something you&#x27;d wear to a rooftop for the night, and shoes you can walk Chinatown in. A light layer for air-con and Khao Yai evenings.</p></div><div class="logi"><h3>Day 4</h3><p>Check-out at 10:00, airport at 11:00, flight to Jakarta at 15:00. Pack the night before — you&#x27;ll thank yourself.</p></div></div><aside class="contact"><p class="eyebrow">Your DAYS lead</p><p>Your DAYS trip lead is on WhatsApp the whole way. If anything goes sideways — hotel, bookings, transport, a bar that's closed — that's your first call.</p></aside></div></section><section class="page closing">
   <img class="cover-mark" src="img/days-champ.png" alt="DAYS">
   <div class="letter"><p class="eyebrow" style="color:var(--champ)">Discharge notes</p>
     <p class="big">You didn't book this trip to tick a box. You booked it because some years need a group chat, and this one needed Bangkok.</p>
