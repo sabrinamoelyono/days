@@ -30,13 +30,9 @@ SOURCES = {
     "g-o-d": ["bars/g-o-d"],
     "hex-bar": ["bars/hex-bar"],
     "clutch": ["bars/clutch-bar"],
-    "smalls": ["bars/smalls"],
-    "mod-kaew": ["bars/mod-kaew", "restaurants/mod-kaew"],
-    "yayyyyy-record-bar": ["bars/yayyyyy-record-bar"],
     "aftersun-listening-bar": ["bars/aftersun-listening-bar"],
-    "don-t-open-the-fridge": ["bars/dont-open-the-fridge", "bars/don-t-open-the-fridge"],
+    "bkk-social-club": ["bars/bkk-social-club", "restaurants/bkk-social-club"],
     "dry-wave-cocktail": ["bars/dry-wave-cocktail-studio", "bars/dry-wave"],
-    "muin": ["bars/muin", "restaurants/muin"],
     "supanniga-eating-room": ["restaurants/supanniga-eating-room"],
     "lim-lao-sar": ["restaurants/lim-lao-sar"],  # not lim-lao-ngow: that is a different shop
     "urai-braised-goose": ["restaurants/urai-braised-goose"],
@@ -50,8 +46,6 @@ SOURCES = {
     "matchamaru": ["restaurants/matchamaru"],
     "song-viet": ["restaurants/song-viet"],
     "such-a-small-world": ["things-to-do/such-a-small-world", "bars/such-a-small-world"],
-    "ssoundnamm": ["restaurants/ssoundnamm"],
-    "ravello": ["restaurants/ravello"],
 }
 
 
