@@ -43,7 +43,7 @@ DAYS = [
         ("", "Breakfast at the hotel, slow morning", []),
         ("10:00", "Lunch", [("Table", "Phed Mark / Som Tum Pot")]),
         ("11:00", "To Toscana Valley, Khao Yai", []),
-        ("15:00", "Café at Toscana Valley", [("Café", "Ravello")]),
+        ("15:00", "Café at Toscana Valley", []),
         ("16:00", "Hokkaido Flower Park", []),
         ("", "Back to Bangkok", []),
         ("19:00", "Dinner around Banthat Thong", []),

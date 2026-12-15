@@ -71,7 +71,6 @@ DAYTIME = [
     ("Matchamaru", "Song Wat · Matcha", "For the matcha girls", "Day 2 · morning"),
     ("Song Viet", "Song Wat · Vietnamese", "Pho on Song Wat Road", "Day 2 · morning"),
     ("Such A Small World", "Talat Noi · Listening room & café", "Headphones, no walls", "Day 2 · daytime"),
-    ("Ravello", "Toscana Valley, Khao Yai · Café", "Coffee with a valley view", "Day 3 · 15:00"),
 ]
 DAYTIME_DESC = {
     "Such A Small World": "A co-playing space by a DJ-founded creative group: living-room corners, a listening room with headphones and a café. Open noon to 10pm.",
@@ -267,10 +266,10 @@ pages.append(page(9, opener("Restaurants", "Where to", "eat.", "The tables, coun
 pages.append(page(10, "".join(eat_card(i + 1, *EAT_ITEMS[i]) for i in range(2, 6))))
 
 day_items = [(n, a, l, DAYTIME_DESC.get(n, ""), w, "By day") for n, a, l, w in DAYTIME]
-pages.append(page(11, opener("Cafés & listening rooms", "By", "day.", "Day 2 morning lives in Song Wat and Talat Noi: bread, coffee, matcha, pho and records. Walk it slowly.", "8 picks · Song Wat · Talat Noi · Khao Yai")
+pages.append(page(11, opener("Cafés & listening rooms", "By", "day.", "Day 2 morning lives in Song Wat and Talat Noi: bread, coffee, matcha, pho and records. Walk it slowly.", "7 picks · Song Wat · Talat Noi")
                   + '<div class="boxes">' + "".join(box(i + 1, *day_items[i]) for i in range(6)) + "</div>"))
 shops = "".join(f'<div><b>{e(n)}</b><span>{e(s)}</span></div>' for n, s in SHOPS)
-pages.append(page(12, '<div class="boxes">' + "".join(box(i + 1, *day_items[i]) for i in range(6, 8)) + "</div>"
+pages.append(page(12, '<div class="boxes">' + "".join(box(i + 1, *day_items[i]) for i in range(6, 7)) + "</div>"
                   + f'<div class="shopbox"><span class="k">Shop the street</span>{shops}</div>'))
 
 pages.append(page(13, opener("Bars", "Stay out", "late.", "The nights are the treatment. Every bar on the routes, grouped by night and neighbourhood: Sukhumvit on Day 1, Chinatown and Talat Noi on Day 3.", "16 bars · Sukhumvit · Chinatown · Talat Noi")
