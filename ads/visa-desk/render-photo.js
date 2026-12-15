@@ -11,7 +11,7 @@ const fs = require('fs');
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1200, height: 1200 }, deviceScaleFactor: 1 });
   await p.goto('file://' + path.join(__dirname, 'photo.html'), { waitUntil: 'networkidle' });
-  await p.evaluate(() => document.fonts.ready);
+  await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(200);
   for (const el of await p.$$('section.s')) {
     const id = await el.getAttribute('id');
     await el.screenshot({ path: path.join(out, `DAYS_Visa_${id}_${covers[id[0]]}.png`) });
