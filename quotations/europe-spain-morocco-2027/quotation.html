@@ -122,6 +122,28 @@ tr.sub td.c:first-child { color: var(--muted); }
 .card .city { font-size: 8.5pt; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--brand-ink); }
 .card .name { font-size: 10.5pt; font-weight: 600; margin-top: .6mm; }
 .card .meta { font-size: 9pt; color: var(--muted); }
+
+/* flight & ferry */
+.trip { border: 1px solid var(--line); border-radius: 3mm; overflow: hidden; margin-bottom: 6mm; }
+.trip-h { display: flex; justify-content: space-between; align-items: center; background: var(--ink); color: #fff; padding: 3mm 5mm; }
+.trip-h .tag { background: var(--brand); color: #fff; font-size: 9pt; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 1mm 3mm; border-radius: 1.5mm; }
+.trip-h .when { font-size: 12pt; font-weight: 600; }
+.route { display: grid; grid-template-columns: 1fr 1.1fr 1fr; align-items: center; gap: 4mm; padding: 6mm 7mm 5mm; background: var(--paper); }
+.route .pt.r { text-align: right; }
+.route .code { font-size: 24pt; font-weight: 800; letter-spacing: -.02em; line-height: 1.05; }
+.route .city { font-size: 10.5pt; color: var(--muted); margin-top: .5mm; }
+.route .time { font-size: 15pt; font-weight: 700; color: var(--brand-ink); margin-top: 2mm; }
+.route .mid { text-align: center; }
+.route .dur { font-size: 10.5pt; font-weight: 600; }
+.route .line { height: 0; border-top: 2pt dashed var(--brand); margin: 2.5mm 0; position: relative; }
+.route .line::after { content: "▶"; position: absolute; right: -1mm; top: -3.1mm; color: var(--brand); font-size: 9pt; }
+.route .stop { font-size: 9.5pt; color: var(--muted); }
+.kv { border: 0; border-top: 1px solid var(--line); }
+.kv td { padding: 2.4mm 5mm; font-size: 10.5pt; border-right: 0; }
+.kv td:first-child { width: 42%; color: var(--muted); }
+.kv td:last-child { font-weight: 600; }
+.kv tr.price td { background: var(--tint) !important; font-size: 12pt; }
+.kv tr.price td:last-child { font-weight: 800; color: var(--ink); }
 </style>
 </head>
 <body>
@@ -145,7 +167,7 @@ tr.sub td.c:first-child { color: var(--muted); }
       <thead><tr><th>Component</th><th>Description</th><th>Total</th></tr></thead>
       <tbody>
         <tr><td class="b">Land Transport</td><td>Coaster van services in Spain &amp; Morocco<span class="sm">Detailed breakdown on page 2</span></td><td class="r">€8,333</td></tr>
-        <tr><td class="b">Hotel Accommodation</td><td>7 hotel stays<span class="sm">Room allocation and room details on page 3</span><b>Breakfast not included</b></td><td class="r">Rp141,790,000</td></tr>
+        <tr><td class="b">Hotel Accommodation</td><td>7 hotel stays<span class="sm">Room allocation and room details on page 4</span><b>Breakfast not included</b></td><td class="r">Rp141,790,000</td></tr>
       </tbody>
     </table>
   </section>
@@ -240,11 +262,59 @@ tr.sub td.c:first-child { color: var(--muted); }
   <div class="foot"><span><b>DAYS Travel &amp; Experience</b> &nbsp;|&nbsp; Europe</span><span class="pg">2</span></div>
 </div>
 
+<!-- ================================================================ PAGE 3: FLIGHT & FERRY -->
+<div class="page">
+  <div class="head">
+    <div class="logo"><img src="days-wordmark.png" alt="DAYS"><span>TRAVEL &amp; EXPERIENCE</span></div>
+    <div class="ref"><b>PAK MUSTOFA</b><br>03 / Flight &amp; Ferry</div>
+  </div>
+
+  <div class="title">
+    <h1>Suggested Flight &amp; Ferry</h1>
+    <p>Barcelona to Madrid by air &nbsp;|&nbsp; Tarifa to Tangier by sea</p>
+  </div>
+
+  <div class="trip">
+    <div class="trip-h"><span class="tag">Flight</span><span class="when">Friday, 1 January 2027</span></div>
+    <div class="route">
+      <div class="pt"><div class="code">BCN</div><div class="city">Barcelona</div><div class="time">1:35 PM</div></div>
+      <div class="mid"><div class="dur">1 hr 25 min</div><div class="line"></div><div class="stop">Nonstop</div></div>
+      <div class="pt r"><div class="code">MAD</div><div class="city">Madrid</div><div class="time">3:00 PM</div></div>
+    </div>
+    <table class="kv">
+      <tr><td>Airline</td><td>Iberia</td></tr>
+      <tr><td>Route</td><td>BCN – MAD, nonstop</td></tr>
+      <tr><td>Departure – Arrival</td><td>1:35 PM – 3:00 PM</td></tr>
+      <tr class="price"><td>Estimated price</td><td>Around €130 – €150 per person</td></tr>
+    </table>
+  </div>
+
+  <div class="trip">
+    <div class="trip-h"><span class="tag">Ferry</span><span class="when">Wednesday, 6 January 2027</span></div>
+    <div class="route">
+      <div class="pt"><div class="code">Tarifa</div><div class="city">Spain</div><div class="time">11:00</div></div>
+      <div class="mid"><div class="dur">Baleària</div><div class="line"></div><div class="stop">Strait of Gibraltar</div></div>
+      <div class="pt r"><div class="code">Tanger Ville</div><div class="city">Morocco</div><div class="time">11:00</div></div>
+    </div>
+    <table class="kv">
+      <tr><td>Operator / vessel</td><td>Baleària – Jaume III</td></tr>
+      <tr><td>Passengers</td><td>6 passengers</td></tr>
+      <tr><td>Seating</td><td>Sirena, table for 4 people</td></tr>
+      <tr><td>Departure – Arrival</td><td>11:00 – 11:00 (local time)</td></tr>
+      <tr class="price"><td>Price</td><td>€222.00</td></tr>
+    </table>
+  </div>
+
+  <div class="note"><b>Please note:</b> These are suggested options and have not been booked yet. Prices are indicative and are not included in the totals on page 1.</div>
+
+  <div class="foot"><span><b>DAYS Travel &amp; Experience</b> &nbsp;|&nbsp; Europe</span><span class="pg">3</span></div>
+</div>
+
 <!-- ================================================================ PAGE 3 -->
 <div class="page">
   <div class="head">
     <div class="logo"><img src="days-wordmark.png" alt="DAYS"><span>TRAVEL &amp; EXPERIENCE</span></div>
-    <div class="ref"><b>PAK MUSTOFA</b><br>03 / Hotels</div>
+    <div class="ref"><b>PAK MUSTOFA</b><br>04 / Hotels</div>
   </div>
 
   <div class="title">
@@ -283,14 +353,14 @@ tr.sub td.c:first-child { color: var(--muted); }
     <p>Breakfast · Passenger meals · Personal expenses · Any other service not listed in the hotel quotation.</p>
   </div>
 
-  <div class="foot"><span><b>DAYS Travel &amp; Experience</b> &nbsp;|&nbsp; Europe</span><span class="pg">3</span></div>
+  <div class="foot"><span><b>DAYS Travel &amp; Experience</b> &nbsp;|&nbsp; Europe</span><span class="pg">4</span></div>
 </div>
 
 <!-- ================================================================ PAGE 4 -->
 <div class="page">
   <div class="head">
     <div class="logo"><img src="days-wordmark.png" alt="DAYS"><span>TRAVEL &amp; EXPERIENCE</span></div>
-    <div class="ref"><b>PAK MUSTOFA</b><br>04 / Hotel Photos</div>
+    <div class="ref"><b>PAK MUSTOFA</b><br>05 / Hotel Photos</div>
   </div>
 
   <div class="title">
@@ -313,7 +383,7 @@ tr.sub td.c:first-child { color: var(--muted); }
       <div class="cap"><div class="city">Cordoba</div><div class="name">Casa Arcadia</div></div></div>
   </div>
 
-  <div class="foot"><span><b>DAYS Travel &amp; Experience</b> &nbsp;|&nbsp; daysforward.id@gmail.com &nbsp;|&nbsp; +62 812-2000-0185</span><span class="pg">4</span></div>
+  <div class="foot"><span><b>DAYS Travel &amp; Experience</b> &nbsp;|&nbsp; daysforward.id@gmail.com &nbsp;|&nbsp; +62 812-2000-0185</span><span class="pg">5</span></div>
 </div>
 
 </body>
