@@ -68,7 +68,7 @@ DAYTIME = [
     ("Wabi's", "Song Wat · Bakery", "The other bread stop", "Day 2 · morning"),
     ("Local Boys Coffee", "Song Wat · Coffee", "Coffee, round one", "Day 2 · morning"),
     ("Song Wat Coffee Roaster", "Song Wat · Coffee", "Coffee, round two", "Day 2 · morning"),
-    ("Matchamaru", "Talat Noi · Matcha", "For the matcha girls", "Day 2 · morning"),
+    ("Matchamaru", "Song Wat · Matcha", "For the matcha girls", "Day 2 · morning"),
     ("Song Viet", "Song Wat · Vietnamese", "Pho on Song Wat Road", "Day 2 · morning"),
     ("Such A Small World", "Talat Noi · Listening room & café", "Headphones, no walls", "Day 2 · daytime"),
     ("Ravello", "Toscana Valley, Khao Yai · Café", "Coffee with a valley view", "Day 3 · 15:00"),
