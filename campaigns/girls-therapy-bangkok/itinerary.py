@@ -21,7 +21,7 @@ DAYS = [
         ("22:00", "Bar crawl", [("Route", "Find The Locker Room · Tichuca Rooftop Bar · Rabbit Hole"),
                                  ("Or", "Bar 335 · Havana Social · Abandoned Mansion")]),
     ]),
-    dict(n="02", date="Thu 31 Dec 2026", name="The countdown", theme="dark", photo="chinatown-clean.jpg", main=6,
+    dict(n="02", date="Thu 31 Dec 2026", name="The countdown", theme="dark", photo="chinatown-clean.jpg", main=5,
          rx=("Take with", "comfortable shoes", "Side effects", "shopping bags, hugging strangers at midnight"), rows=[
         ("08:00", "Breakfast", []),
         ("09:00", "Song Wat &amp; Talat Noi", [
@@ -34,8 +34,7 @@ DAYS = [
         ]),
         ("12:00", "Lunch", [("Table", "Lim Lao Sar fishball noodle / Urai braised goose")]),
         ("13:00", "Shopping at Platinum Mall", []),
-        ("17:00", "Back to the hotel", []),
-        ("20:00", "Rest &amp; refresh, dinner", []),
+        ("20:00", "Rest &amp; refresh, dinner", [("Table", "Somsak Bangkok")]),
         ("21:00", "New Year's Eve: Fatboy Slim", [("Pre-party", "Aether (optional)")]),
     ]),
     dict(n="03", date="Fri 01 Jan 2027", name="Aftercare", theme="light", photo="windmill.jpg", main=2,

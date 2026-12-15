@@ -52,6 +52,9 @@ EAT = [
     ("Urai Braised Goose", "Chinatown · Braised goose", "The other lunch option",
      "Slow-braised goose, the Teochew way. The alternative to noodles if you want something richer.",
      "Day 2 · 12:00 lunch", "Option"),
+    ("Somsak Bangkok", "Bangkok · Isaan", "The spirit of Esarn",
+     "Isaan cooking with pub energy: grilled chicken, larb, sour sausages and a big shared tray for the table. Dinner before the countdown.",
+     "Day 2 · 20:00 dinner", "Dinner"),
     ("Ann Tha Din Daeng", "Tha Din Daeng · Crab omelette", "Come for the crab omelette",
      "A golden, crab-heavy omelette is the reason to cross the river. Order it for the table, then let the kitchen choose the rest.",
      "Day 3 · 10:00 lunch", "Lunch"),
@@ -162,6 +165,7 @@ def head(n, dark=False):
 
 
 def page(n, body, cls=""):
+    n = len(pages) + 1
     return f'<section class="page {cls}">{head(n, "dark" in cls)}<div class="body">{body}</div></section>'
 
 
@@ -240,8 +244,8 @@ pages.append('''<section class="page cover">
 
 toc = [("Before you land", "Pre-session notes", 3), ("Bangkok, decoded", "The city", 4),
        ("Treatment schedule", "Day by day", 5), ("Where to eat", "Restaurants", 9),
-       ("By day", "Cafés & listening rooms", 11), ("Stay out late", "Bars", 13),
-       ("The countdown", "New Year's Eve", 16), ("On the ground", "Logistics", 17)]
+       ("By day", "Cafés & listening rooms", 12), ("Stay out late", "Bars", 14),
+       ("The countdown", "New Year's Eve", 17), ("On the ground", "Logistics", 18)]
 toc_html = "".join(f'<li><span class="num">{p:02d}</span><span class="t">{e(t)}</span><span class="s">{e(s)}</span></li>' for t, s, p in toc)
 pages.append(page(2, opener("Inside", "The", "guide.", "Everything we'd tell a friend flying in for New Year's: where to eat, where to drink, which neighbourhood is which, and how the four days run. Built by DAYS so you spend zero time searching and all of it being there.")
                   + f'<ol class="toc">{toc_html}</ol>'))
@@ -258,9 +262,10 @@ for n in range(1, 5):
 EAT_ITEMS = [(*r, i == 0) for i, r in enumerate(EAT)]
 callout = '''<aside class="callout flat"><span class="code">Rx</span><div><p class="k">Book these first</p>
 <p>Supanniga on Day 1 and the New Year's Eve tables fill up early. Your DAYS lead books everything in the schedule — tell us now if you want to add a table.</p></div></aside>'''
-pages.append(page(9, opener("Restaurants", "Where to", "eat.", "The tables, counters and street-food roads on your schedule. Eat like a local, share everything.", "6 picks · Day 1 to Day 3")
+pages.append(page(9, opener("Restaurants", "Where to", "eat.", "The tables, counters and street-food roads on your schedule. Eat like a local, share everything.", "7 picks · Day 1 to Day 3")
                   + callout + "".join(eat_card(i + 1, *EAT_ITEMS[i]) for i in range(2))))
-pages.append(page(10, "".join(eat_card(i + 1, *EAT_ITEMS[i]) for i in range(2, 6))))
+pages.append(page(10, "".join(eat_card(i + 1, *EAT_ITEMS[i]) for i in range(2, 5))))
+pages.append(page(11, "".join(eat_card(i + 1, *EAT_ITEMS[i]) for i in range(5, 7))))
 
 day_items = [(n, a, l, DAYTIME_DESC.get(n, ""), w, "By day") for n, a, l, w in DAYTIME]
 pages.append(page(11, opener("Cafés & listening rooms", "By", "day.", "Day 2 morning lives in Song Wat and Talat Noi: bread, coffee, matcha, pho and records. Walk it slowly.", "7 picks · Song Wat · Talat Noi")
