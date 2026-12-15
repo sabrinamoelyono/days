@@ -52,14 +52,14 @@ EAT = [
     ("Urai Braised Goose", "Chinatown · Braised goose", "The other lunch option",
      "Slow-braised goose, the Teochew way. The alternative to noodles if you want something richer.",
      "Day 2 · 12:00 lunch", "Option"),
-    ("Phed Mark", "Ekkamai · Pad kra pao", "Spicy basil, done right",
-     "A whole menu built around pad kra pao, from food YouTuber Mark Wiens. Choose your spice level honestly.",
+    ("Ann Tha Din Daeng", "Tha Din Daeng · Crab omelette", "Come for the crab omelette",
+     "A golden, crab-heavy omelette is the reason to cross the river. Order it for the table, then let the kitchen choose the rest.",
      "Day 3 · 10:00 lunch", "Lunch"),
     ("Som Tum Pot", "Bangkok · Papaya salad", "Som tum before the road trip",
      "Papaya salad and Isaan plates, the right fuel before three hours to Khao Yai.",
      "Day 3 · 10:00 lunch", "Option"),
-    ("Banthat Thong", "Near Chula · Street food road", "Dinner, wherever smells best",
-     "A whole road of street food near Chulalongkorn University. We walk it and stop wherever the queue is longest.",
+    ("Banthat Thong", "Near Chula · Street food road", "Bangkok's late-night food street",
+     "A road near Chulalongkorn University lined with long-running family kitchens. We've picked the stops worth making, so the last dinner is a short, good walk.",
      "Day 3 · 19:00 dinner", "Street food"),
 ]
 
