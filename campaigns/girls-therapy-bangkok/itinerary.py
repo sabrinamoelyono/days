@@ -40,7 +40,8 @@ DAYS = [
     dict(n="03", date="Fri 01 Jan 2027", name="Aftercare", theme="light", photo="windmill.jpg", main=2,
          rx=("Dosage", "one slow valley day", "Side effects", "too many flower photos"), rows=[
         ("", "Breakfast at the hotel, slow morning", []),
-        ("10:00", "Lunch", [("Table", "Ann Tha Din Daeng (crab omelette) / Som Tum Pot")]),
+        ("10:00", "Lunch", [("Table", "Ann Tha Din Daeng (crab omelette) / Mae Klong Huo Pla Mor Fai"),
+                            ("Or", "Phed Mark · Som Tum Pot")]),
         ("11:00", "To Toscana Valley, Khao Yai", []),
         ("15:00", "Café at Toscana Valley", []),
         ("16:00", "Hokkaido Flower Park", []),

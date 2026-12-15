@@ -58,6 +58,12 @@ EAT = [
     ("Ann Tha Din Daeng", "Tha Din Daeng · Crab omelette", "Come for the crab omelette",
      "A golden, crab-heavy omelette is the reason to cross the river. Order it for the table, then let the kitchen choose the rest.",
      "Day 3 · 10:00 lunch", "Lunch"),
+    ("Mae Klong Huo Pla Mor Fai", "Thonburi · Seafood", "Named for its fish-head hot pot",
+     "A Michelin Guide–listed seafood kitchen on the Thonburi side. The fish-head hot pot is in the name; the fish tom yum is the other reason to go.",
+     "Day 3 · 10:00 lunch", "Option"),
+    ("Phed Mark", "Ekkamai · Pad kra pao", "Spicy basil, done right",
+     "A whole menu built around pad kra pao, from food YouTuber Mark Wiens. Choose your spice level honestly.",
+     "Day 3 · 10:00 lunch", "Option"),
     ("Som Tum Pot", "Bangkok · Papaya salad", "Som tum before the road trip",
      "Papaya salad and Isaan plates, the right fuel before three hours to Khao Yai.",
      "Day 3 · 10:00 lunch", "Option"),
@@ -262,10 +268,10 @@ for n in range(1, 5):
 EAT_ITEMS = [(*r, i == 0) for i, r in enumerate(EAT)]
 callout = '''<aside class="callout flat"><span class="code">Rx</span><div><p class="k">Book these first</p>
 <p>Supanniga on Day 1 and the New Year's Eve tables fill up early. Your DAYS lead books everything in the schedule — tell us now if you want to add a table.</p></div></aside>'''
-pages.append(page(9, opener("Restaurants", "Where to", "eat.", "The tables, counters and street-food roads on your schedule. Eat like a local, share everything.", "7 picks · Day 1 to Day 3")
+pages.append(page(9, opener("Restaurants", "Where to", "eat.", "The tables, counters and street-food roads on your schedule. Eat like a local, share everything.", "9 picks · Day 1 to Day 3")
                   + callout + "".join(eat_card(i + 1, *EAT_ITEMS[i]) for i in range(2))))
-pages.append(page(10, "".join(eat_card(i + 1, *EAT_ITEMS[i]) for i in range(2, 5))))
-pages.append(page(11, "".join(eat_card(i + 1, *EAT_ITEMS[i]) for i in range(5, 7))))
+pages.append(page(10, "".join(eat_card(i + 1, *EAT_ITEMS[i]) for i in range(2, 6))))
+pages.append(page(11, "".join(eat_card(i + 1, *EAT_ITEMS[i]) for i in range(6, 9))))
 
 day_items = [(n, a, l, DAYTIME_DESC.get(n, ""), w, "By day") for n, a, l, w in DAYTIME]
 pages.append(page(11, opener("Cafés & listening rooms", "By", "day.", "Day 2 morning lives in Song Wat and Talat Noi: bread, coffee, matcha, pho and records. Walk it slowly.", "7 picks · Song Wat · Talat Noi")
