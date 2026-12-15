@@ -125,9 +125,6 @@ BARS = [
     ("Dry Wave Cocktail", "Bangkok · Cocktails", "On the Day 3 route",
      "Part of the original Day 3 crawl from your treatment schedule.",
      "Day 3 · 21:00 route", "Route"),
-    ("Muin", "Bangkok · Bar", "On the Day 3 route",
-     "Part of the original Day 3 crawl from your treatment schedule.",
-     "Day 3 · 21:00 route", "Route"),
 ]
 
 LOGISTICS = [
@@ -272,10 +269,10 @@ shops = "".join(f'<div><b>{e(n)}</b><span>{e(s)}</span></div>' for n, s in SHOPS
 pages.append(page(12, '<div class="boxes">' + "".join(box(i + 1, *day_items[i]) for i in range(6, 7)) + "</div>"
                   + f'<div class="shopbox"><span class="k">Shop the street</span>{shops}</div>'))
 
-pages.append(page(13, opener("Bars", "Stay out", "late.", "The nights are the treatment. Every bar on the routes, grouped by night and neighbourhood: Sukhumvit on Day 1, Chinatown and Talat Noi on Day 3.", "16 bars · Sukhumvit · Chinatown · Talat Noi")
+pages.append(page(13, opener("Bars", "Stay out", "late.", "The nights are the treatment. Every bar on the routes, grouped by night and neighbourhood: Sukhumvit on Day 1, Chinatown and Talat Noi on Day 3.", "15 bars · Sukhumvit · Chinatown · Talat Noi")
                   + '<div class="barlist">' + "".join(bar_row(i + 1, *BARS[i]) for i in range(6)) + "</div>", "dark"))
 pages.append(page(14, '<div class="barlist">' + "".join(bar_row(i + 1, *BARS[i]) for i in range(6, 12)) + "</div>", "dark"))
-pages.append(page(15, '<div class="barlist">' + "".join(bar_row(i + 1, *BARS[i]) for i in range(12, 16)) + "</div>"
+pages.append(page(15, '<div class="barlist">' + "".join(bar_row(i + 1, *BARS[i]) for i in range(12, 15)) + "</div>"
                   + '''<div class="nightbox"><p class="eyebrow">The Bangkok bar night, prescribed</p><ol>
 <li><span class="t">19:00</span><span>First drink somewhere serious — Messenger Service sets the tone</span></li>
 <li><span class="t">20:00</span><span>Dinner, then a short rest. Nobody peaks at 9pm</span></li>

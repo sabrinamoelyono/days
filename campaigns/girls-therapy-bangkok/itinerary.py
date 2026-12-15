@@ -48,7 +48,7 @@ DAYS = [
         ("", "Back to Bangkok", []),
         ("19:00", "Dinner around Banthat Thong", []),
         ("21:00", "Bar crawl, pick your route", [
-            ("Route", "Don't Open The Fridge · Dry Wave Cocktail · Muin"),
+            ("Route", "Don't Open The Fridge · Dry Wave Cocktail"),
             ("Chinatown", "Teens of Thailand · G.O.D · Hex Bar · Clutch"),
             ("Vinyl", "aftersun Listening Bar"),
         ]),
