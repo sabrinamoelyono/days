@@ -313,7 +313,7 @@ html = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Girls Therapy — After Dark: Bangkok (handbook)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..800&family=DM+Sans:opsz,wght@9..40,400..600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..800&family=DM+Sans:ital,opsz,wght@0,9..40,400..600;1,9..40,400..600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>{css}</style></head>
 <body>{"".join(pages)}</body></html>'''
 (HERE / "handbook.html").write_text(html)

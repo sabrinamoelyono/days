@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Girls Therapy — Instagram Stories</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..800&family=DM+Sans:opsz,wght@9..40,400..600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..800&family=DM+Sans:ital,opsz,wght@0,9..40,400..600;1,9..40,400..600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* Girls Therapy — native 9:16 Story layouts (1080×1920).
    Same tokens and type as slides.css, re-laid out for the tall frame.
@@ -37,12 +37,12 @@ body { background: #444; font-family: "DM Sans", sans-serif; }
 
 .mono { font-family: "DM Mono", monospace; text-transform: uppercase; letter-spacing: .1em; }
 .wide { font-family: "Bricolage Grotesque", sans-serif; font-stretch: 80%; font-weight: 800; font-variation-settings: "opsz" 96; text-transform: uppercase; letter-spacing: .005em; }
-.it { font-family: "Bodoni Moda", serif; font-style: italic; font-weight: 400; text-transform: none; letter-spacing: -.01em; }
+.it { font-family: "Bodoni Moda", serif; font-style: italic; font-weight: 600; text-transform: none; letter-spacing: -.01em; }
 .dark .it, .night .it { color: var(--champ); }
 .light .it { color: var(--accent); }
 .ph { position: absolute; background-size: cover; background-position: center; }
 .box { width: 34px; height: 34px; border: 3px solid currentColor; position: relative; flex: none; margin-top: 2px; }
-.box::after { content: "✓"; position: absolute; left: 2px; top: -21px; font: 400 54px/1 "Bodoni Moda", serif; color: var(--accent); }
+.box::after { content: "✓"; position: absolute; left: 2px; top: -21px; font: italic 500 54px/1 "DM Sans", sans-serif; color: var(--accent); }
 .dark .box::after { color: var(--champ); }
 
 /* ---------- 01 · COVER ---------- */
@@ -62,7 +62,7 @@ body { background: #444; font-family: "DM Sans", sans-serif; }
 .rx dl { display: grid; grid-template-columns: 150px 1fr; margin-top: 6px; }
 .rx dt, .rx dd { padding: 12px 0 10px; border-bottom: 1.5px dashed rgba(34,9,31,.45); }
 .rx dt { font: 500 13px/1.9 "DM Mono", monospace; letter-spacing: .1em; text-transform: uppercase; }
-.rx dd { font: italic 500 29px/1 "Bodoni Moda", serif; font-variation-settings: "opsz" 28; }
+.rx dd { font: italic 500 29px/1 "DM Sans", sans-serif; }
 .badge { position: absolute; z-index: 26; right: 60px; top: 1170px; width: 280px; height: 280px; border-radius: 50%;
   background: var(--champ); color: var(--ink); transform: rotate(10deg); display: flex; flex-direction: column; align-items: center; justify-content: center;
   box-shadow: 0 20px 40px rgba(0,0,0,.45); }
@@ -70,7 +70,7 @@ body { background: #444; font-family: "DM Sans", sans-serif; }
 .badge small { font: 500 15px/1.3 "DM Mono", monospace; letter-spacing: .14em; text-transform: uppercase; }
 .badge small:first-child { margin-bottom: 8px; } .badge small:last-child { margin-top: 10px; }
 .badge b { font: 800 62px/.9 "Bricolage Grotesque", sans-serif; font-stretch: 80%; text-transform: uppercase; }
-.badge i { font: italic 400 27px/1.1 "Bodoni Moda", serif; color: var(--accent); }
+.badge i { font: italic 500 27px/1.1 "DM Sans", sans-serif; color: var(--accent); }
 .s1 .tag { position: absolute; z-index: 20; left: 0; right: 0; top: 1475px; text-align: center; font-size: 40px; line-height: 1.2; color: var(--blush); }
 
 /* ---------- 02 · SAFE SPACE ---------- */
@@ -78,7 +78,7 @@ body { background: #444; font-family: "DM Sans", sans-serif; }
 .s2 .note { position: absolute; z-index: 25; right: 100px; top: 940px; width: 360px; background: var(--blush); color: var(--ink);
   padding: 22px 26px 26px; transform: rotate(2.5deg); box-shadow: 0 16px 34px rgba(0,0,0,.3); }
 .s2 .note .mono { font-size: 14px; font-weight: 500; color: var(--accent); }
-.s2 .note p { font: italic 400 31px/1.1 "Bodoni Moda", serif; margin-top: 10px; }
+.s2 .note p { font: italic 500 31px/1.1 "DM Sans", sans-serif; margin-top: 10px; }
 .s2 h2 { position: absolute; left: 80px; right: 80px; top: 1150px; font: 500 74px/1.04 "DM Sans", sans-serif; letter-spacing: -.025em; }
 .s2 h2 .it { font-size: 92px; line-height: .8; }
 .s2 .sub { position: absolute; left: 80px; right: 140px; top: 1440px; font-size: 36px; line-height: 1.25; }
@@ -108,7 +108,7 @@ body { background: #444; font-family: "DM Sans", sans-serif; }
 .s4 .pics.two { grid-template-columns: 1fr 1fr; }
 .s4 .pics div { background-size: cover; background-position: center; }
 .s4 p { font-size: 29px; line-height: 1.24; margin-top: 18px; }
-.s4 p em { font: italic 400 35px/1 "Bodoni Moda", serif; color: var(--champ); }
+.s4 p em { font: italic 500 35px/1 "DM Sans", sans-serif; color: var(--champ); }
 
 /* ---------- 05 · COOL-DOWN ---------- */
 .s5 .eb { text-align: center; }
@@ -122,7 +122,7 @@ body { background: #444; font-family: "DM Sans", sans-serif; }
 .s5 .rows div { padding: 16px 4px 18px; border-top: 2px solid var(--ink); }
 .s5 .rows div + div { border-left: 2px solid var(--ink); padding-left: 16px; }
 .s5 .rows small { display: block; font: 500 13px/1 "DM Mono", monospace; letter-spacing: .1em; text-transform: uppercase; color: #6E655E; margin-bottom: 8px; }
-.s5 .rows span { font: italic 400 30px/1 "Bodoni Moda", serif; }
+.s5 .rows span { font: italic 500 30px/1 "DM Sans", sans-serif; }
 .s5 .stamp { position: absolute; z-index: 30; right: 60px; top: 1180px; color: var(--accent); background: var(--blush); border: 5px solid currentColor; border-radius: 12px;
   padding: 14px 20px 10px; text-align: center; transform: rotate(-8deg); font: 500 22px/1.15 "DM Mono", monospace; letter-spacing: .12em; text-transform: uppercase; }
 .s5 .stamp b { display: block; font: 800 40px/1 "Bricolage Grotesque", sans-serif; font-stretch: 80%; margin: 4px 0; }
@@ -141,7 +141,7 @@ body { background: #444; font-family: "DM Sans", sans-serif; }
   display: flex; align-items: flex-end; justify-content: space-between; }
 .s6 .price small { display: block; font: 500 17px/1 "DM Mono", monospace; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 8px; }
 .s6 .price b { font: 800 84px/1 "Bricolage Grotesque", sans-serif; font-stretch: 80%; font-variation-settings: "opsz" 96; }
-.s6 .price em { font: italic 400 38px/1.5 "Bodoni Moda", serif; }
+.s6 .price em { font: italic 500 38px/1.5 "DM Sans", sans-serif; }
 .s6 .cta { position: absolute; left: 80px; right: 80px; top: 1490px; display: flex; justify-content: space-between; font: 500 26px/1 "DM Mono", monospace; letter-spacing: .1em; text-transform: uppercase;
   color: var(--blush); border-bottom: 3px solid var(--blush); padding-bottom: 12px; }
 
@@ -161,7 +161,7 @@ body { background: #444; font-family: "DM Sans", sans-serif; }
 .ds .row p { font-size: 28px; line-height: 1.15; }
 .ds .pk { display: grid; grid-template-columns: 92px 1fr; align-items: baseline; margin-top: 7px; }
 .ds .pk small { font: 500 13px/1 "DM Mono", monospace; letter-spacing: .1em; text-transform: uppercase; opacity: .75; }
-.ds .pk span { font: italic 400 23px/1.25 "Bodoni Moda", serif; font-variation-settings: "opsz" 28; }
+.ds .pk span { font: italic 500 23px/1.25 "DM Sans", sans-serif; }
 .ds .cta { position: absolute; left: 80px; right: 80px; top: 1490px; display: flex; justify-content: space-between; font: 500 26px/1 "DM Mono", monospace; letter-spacing: .1em; text-transform: uppercase; border-bottom: 3px solid currentColor; padding-bottom: 12px; }
 
 /* -- day slides: snapshot, Rx tag, timeline line + dots, main event, discharge stamp -- */
@@ -170,8 +170,8 @@ body { background: #444; font-family: "DM Sans", sans-serif; }
 .ds .snap::before { content: ""; position: absolute; top: -14px; left: 50%; width: 96px; height: 26px; transform: translateX(-50%) rotate(-4deg); background: rgba(241,221,174,.75); }
 .ds .rxtag { position: absolute; z-index: 16; right: 84px; top: 640px; width: 300px; background: var(--blush); color: var(--ink); padding: 14px 18px 16px; transform: rotate(-4deg); box-shadow: 0 14px 30px rgba(20,6,15,.3); border-left: 7px solid var(--accent); }
 .ds .rxtag .h { display: flex; justify-content: space-between; align-items: center; font: 500 12px/1 "DM Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); border-bottom: 2px solid var(--ink); padding-bottom: 7px; margin-bottom: 7px; }
-.ds .rxtag .h i { font: italic 400 31px/.8 "Bodoni Moda", serif; }
-.ds .rxtag p { font: italic 400 21px/1.15 "Bodoni Moda", serif; font-variation-settings: "opsz" 28; padding: 4px 0; }
+.ds .rxtag .h i { font: italic 500 31px/.8 "DM Sans", sans-serif; }
+.ds .rxtag p { font: italic 500 21px/1.15 "DM Sans", sans-serif; padding: 4px 0; }
 .ds .rxtag p small { display: block; font: 500 10px/1.4 "DM Mono", monospace; font-style: normal; letter-spacing: .1em; text-transform: uppercase; opacity: .7; }
 .ds .tl { top: 840px; border-top: none; }
 .ds .tl::before { content: ""; position: absolute; left: 122px; top: 10px; bottom: 10px; border-left: 2px dashed currentColor; opacity: .45; }
