@@ -21,6 +21,38 @@ DAYS is a Jakarta travel company that plans journeys around the reason you want 
 
 **Our promise:** make it feel personal, make the details clear, and leave room for the unexpected moments that make a trip yours.
 
+## How we describe DAYS
+
+DAYS is a **travel concierge with a media arm**. Customers buy the concierge: trips planned around their reason to go, with the paperwork handled. The media arm, *Cities Unwrapped*, is how we show we've been there first. It supports the offer; it doesn't headline it.
+
+Describe DAYS in four levels, each with one job:
+
+| Level | Line | Job |
+|---|---|---|
+| **What we are** | Experience-driven travel concierge | Says what we do, in words a customer understands. |
+| **Why we're different** | Trips built around music, culture & actual reasons | The reason for the trip leads. This is the phrase that's ours. |
+| **Proof** | 5× ADE · 1,000+ visa applications · 97–98% approval · Jakarta to Europe since 2018 | Work done, not recommendations. No media brand can claim it. |
+| **Content** | *Cities Unwrapped*, the travel journal, talks and panels | The culture side. Shows first-hand knowledge and feeds people into trips. |
+
+**Lines in use:**
+
+| Where | Line |
+|---|---|
+| Instagram bio | Experience-driven travel concierge. Trips built around music, culture & actual reasons. |
+| Website footer (proposed) | Experience-driven travel concierge for music festivals and days worth talking about. |
+| Brand profile headline | Travel with personality. |
+| Partners, press and panels | Experience-driven travel media and global connector between Indonesia and Europe. |
+
+**Audience for each description:** say *concierge* to customers (website, Instagram, itineraries). Keep *travel media* for partners, press and panels, where the Indonesia ↔ Europe connector role matters.
+
+**Words to use:** experience-driven, concierge, the reason / actual reasons, days worth talking about, first-hand, specific names of places, events and people.
+
+**Words to avoid:**
+- *Culture-driven*, *cultural concierge*, *culture media* as a description of DAYS. "Cultural concierge" is closely tied to Dua Lipa's Service95 (a style and culture newsletter, "concierge" since 2021); using it makes DAYS sound like a smaller copy of a media brand. Culture is what our trips and content are about, not our label.
+- *Curated*, *insider*, *hidden gems*, *unforgettable*: generic, and the vocabulary of recommendation media. Show it with a specific detail instead.
+
+**The difference from recommendation media, in one line (internal, never published):** they tell you where to go; DAYS gets you there.
+
 ## Audience
 
 Premium, approachable trips for **Indonesian travellers aged 25–55**. Every trip is designed around interests, thoughtful choices and the people you travel with.
@@ -93,7 +125,18 @@ Open trips combine flexibility with curated experiences, and travellers join as 
 
 Upcoming: **Primavera Sound, Barcelona 2027** (Music Festival).
 
-**Travel journal, *Cities Unwrapped*:** destinations told through the people, sounds and craft that shape them (Japan with Home Gravity, Jakarta through Reikko's sound, Amsterdam through ADE, Amsterdam through Goldie's Craft, Los Angeles through Danny's Mudshop).
+**Themed packages** (collections to confirm): *Into The Wild: Borneo* · *Salt Days: Batukaras* · *Girls Therapy: Bangkok* · *Bangkok After Dark*.
+
+## Content: *Cities Unwrapped*
+
+The DAYS travel journal tells destinations through the people, sounds and craft that shape them: friends of DAYS and figures from the scene recommending the places they actually go. Published so far: Japan with Home Gravity, Jakarta through Reikko's sound, Amsterdam through ADE, Amsterdam through Goldie's Craft, Los Angeles through Danny's Mudshop.
+
+This is cultural media, and that's fine: it's the media arm, under its own name. What keeps it DAYS and not a recommendation newsletter:
+
+1. **Every piece ends with a way to go:** a matching trip, a sample itinerary, or "ask us to plan it".
+2. **Recommenders are named people with first-hand knowledge.** Say who they are and why they know the place. Never "insiders".
+3. **Keep the Indonesian lens:** flights from Jakarta, the visa, the best time to go, what's different for an Indonesian traveller.
+4. **Disclose partnerships.** If a featured person or venue is a partner, say so. A personal recommendation is only worth something if it's trusted.
 
 ## Voice
 
