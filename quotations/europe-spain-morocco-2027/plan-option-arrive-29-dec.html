@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DAYS — Plan Option · Arrive 29 Dec · Pak Mustofa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* DAYS brand tokens — see DESIGN.md. Layout follows the original quotation; type is sized for easy reading. */
+:root {
+  --brand: #EC5B39; --brand-ink: #C9431F; --ink: #1B1714; --paper: #FBF8F5;
+  --muted: #6E655E; --line: #E8E0D8; --tint: #FDEEE9; --body: #2E2824;
+}
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: #fff; color: var(--ink);
+  font: 400 10.5pt/1.45 "Inter Tight", Arial, sans-serif;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+h1, h2, p, ul { margin: 0; }
+
+.page {
+  width: 210mm; height: 297mm; overflow: hidden; position: relative;
+  padding: 9mm 15mm 0; page-break-after: always; break-after: page;
+}
+.page:last-child { page-break-after: auto; break-after: auto; }
+
+/* ---------- header ---------- */
+.head { display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 3mm; border-bottom: 2pt solid var(--brand); }
+.logo img { height: 8mm; width: auto; display: block; }
+.logo span { display: block; margin-top: 1.2mm; font-size: 7.5pt; font-weight: 600; letter-spacing: .12em; color: var(--ink); }
+.head .ref { text-align: right; font-size: 9pt; color: var(--muted); line-height: 1.5; }
+.head .ref b { color: var(--brand-ink); font-weight: 700; }
+
+.title { margin: 4.5mm 0 4mm; }
+.title h1 { font-size: 24pt; font-weight: 800; letter-spacing: -.015em; line-height: 1.1; }
+.title p { margin-top: 1.5mm; font-size: 11.5pt; color: var(--body); }
+
+h2 {
+  font-size: 12pt; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+  color: var(--brand-ink); margin: 0 0 2mm;
+}
+section + section { margin-top: 4mm; }
+
+/* ---------- tables ---------- */
+table { width: 100%; border-collapse: collapse; border: 1px solid var(--line); }
+th {
+  background: var(--ink); color: #fff; font-size: 9.5pt; font-weight: 600;
+  padding: 2.2mm 3mm; text-align: center; border-right: 1px solid #3A332E;
+}
+th:last-child { border-right: 0; }
+td { padding: 1.7mm 2.6mm; border-top: 1px solid var(--line); border-right: 1px solid var(--line); font-size: 10pt; vertical-align: middle; }
+td:last-child { border-right: 0; }
+tbody tr:nth-child(even) td { background: var(--paper); }
+.c { text-align: center; }
+.r { text-align: right; white-space: nowrap; }
+.b { font-weight: 700; }
+.sm { display: block; font-size: 8.8pt; color: var(--muted); }
+tr.total td { background: var(--tint) !important; border-top: 2pt solid var(--brand); font-weight: 800; font-size: 11pt; padding: 2.6mm; }
+
+/* transport table */
+.tt td { padding-top: 1.25mm; padding-bottom: 1.25mm; }
+.tt td:nth-child(2) { white-space: nowrap; }
+
+/* hotel table */
+.ht th, .ht td { padding: 1.3mm 1.8mm; }
+.ht td { font-size: 9.4pt; }
+.ht th { font-size: 9pt; }
+
+/* summary table */
+.sum td { padding: 2mm 3.5mm; font-size: 10.5pt; }
+.sum td.r { font-size: 13pt; font-weight: 800; }
+
+/* single-column lists as tables, like the original */
+.list td { padding: .45mm 4mm .45mm 9mm; text-indent: -5mm; }
+.list td::before { content: "•"; color: var(--brand); font-weight: 800; margin-right: 3mm; }
+.list.x td::before { color: var(--muted); }
+.list th { text-align: left; padding-left: 4mm; }
+
+.note {
+  margin-top: 3.5mm; padding: 2.4mm 4.5mm; background: var(--tint); border-left: 3pt solid var(--brand);
+  font-size: 10pt; color: var(--body);
+}
+.note b { color: var(--ink); }
+
+/* text blocks (pages 2 and 3) */
+.blk { margin-top: 4.5mm; }
+.blk p, .blk li { font-size: 10pt; color: var(--body); }
+.blk ul { padding-left: 5mm; }
+.blk li + li { margin-top: 1mm; }
+.blk + .blk { margin-top: 3mm; }
+
+/* ---------- footer ---------- */
+.foot {
+  position: absolute; left: 15mm; right: 15mm; bottom: 6mm;
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 3mm; border-top: 1px solid var(--line);
+  font-size: 8.5pt; color: var(--muted);
+}
+.foot b { color: var(--ink); font-weight: 600; }
+.foot .pg { font-weight: 700; color: var(--brand-ink); }
+
+/* page-2 include/exclude in two columns */
+.two { display: grid; grid-template-columns: 1fr 1.35fr; gap: 6mm; margin-top: 4.5mm; }
+.two .list td { font-size: 9.6pt; }
+.src { margin-top: 3mm; font-size: 8.8pt; color: var(--muted); line-height: 1.4; }
+.src b { color: var(--body); }
+.tbc { color: var(--muted); font-weight: 600; }
+tr.sub td.c:first-child { color: var(--muted); }
+
+/* hotel room detail */
+.rd { font-size: 9pt; line-height: 1.35; color: var(--body); }
+
+/* gallery */
+.gal { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+.card { border: 1px solid var(--line); border-radius: 2.5mm; overflow: hidden; background: #fff; }
+.card .ph { height: 52mm; background: var(--paper); }
+.card .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.card .cap { padding: 2mm 3.5mm 2.4mm; border-top: 2pt solid var(--brand); }
+.card .city { font-size: 8.5pt; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--brand-ink); }
+.card .name { font-size: 10.5pt; font-weight: 600; margin-top: .6mm; }
+.card .meta { font-size: 9pt; color: var(--muted); }
+
+/* flight & ferry */
+.trip { border: 1px solid var(--line); border-radius: 3mm; overflow: hidden; margin-bottom: 6mm; }
+.trip-h { display: flex; justify-content: space-between; align-items: center; background: var(--ink); color: #fff; padding: 3mm 5mm; }
+.trip-h .tag { background: var(--brand); color: #fff; font-size: 9pt; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 1mm 3mm; border-radius: 1.5mm; }
+.trip-h .when { font-size: 12pt; font-weight: 600; }
+.route { display: grid; grid-template-columns: 1fr 1.1fr 1fr; align-items: center; gap: 4mm; padding: 6mm 7mm 5mm; background: var(--paper); }
+.route .pt.r { text-align: right; }
+.route .code { font-size: 24pt; font-weight: 800; letter-spacing: -.02em; line-height: 1.05; }
+.route .city { font-size: 10.5pt; color: var(--muted); margin-top: .5mm; }
+.route .time { font-size: 15pt; font-weight: 700; color: var(--brand-ink); margin-top: 2mm; }
+.route .mid { text-align: center; }
+.route .dur { font-size: 10.5pt; font-weight: 600; }
+.route .line { height: 0; border-top: 2pt dashed var(--brand); margin: 2.5mm 0; position: relative; }
+.route .line::after { content: "▶"; position: absolute; right: -1mm; top: -3.1mm; color: var(--brand); font-size: 9pt; }
+.route .stop { font-size: 9.5pt; color: var(--muted); }
+.kv { border: 0; border-top: 1px solid var(--line); }
+.kv td { padding: 2.4mm 5mm; font-size: 10.5pt; border-right: 0; }
+.kv td:first-child { width: 42%; color: var(--muted); }
+.kv td:last-child { font-weight: 600; }
+.kv tr.price td { background: var(--tint) !important; font-size: 12pt; }
+.kv tr.price td:last-child { font-weight: 800; color: var(--ink); }
+
+/* final: compact trip cards for three legs */
+.trip { margin-bottom: 4.5mm; }
+.trip-h { padding: 2.2mm 5mm; }
+.route { padding: 4mm 6mm 3.5mm; }
+.route .code { font-size: 20pt; }
+.route .time { font-size: 14pt; margin-top: 1.2mm; }
+.kv td { padding: 1.8mm 5mm; font-size: 10pt; }
+.kv tr.price td { font-size: 11pt; }
+
+/* tour audio table */
+.at td { font-size: 9.4pt; vertical-align: top; padding: 2mm 2.2mm; }
+.at th { font-size: 9pt; padding: 2.2mm; }
+.at td.inf { font-size: 8.7pt; line-height: 1.4; color: var(--body); }
+.at td.inf ul { margin: 1mm 0 0; padding-left: 4mm; }
+.at td.c, .at td.r { vertical-align: middle; }
+.at .tdesc { display: block; font-weight: 700; font-size: 9.8pt; color: var(--ink); margin-bottom: .8mm; }
+.at .ttxt { display: block; }
+.at td .sm { font-size: 8.8pt; margin-top: .5mm; }
+/* page 1 + 4 fit */
+.sum td { padding: 1.3mm 3.5mm; }
+.list td { padding: .2mm 4mm .2mm 9mm; }
+.ht td { padding-top: 1mm; padding-bottom: 1mm; }
+
+.draft { display: inline-block; background: var(--brand); color: #fff; font-size: 8.5pt; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; padding: 1mm 3mm; border-radius: 1.5mm; margin-bottom: 2mm; }
+.pl td { font-size: 9.8pt; padding: 1.3mm 2.6mm; vertical-align: middle; }
+.pl th { font-size: 9.2pt; padding: 2mm 2.6mm; }
+.pl td.d { white-space: nowrap; font-weight: 700; }
+.pl td.d span { font-weight: 400; color: var(--muted); }
+.pl td.on { white-space: nowrap; font-weight: 600; }
+.pl tr.chg td { background: var(--tint) !important; }
+.pl tr.chg td:first-child { box-shadow: inset 3pt 0 0 var(--brand); }
+.badge { display: inline-block; font-size: 7.8pt; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--brand-ink); border: 1px solid var(--brand); border-radius: 1.2mm; padding: .2mm 1.6mm; white-space: nowrap; }
+.badge.new { background: var(--brand); color: #fff; }
+.legend { margin: 2.5mm 0 0; font-size: 8.8pt; color: var(--muted); }
+.legend i { display: inline-block; width: 4mm; height: 3mm; background: var(--tint); border-left: 3pt solid var(--brand); vertical-align: -0.3mm; margin-right: 1.5mm; }
+.chk { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6mm 6mm; margin-top: 2mm; padding: 0; list-style: none; }
+.chk li { font-size: 9.4pt; line-height: 1.4; color: var(--body); padding-left: 5mm; text-indent: -5mm; }
+.chk li::before { content: "☐"; color: var(--brand-ink); margin-right: 2mm; }
+.chk b { color: var(--ink); }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <div class="head">
+    <div class="logo"><img src="days-wordmark.png" alt="DAYS"><span>TRAVEL &amp; EXPERIENCE</span></div>
+    <div class="ref"><b>PAK MUSTOFA</b><br>Plan option · Draft</div>
+  </div>
+
+  <div class="title">
+    <span class="draft">Draft for review</span>
+    <h1>Plan Option: Arrive 29 December</h1>
+    <p>One extra day, used for an overnight in Tangier &nbsp;|&nbsp; 29 December 2026 – 10 January 2027 &nbsp;|&nbsp; 12 nights</p>
+  </div>
+
+  <table class="pl">
+    <colgroup><col style="width:14%"><col><col style="width:14.5%"><col style="width:16%"></colgroup>
+    <thead><tr><th>Date</th><th>Day plan</th><th>Overnight</th><th>Vs current plan</th></tr></thead>
+    <tbody>
+      <tr class="chg"><td class="d"><span>Tue</span> 29 Dec</td><td>Arrive Barcelona · airport – hotel</td><td class="on">Barcelona</td><td class="c"><span class="badge">1 day earlier</span></td></tr>
+      <tr class="chg"><td class="d"><span>Wed</span> 30 Dec</td><td>Barcelona city tour · Sagrada Família</td><td class="on">Barcelona</td><td class="c"><span class="badge">1 day earlier</span></td></tr>
+      <tr class="chg"><td class="d"><span>Thu</span> 31 Dec</td><td>Barcelona → Madrid · <b>New Year’s Eve in Madrid</b></td><td class="on">Madrid</td><td class="c"><span class="badge">Moved</span></td></tr>
+      <tr class="chg"><td class="d"><span>Fri</span> 1 Jan</td><td>Madrid city tour (many sights closed on New Year’s Day)</td><td class="on">Madrid</td><td class="c"><span class="badge">Moved</span></td></tr>
+      <tr class="chg"><td class="d"><span>Sat</span> 2 Jan</td><td>Madrid → Cordoba · Mosque-Cathedral</td><td class="on">Cordoba</td><td class="c"><span class="badge">1 day earlier</span></td></tr>
+      <tr class="chg"><td class="d"><span>Sun</span> 3 Jan</td><td>Cordoba → Granada (Alhambra) → Seville · Royal Alcázar</td><td class="on">Seville</td><td class="c"><span class="badge">1 day earlier</span></td></tr>
+      <tr class="chg"><td class="d"><span>Mon</span> 4 Jan</td><td>Seville → Tarifa · ferry 11:50 – 13:20 → Tangier · Tangier city tour</td><td class="on">Tangier</td><td class="c"><span class="badge new">New night</span></td></tr>
+      <tr><td class="d"><span>Tue</span> 5 Jan</td><td>Tangier → Casablanca</td><td class="on">Casablanca</td><td class="c"><span class="badge">Clearer</span></td></tr>
+      <tr><td class="d"><span>Wed</span> 6 Jan</td><td>Casablanca city tour</td><td class="on">Casablanca</td><td class="c"><span style="color:var(--muted)">Same</span></td></tr>
+      <tr><td class="d"><span>Thu</span> 7 Jan</td><td>Casablanca → Marrakech</td><td class="on">Marrakech</td><td class="c"><span style="color:var(--muted)">Same</span></td></tr>
+      <tr><td class="d"><span>Fri</span> 8 Jan</td><td>Marrakech city tour</td><td class="on">Marrakech</td><td class="c"><span style="color:var(--muted)">Same</span></td></tr>
+      <tr><td class="d"><span>Sat</span> 9 Jan</td><td>Marrakech → Casablanca airport · flight 15:00 → Barcelona · hotel</td><td class="on">Barcelona</td><td class="c"><span style="color:var(--muted)">Same</span></td></tr>
+      <tr><td class="d"><span>Sun</span> 10 Jan</td><td>Barcelona – departure</td><td class="on">—</td><td class="c"><span style="color:var(--muted)">Same</span></td></tr>
+    </tbody>
+  </table>
+  <p class="legend"><i></i>Shaded rows are moved or new compared with the current quotation. 7–10 January stay exactly the same.</p>
+
+  <div class="blk">
+    <h2>Why this works</h2>
+    <p>The group no longer has to cross from Tarifa, tour Tangier and drive on to Casablanca on the same day. Each day in Morocco now has one clear plan, and the van days stay the same in number.</p>
+  </div>
+
+  <div class="blk">
+    <h2>To confirm before we finalise</h2>
+    <ul class="chk">
+      <li><b>New Year’s Eve</b> moves from Barcelona to Madrid</li>
+      <li><b>Tangier hotel</b> for 4 – 5 Jan (new night)</li>
+      <li><b>Spain hotels</b> re-priced one night earlier (Madrid over New Year’s Eve)</li>
+      <li><b>Flight</b> Barcelona → Madrid moves to 31 Dec</li>
+      <li><b>Ferry</b> Tarifa → Tangier moves to 4 Jan</li>
+      <li><b>Audio tours</b> each move one day earlier; Royal Palace of Madrid needs a new date (closed 1 Jan)</li>
+      <li><b>Royal Alcázar</b> visit before the ferry day (3 Jan evening)</li>
+      <li><b>Van supplier</b> to confirm rates for 31 Dec and 1 Jan</li>
+      <li><b>Optional Morocco guide</b> would run 04 – 10 Jan</li>
+    </ul>
+  </div>
+
+  <div class="foot"><span><b>DAYS Travel &amp; Experience</b> &nbsp;|&nbsp; Draft plan option — prices to be updated once confirmed</span><span class="pg">Draft</span></div>
+</div>
+
+</body>
+</html>
