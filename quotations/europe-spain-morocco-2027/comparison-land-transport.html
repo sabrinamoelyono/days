@@ -172,7 +172,7 @@ tr.sub td.c:first-child { color: var(--muted); }
 .cmp th { background:var(--ink); color:#fff; font-weight:600; padding:2.2mm 2mm; text-align:center; }
 .cmp thead tr.grp th { background:#fff; color:var(--ink); font-size:10.5pt; border-bottom:2px solid var(--ink); padding:1.5mm 2mm; }
 .cmp thead tr.grp th.new { color:var(--brand-ink); border-bottom-color:var(--brand); }
-.cmp td { padding:1.3mm 1.8mm; border-bottom:1px solid var(--line); vertical-align:middle; }
+.cmp td { padding:1mm 1.8mm; border-bottom:1px solid var(--line); vertical-align:middle; }
 .cmp tbody tr:nth-child(even) td { background:#FBF8F5; }
 .cmp td.c { text-align:center; white-space:nowrap; } .cmp td.r { text-align:right; white-space:nowrap; }
 .cmp td.sep, .cmp th.sep { border-left:2px solid var(--brand); }
@@ -180,7 +180,7 @@ tr.sub td.c:first-child { color: var(--muted); }
 .cmp tr.total td { background:var(--tint); font-weight:700; font-size:11pt; border-top:2px solid var(--brand); }
 .key { display:flex; gap:6mm; margin:3mm 0 0; font-size:9pt; color:var(--muted); align-items:center; }
 .key i { display:inline-block; width:4mm; height:3mm; background:var(--tint); border:1px solid var(--brand); margin-right:1.5mm; vertical-align:-0.4mm; }
-.sum { margin-top:3mm; } .sum ul { margin:1.5mm 0 0 5mm; padding:0; font-size:9.6pt; line-height:1.45; } .sum li { margin-bottom:1mm; }
+.sum { margin-top:3mm; } .cmp .was { display:block; font-size:7.5pt; font-weight:500; color:var(--muted); } .sum ul { margin:1.5mm 0 0 5mm; padding:0; font-size:9.6pt; line-height:1.45; } .sum li { margin-bottom:1mm; }
 </style>
 </head>
 <body>
@@ -203,7 +203,7 @@ tr.sub td.c:first-child { color: var(--muted); }
 <tr><td class="c">1</td><td class="c">30 Dec 26</td><td>Arrival Barcelona – hotel (10h)</td><td class="c sep chg">29 Dec 26</td><td class="">Arrival Barcelona – hotel (10h)</td><td class="r">€0</td></tr>
 <tr><td class="c">2</td><td class="c">31 Dec 26</td><td>Barcelona city tour + New Year (10h)</td><td class="c sep chg">30 Dec 26</td><td class="chg">Barcelona city tour (10h)</td><td class="r">€0</td></tr>
 <tr><td class="c">3</td><td class="c">01 Jan 27</td><td>Barcelona – Madrid + New Year (10h)</td><td class="c sep chg">31 Dec 26</td><td class="">Barcelona – Madrid + New Year (10h)</td><td class="r">€0</td></tr>
-<tr><td class="c">4</td><td class="c">02 Jan 27</td><td>Madrid city tour (10h)</td><td class="c sep chg">01 Jan 27</td><td class="">Madrid city tour (10h)</td><td class="r">€944</td></tr>
+<tr><td class="c">4</td><td class="c">02 Jan 27</td><td>Madrid city tour (10h)</td><td class="c sep chg">01 Jan 27</td><td class="chg">Madrid city tour – New Year’s Day (10h)</td><td class="r chg">€1,100<span class="was">was €944</span></td></tr>
 <tr><td class="c">5</td><td class="c">03 Jan 27</td><td>Madrid – Cordoba (10h)</td><td class="c sep chg">02 Jan 27</td><td class="">Madrid – Cordoba (10h)</td><td class="r">€1,110</td></tr>
 <tr><td class="c">6</td><td class="c">04 Jan 27</td><td>Cordoba – Granada – Seville (10h)</td><td class="c sep chg">03 Jan 27</td><td class="">Cordoba – Granada – Seville (10h)</td><td class="r">€1,110</td></tr>
 <tr><td class="c">7</td><td class="c">05 Jan 27</td><td>Seville – Tarifa – Tangier (10h)</td><td class="c sep chg">04 Jan 27</td><td class="">Seville – Tarifa – Tangier (10h)</td><td class="r">€1,110</td></tr>
@@ -216,17 +216,16 @@ tr.sub td.c:first-child { color: var(--muted); }
 <tr><td class="c">14</td><td class="c">Not stated</td><td>Marrakech – Casablanca airport + empty run to Tangier</td><td class="c sep">Not stated</td><td class="">Marrakech – Casablanca airport + empty run to Tangier</td><td class="r">€833</td></tr>
 <tr><td class="c">15</td><td class="c">09 Jan 27</td><td>Barcelona airport – hotel</td><td class="c sep">09 Jan 27</td><td class="">Barcelona airport – hotel</td><td class="r">€0</td></tr>
 <tr><td class="c">16</td><td class="c">10 Jan 27</td><td>Barcelona – departure</td><td class="c sep">10 Jan 27</td><td class="">Barcelona – departure</td><td class="r">€0</td></tr>
-      <tr class="total"><td colspan="5" class="r">TOTAL (same in both plans)</td><td class="r">€9,965</td></tr>
+      <tr class="total"><td colspan="5" class="r">TOTAL</td><td class="r">€10,121<span class="was">was €9,965</span></td></tr>
     </tbody>
   </table>
-  <div class="key"><span><i></i>Changed in the new plan</span></div>
-  <div class="blk sum">
-    <h2>What changed</h2>
+    <div class="blk sum">
+    <h2>What changed <span style="font-size:8.5pt;font-weight:500;color:var(--muted);text-transform:none;letter-spacing:0;margin-left:3mm"><i style="display:inline-block;width:4mm;height:3mm;background:var(--tint);border:1px solid var(--brand);vertical-align:-0.4mm;margin-right:1.5mm"></i>highlighted = changed in the new plan</span></h2>
     <ul>
       <li>Rows 1–10 move <b>one day earlier</b>. Rows 11–16 (Casablanca, Marrakech, Barcelona) keep the same dates.</li>
       <li><b>New Year’s Eve:</b> the group now travels to Madrid on 31 December and celebrates New Year there.</li>
       <li><b>4 January:</b> the group crosses to Tangier and stays the night; on 5 January the van drives Tangier – Casablanca.</li>
-      <li>Same van days and prices, so the total stays <b>€9,965</b>. The supplier is to confirm the rates for 31 Dec and 1 Jan.</li>
+      <li>The Madrid city tour now falls on New Year’s Day, at <b>€1,100</b> (was €944). The total goes from €9,965 to <b>€10,121</b>. The supplier is to confirm the rate for 31 Dec.</li>
     </ul>
   </div>
   <div class="foot"><span><b>DAYS Travel &amp; Experience</b> &nbsp;|&nbsp; Europe</span><span class="pg">—</span></div>
