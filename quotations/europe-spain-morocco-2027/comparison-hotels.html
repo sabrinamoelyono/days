@@ -145,6 +145,7 @@ tr.sub td.c:first-child { color: var(--muted); }
 .kv tr.price td { background: var(--tint) !important; font-size: 12pt; }
 .kv tr.price td:last-child { font-weight: 800; color: var(--ink); }
 
+.card .noph { height:100%; display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:10pt; background:var(--tint); }
 /* final: compact trip cards for three legs */
 .trip { margin-bottom: 3.5mm; }
 .trip-h { padding: 2.2mm 5mm; }
@@ -182,6 +183,7 @@ tr.sub td.c:first-child { color: var(--muted); }
 .key i { display:inline-block; width:4mm; height:3mm; background:var(--tint); border:1px solid var(--brand); margin-right:1.5mm; vertical-align:-0.4mm; }
 .sum { margin-top:3mm; } .cmp .was { display:block; font-size:7.5pt; font-weight:500; color:var(--muted); } .sum ul { margin:1.5mm 0 0 5mm; padding:0; font-size:9.6pt; line-height:1.45; } .sum li { margin-bottom:1mm; }
 
+.cmp .was { display:block; font-size:7.5pt; font-weight:500; color:var(--muted); }
 .cmp .sub { display:block; font-size:8pt; color:var(--muted); }
 .cmp td.r { white-space:nowrap; }
 .cmp { table-layout:fixed; } .cmp td { padding:2mm 1.4mm; } .cmp th { padding-left:1mm; padding-right:1mm; }
@@ -212,9 +214,9 @@ tr.sub td.c:first-child { color: var(--muted); }
 <tr><td><b>Seville</b></td><td>Only YOU Hotel Sevilla<span class="sub">3 rooms</span></td><td class="c">4 – 5 Jan</td><td class="c">1</td><td class="r">11,220,000</td><td class="c sep chg">3 – 4 Jan</td><td class="c">1</td><td class="r">11,220,000</td></tr>
 <tr class="newrow"><td><b>Tangier</b></td><td>Hilton Garden Inn Tanger City Center<span class="sub">3 rooms</span></td><td class="c">—</td><td class="c">—</td><td class="r">—</td><td class="c sep chg">4 – 5 Jan</td><td class="c chg">1</td><td class="r chg">9,200,000</td></tr>
 <tr><td><b>Casablanca</b></td><td>The Casa Edition – Bel Azur Sea View<span class="sub">1 apartment</span></td><td class="c">5 – 7 Jan</td><td class="c">2</td><td class="r">12,100,000</td><td class="c sep">5 – 7 Jan</td><td class="c">2</td><td class="r">12,100,000</td></tr>
-<tr><td><b>Marrakech</b></td><td>Grand Plaza Marrakech<span class="sub">3 rooms</span></td><td class="c">7 – 9 Jan</td><td class="c">2</td><td class="r">18,400,000</td><td class="c sep">7 – 9 Jan</td><td class="c">2</td><td class="r">18,400,000</td></tr>
+<tr><td><b>Marrakech</b></td><td class="chg">Radisson Blu Hotel Carré Eden<span class="was">was Grand Plaza Marrakech</span><span class="sub">3 rooms</span></td><td class="c">7 – 9 Jan</td><td class="c">2</td><td class="r">18,400,000</td><td class="c sep">7 – 9 Jan</td><td class="c">2</td><td class="r chg">21,800,000</td></tr>
 <tr><td><b>Barcelona</b></td><td>Mercedes Heritage Apartment<span class="sub">1 apartment</span></td><td class="c">9 – 10 Jan</td><td class="c">1</td><td class="r">5,280,000</td><td class="c sep">9 – 10 Jan</td><td class="c">1</td><td class="r">5,280,000</td></tr>
-      <tr class="total"><td colspan="2" class="r">TOTAL</td><td></td><td class="c">11</td><td class="r">130,490,000</td><td class="sep"></td><td class="c">12</td><td class="r">139,690,000</td></tr>
+      <tr class="total"><td colspan="2" class="r">TOTAL</td><td></td><td class="c">11</td><td class="r">130,490,000</td><td class="sep"></td><td class="c">12</td><td class="r chg">143,090,000</td></tr>
     </tbody>
   </table>
   <div class="blk sum">
@@ -223,7 +225,8 @@ tr.sub td.c:first-child { color: var(--muted); }
       <li>Barcelona, Madrid, Cordoba and Seville move <b>one day earlier</b>. The group now spends New Year’s Eve in Madrid.</li>
       <li><b>New:</b> 1 night in Tangier (4–5 Jan) at Hilton Garden Inn Tanger City Center, 3 rooms, <b>Rp9,200,000</b>.</li>
       <li>Casablanca, Marrakech and the last night in Barcelona keep the same dates.</li>
-      <li>The trip goes from 11 to <b>12 nights</b>. The hotel total goes from Rp130,490,000 to <b>Rp139,690,000</b> (+Rp9,200,000, the Tangier night).</li>
+      <li>The trip goes from 11 to <b>12 nights</b>. The hotel total goes from Rp130,490,000 to <b>Rp143,090,000</b>.</li>
+      <li><b>Marrakech:</b> now Radisson Blu Hotel Carré Eden, 3 rooms of 35 sqm, <b>Rp21,800,000</b> for 2 nights (was Grand Plaza Marrakech, Rp18,400,000).</li>
       <li>Rates for the Spain hotels are from the previous dates and will be reconfirmed, especially Madrid over New Year’s Eve.</li>
     </ul>
   </div>
