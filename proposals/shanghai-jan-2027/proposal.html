@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>DAYS · The Shanghai Edit · Proposal · January 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,800;1,400;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* DAYS brand tokens — see DESIGN.md */
+:root {
+  --brand: #EC5B39; --brand-ink: #C9431F; --ink: #1B1714; --paper: #FBF8F5;
+  --surface: #FFFFFF; --muted: #6E655E; --line: #E8E0D8; --tint: #FDEEE9;
+}
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--paper); color: var(--ink);
+  font: 400 9.6pt/1.55 "Inter Tight", system-ui, sans-serif;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+h1, h2, h3, p, ol, ul, dl, dd { margin: 0; }
+.mono, .eyebrow, .run, .facts dt, .num, .tag, .t, .sign, .k, .fl dt, .price .lbl { font-family: "JetBrains Mono", ui-monospace, monospace; }
+
+.page { width: 210mm; height: 297mm; overflow: hidden; position: relative; break-after: page; background: var(--paper); padding: 0 18mm; }
+.page:last-child { break-after: auto; }
+.run { display: flex; align-items: center; justify-content: space-between; height: 22mm; border-bottom: 1px solid var(--line);
+  font-size: 7pt; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.run .mark { height: 5.2mm; width: auto; }
+.run .pg { color: var(--brand-ink); font-weight: 500; }
+.body { padding-top: 11mm; }
+
+.eyebrow { font-size: 7.4pt; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--brand-ink); margin-bottom: 4mm; }
+.opener { margin-bottom: 8mm; }
+.opener h1 { font-size: 38pt; line-height: 1; font-weight: 800; letter-spacing: -.025em; padding-bottom: 5mm; border-bottom: 2.4pt solid var(--brand); margin-bottom: 5mm; }
+.lede { font-size: 11.5pt; line-height: 1.5; max-width: 155mm; }
+.desc { color: #3A332E; }
+.num { font-size: 8pt; font-weight: 500; color: var(--brand); }
+.tag { display: inline-block; font-size: 6.6pt; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--brand-ink);
+  background: var(--tint); padding: 1.2mm 2.4mm; border-radius: 99px; white-space: nowrap; }
+.tag.solid { background: var(--brand); color: #fff; }
+
+/* cover / closing */
+.cover, .closing { background: var(--ink); color: var(--paper); padding: 20mm 18mm; display: flex; flex-direction: column; }
+.cover-mark { width: 42mm; height: auto; }
+.cover-kicker { position: absolute; top: 22mm; right: 18mm; font-size: 9pt; color: #BDB3AB; font-style: italic; }
+.cover-main { margin-top: auto; }
+.cover .eyebrow, .closing .eyebrow { color: var(--brand); }
+.cover h1 { font-size: 92pt; line-height: .9; font-weight: 800; letter-spacing: -.045em; margin: 2mm 0 9mm; }
+.cover h1 .dot { color: var(--brand); }
+.cover-sub { font-family: "JetBrains Mono", monospace; font-size: 8pt; letter-spacing: .12em; text-transform: uppercase; color: #BDB3AB; margin-bottom: 7mm; }
+.cover-lede { font-size: 14pt; line-height: 1.5; color: #E6DED7; max-width: 135mm; }
+.facts { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 20mm; border-top: 1px solid #3A332E; }
+.facts div { padding: 5mm 4mm 0 0; }
+.facts dt { font-size: 6.8pt; letter-spacing: .14em; text-transform: uppercase; color: var(--brand); margin-bottom: 1.5mm; }
+.facts dd { font-size: 10.5pt; font-weight: 500; }
+
+/* why / glance */
+.pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; margin-bottom: 9mm; }
+.pillar { background: var(--surface); border: 1px solid var(--line); border-radius: 3mm; padding: 5.5mm; }
+.pillar .k { display: inline-block; font-size: 6.8pt; font-weight: 500; letter-spacing: .12em; color: var(--brand-ink); background: var(--tint); border-radius: 1.4mm; padding: 1mm 2mm; margin-bottom: 3.5mm; }
+.pillar h3 { font-size: 12.5pt; font-weight: 600; letter-spacing: -.01em; margin-bottom: 1.6mm; line-height: 1.2; }
+.pillar p { color: #3A332E; font-size: 9pt; }
+
+.glance { border-top: 1px solid var(--line); }
+.glance li { list-style: none; display: grid; grid-template-columns: 14mm 30mm 1fr; align-items: baseline; padding: 3.6mm 0; border-bottom: 1px solid var(--line); }
+.glance { padding: 0; }
+.glance .num { font-size: 10pt; }
+.glance .t { font-size: 7pt; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.glance .h { font-size: 12.5pt; font-weight: 600; letter-spacing: -.01em; }
+
+/* flights */
+.flights { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+.flight { background: var(--surface); border: 1px solid var(--line); border-radius: 3mm; padding: 6mm; }
+.flight .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4mm; }
+.route { display: grid; grid-template-columns: auto 1fr auto; align-items: end; gap: 4mm; margin-bottom: 4.5mm; }
+.route .code { font-size: 26pt; font-weight: 800; letter-spacing: -.03em; line-height: 1; }
+.route .time { font-family: "JetBrains Mono", monospace; font-size: 8pt; color: var(--muted); margin-top: 1mm; }
+.route .via { text-align: center; font-family: "JetBrains Mono", monospace; font-size: 6.8pt; letter-spacing: .1em; text-transform: uppercase; color: var(--brand-ink);
+  border-bottom: 1.4pt dashed var(--brand); padding-bottom: 1.6mm; margin-bottom: 5mm; }
+.route .r { text-align: right; }
+.fl { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm 4mm; border-top: 1px solid var(--line); padding-top: 4mm; }
+.fl dt { font-size: 6.4pt; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: .6mm; }
+.fl dd { font-size: 9.4pt; font-weight: 500; }
+.callout { display: flex; gap: 5mm; align-items: flex-start; background: var(--tint); border-left: 2.4pt solid var(--brand); padding: 5mm 6mm; margin-top: 6mm; }
+.callout .k { flex: none; font-size: 6.8pt; font-weight: 500; letter-spacing: .12em; color: #fff; background: var(--brand); border-radius: 1.4mm; padding: 1mm 2mm; }
+.callout b { font-weight: 600; }
+
+/* days */
+.day { display: grid; grid-template-columns: 30mm 1fr; gap: 6mm; padding: 6mm 0; border-top: 1px solid var(--line); }
+.day:last-child { border-bottom: 1px solid var(--line); }
+.day .d { font-size: 34pt; font-weight: 800; letter-spacing: -.04em; line-height: .9; color: var(--brand); }
+.day .date { font-family: "JetBrains Mono", monospace; font-size: 7pt; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-top: 2.4mm; }
+.day h2 { font-size: 17pt; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; margin-bottom: 1.2mm; }
+.day .where { font-family: "JetBrains Mono", monospace; font-size: 6.8pt; letter-spacing: .1em; text-transform: uppercase; color: var(--brand-ink); margin-bottom: 2.6mm; }
+.day .desc { margin-bottom: 3mm; }
+.plan { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1.2mm 6mm; }
+.plan li { position: relative; padding-left: 4mm; font-size: 8.8pt; color: #3A332E; }
+.plan li::before { content: ""; position: absolute; left: 0; top: 2.1mm; width: 1.6mm; height: 1.6mm; border-radius: 50%; background: var(--brand); }
+.plan li.time { font-weight: 600; color: var(--ink); }
+.meals { margin-top: 3mm; display: flex; gap: 2mm; flex-wrap: wrap; }
+
+/* package */
+.inex { display: grid; grid-template-columns: 1.25fr 1fr; gap: 6mm; }
+.box { background: var(--surface); border: 1px solid var(--line); border-radius: 3mm; padding: 6mm; }
+.box h3 { font-size: 13pt; font-weight: 600; margin-bottom: 3mm; display: flex; justify-content: space-between; align-items: center; }
+.box ul { list-style: none; padding: 0; }
+.box li { padding: 2.2mm 0 2.2mm 6mm; border-top: 1px solid var(--line); position: relative; font-size: 9pt; color: #3A332E; }
+.box li::before { position: absolute; left: 0; top: 2.1mm; font-family: "JetBrains Mono", monospace; font-weight: 500; }
+.box.in li::before { content: "+"; color: var(--brand); }
+.box.ex li::before { content: "–"; color: var(--muted); }
+.box li b { color: var(--ink); font-weight: 600; }
+
+.price { margin-top: 7mm; background: var(--ink); color: var(--paper); border-radius: 3mm; padding: 7mm; display: grid; grid-template-columns: 1.3fr 1fr; gap: 8mm; align-items: end; }
+.price .lbl { font-size: 7pt; letter-spacing: .14em; text-transform: uppercase; color: var(--brand); margin-bottom: 2mm; }
+.price .big { white-space: nowrap; font-size: 28pt; font-weight: 800; letter-spacing: -.03em; line-height: 1; }
+.price .big small { font-size: 11pt; font-weight: 500; letter-spacing: 0; color: #BDB3AB; margin-left: 1.5mm; }
+.price dl { display: grid; grid-template-columns: 1fr auto; gap: 1.6mm 4mm; font-size: 9pt; border-top: 1px solid #3A332E; padding-top: 3mm; }
+.price dt { color: #BDB3AB; }
+.price dd { font-family: "JetBrains Mono", monospace; font-weight: 500; text-align: right; }
+.notes { margin-top: 6mm; font-size: 8.2pt; color: var(--muted); }
+.notes li { margin-bottom: 1mm; }
+.notes { padding-left: 4mm; }
+
+/* closing */
+.steps { list-style: none; padding: 0; margin: 0 0 12mm; border-top: 1px solid #3A332E; max-width: 160mm; }
+.steps li { display: grid; grid-template-columns: 14mm 1fr; padding: 4mm 0; border-bottom: 1px solid #3A332E; font-size: 11pt; color: #E6DED7; }
+.steps .num { font-size: 10pt; color: var(--brand); }
+.closing .letter { margin-top: auto; max-width: 155mm; }
+.closing .bigq { font-size: 21pt; line-height: 1.35; font-weight: 500; letter-spacing: -.01em; margin-bottom: 12mm; }
+.contact { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; border-top: 1px solid #3A332E; padding-top: 5mm; }
+.contact dt { font-family: "JetBrains Mono", monospace; font-size: 6.8pt; letter-spacing: .14em; text-transform: uppercase; color: var(--brand); margin-bottom: 1.4mm; }
+.contact dd { font-size: 10pt; font-weight: 500; }
+.closing .sign { font-size: 7pt; letter-spacing: .12em; text-transform: uppercase; color: #8F857D; margin-top: 8mm; }
+</style></head>
+<body>
+
+<!-- 01 COVER -->
+<section class="page cover">
+  <img class="cover-mark" src="days-wordmark.png" alt="DAYS">
+  <p class="cover-kicker">Private tour proposal</p>
+  <div class="cover-main">
+    <p class="eyebrow">Shanghai · 15–19 January 2027</p>
+    <h1>The Shanghai Edit<span class="dot">.</span></h1>
+    <p class="cover-sub">Shanghai City Tour · Zhujiajiao Water Town</p>
+    <p class="cover-lede">Art Deco on the Bund. Plane trees on Wukang Road. A wooden boat under a Ming-era stone bridge. Five days in a city that runs on two clocks: one a hundred years old, one already in 2030.</p>
+  </div>
+  <dl class="facts">
+    <div><dt>Dates</dt><dd>15–19 Jan 2027</dd></div>
+    <div><dt>Duration</dt><dd>5 days · 4 nights</dd></div>
+    <div><dt>Group</dt><dd>20 travellers</dd></div>
+    <div><dt>From</dt><dd>IDR 21.5M / pax</dd></div>
+  </dl>
+</section>
+
+<!-- 02 THE IDEA -->
+<section class="page"><header class="run">
+  <img class="mark" src="days-wordmark.png" alt="DAYS"><span>The Shanghai Edit · January 2027</span><span class="pg">02</span>
+</header><div class="body">
+  <div class="opener">
+    <p class="eyebrow">The idea</p>
+    <h1>Why Shanghai, why January.</h1>
+    <p class="lede">January is Shanghai with the crowds stripped back. The air is crisp, the light over the Huangpu is clean, and the city is gearing up for the Lunar New Year. It's the right time to walk it properly: the waterfront, the old French Concession lanes, the temples and the canal towns, with a private guide and the logistics already handled.</p>
+  </div>
+  <div class="pillars">
+    <div class="pillar"><span class="k">PRIVATE</span><h3>Your group, your coach</h3><p>A private vehicle and guide for your 20 travellers only. No shared buses and no waiting on strangers.</p></div>
+    <div class="pillar"><span class="k">CURATED</span><h3>Old and new, every day</h3><p>Each day sets a landmark against a neighbourhood: the Bund then Nanjing Road, Jing'an Temple then Tianzifang.</p></div>
+    <div class="pillar"><span class="k">EASY</span><h3>Muslim-friendly tables</h3><p>Halal-friendly lunches and dinners are booked every touring day, so no one has to hunt for a meal.</p></div>
+  </div>
+  <p class="eyebrow">At a glance</p>
+  <ol class="glance">
+    <li><span class="num">D1</span><span class="t">Fri · 15 Jan</span><span class="h">Arrive Shanghai · settle in</span></li>
+    <li><span class="num">D2</span><span class="t">Sat · 16 Jan</span><span class="h">The Bund · Sightseeing Tunnel · Nanjing Road</span></li>
+    <li><span class="num">D3</span><span class="t">Sun · 17 Jan</span><span class="h">Wukang Road · Anfu Road · Jing'an Temple · Tianzifang</span></li>
+    <li><span class="num">D4</span><span class="t">Mon · 18 Jan</span><span class="h">Zhujiajiao Water Town · Chenghuangmiao</span></li>
+    <li><span class="num">D5</span><span class="t">Tue · 19 Jan</span><span class="h">Fly home · land Jakarta 20 Jan, 2:00 AM</span></li>
+  </ol>
+</div></section>
+
+<!-- 03 FLIGHTS -->
+<section class="page"><header class="run">
+  <img class="mark" src="days-wordmark.png" alt="DAYS"><span>The Shanghai Edit · January 2027</span><span class="pg">03</span>
+</header><div class="body">
+  <div class="opener">
+    <p class="eyebrow">Getting there</p>
+    <h1>Flights.</h1>
+    <p class="lede">Return flights with China Southern Airlines through Guangzhou, with one short connection each way. You leave Jakarta just after midnight and land in Shanghai in time for lunch.</p>
+  </div>
+  <div class="flights">
+    <div class="flight">
+      <div class="top"><span class="tag solid">Outbound</span><span class="tag">Fri · 15 Jan 2027</span></div>
+      <div class="route">
+        <div><div class="code">CGK</div><div class="time">12:20 AM</div></div>
+        <div class="via">via Guangzhou · 2h</div>
+        <div class="r"><div class="code">SHA</div><div class="time">11:15 AM</div></div>
+      </div>
+      <dl class="fl">
+        <div><dt>Airline</dt><dd>China Southern</dd></div>
+        <div><dt>Arrive</dt><dd>Shanghai Hongqiao</dd></div>
+        <div><dt>Total time</dt><dd>9h 55m</dd></div>
+        <div><dt>Stops</dt><dd>1 · Guangzhou</dd></div>
+      </dl>
+    </div>
+    <div class="flight">
+      <div class="top"><span class="tag solid">Return</span><span class="tag">Tue · 19 Jan 2027</span></div>
+      <div class="route">
+        <div><div class="code">SHA</div><div class="time">4:50 PM</div></div>
+        <div class="via">via Guangzhou · 2h 40m</div>
+        <div class="r"><div class="code">CGK</div><div class="time">2:00 AM +1</div></div>
+      </div>
+      <dl class="fl">
+        <div><dt>Airline</dt><dd>China Southern</dd></div>
+        <div><dt>Depart</dt><dd>Shanghai Hongqiao</dd></div>
+        <div><dt>Total time</dt><dd>10h 10m</dd></div>
+        <div><dt>Stops</dt><dd>1 · Guangzhou</dd></div>
+      </dl>
+    </div>
+  </div>
+  <aside class="callout"><span class="k">NOTE</span><div><p><b>The trip starts on the night of Thursday 14 January.</b> The 12:20 AM departure means checking in at Soekarno-Hatta that Thursday evening. On the way back you land at 2:00 AM on Wednesday 20 January.</p></div></aside>
+  <aside class="callout"><span class="k">TIME</span><div><p>Shanghai is one hour ahead of Jakarta (WIB +1). All times shown are local.</p></div></aside>
+</div></section>
+
+<!-- 04 DAYS 1–3 -->
+<section class="page"><header class="run">
+  <img class="mark" src="days-wordmark.png" alt="DAYS"><span>The Shanghai Edit · January 2027</span><span class="pg">04</span>
+</header><div class="body">
+  <div class="opener" style="margin-bottom:5mm">
+    <p class="eyebrow">Itinerary</p>
+    <h1>Day by day.</h1>
+  </div>
+
+  <div class="day">
+    <div><div class="d">01</div><div class="date">Fri · 15 Jan</div></div>
+    <div>
+      <h2>Touchdown.</h2>
+      <p class="where">Jakarta · Guangzhou · Shanghai</p>
+      <p class="desc">You land at Hongqiao by late morning. Your guide meets you at arrivals and takes you to the hotel. The rest of the day is yours: sleep off the red-eye, or take your first walk in the cold.</p>
+      <ul class="plan">
+        <li class="time">12:20 AM · Depart Jakarta</li><li>Transit in Guangzhou (2h)</li>
+        <li class="time">11:15 AM · Arrive Shanghai Hongqiao</li><li>Airport pick-up &amp; transfer</li>
+        <li>Hotel check-in</li><li>Free time &amp; rest</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="day">
+    <div><div class="d">02</div><div class="date">Sat · 16 Jan</div></div>
+    <div>
+      <h2>The Bund, then below it.</h2>
+      <p class="where">The Bund · Sightseeing Tunnel · Nanjing Road</p>
+      <p class="desc">The Bund's century-old banks and trading houses on one bank of the Huangpu, Pudong's towers on the other. Then go under the river: the Bund Sightseeing Tunnel is a short, strange ride through light and sound. Finish on Nanjing Road, the city's main shopping street, for the afternoon.</p>
+      <ul class="plan">
+        <li>Breakfast at hotel</li><li>The Bund</li>
+        <li>Bund Sightseeing Tunnel (one way)</li><li>Nanjing Road</li>
+        <li>Lunch at local restaurant</li><li>Shopping &amp; free exploring</li>
+        <li>Dinner at local restaurant</li><li>Return to hotel</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="day">
+    <div><div class="d">03</div><div class="date">Sun · 17 Jan</div></div>
+    <div>
+      <h2>Concession lanes.</h2>
+      <p class="where">Wukang Rd · Anfu Rd · Jing'an Temple · Tianzifang</p>
+      <p class="desc">The slow side of Shanghai. Wukang Road's plane trees and its prow-shaped Wukang Mansion, then the cafés and boutiques of Anfu Road. Jing'an Temple's golden roofs sit between glass towers. The afternoon is for Tianzifang, a maze of <i>shikumen</i> stone-gate lanes full of small studios and shops.</p>
+      <ul class="plan">
+        <li>Breakfast at hotel</li><li>Wukang Road</li>
+        <li>Anfu Road</li><li>Jing'an Temple</li>
+        <li>Lunch at local restaurant</li><li>Tianzifang &amp; shopping</li>
+        <li>Dinner at local restaurant</li><li>Return to hotel</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- 05 DAYS 4–5 + HOTEL -->
+<section class="page"><header class="run">
+  <img class="mark" src="days-wordmark.png" alt="DAYS"><span>The Shanghai Edit · January 2027</span><span class="pg">05</span>
+</header><div class="body">
+
+  <div class="day">
+    <div><div class="d">04</div><div class="date">Mon · 18 Jan</div></div>
+    <div>
+      <h2>Water town, old town.</h2>
+      <p class="where">Zhujiajiao Water Town · Chenghuangmiao</p>
+      <p class="desc">Out of the city to Zhujiajiao, a canal town of stone bridges, whitewashed houses and narrow lanes, best seen from a traditional wooden boat. Back in town, Chenghuangmiao, the City God Temple quarter, with its upturned eaves, snack stalls and traditional markets.</p>
+      <ul class="plan">
+        <li>Breakfast at hotel</li><li>Zhujiajiao Water Town</li>
+        <li>Traditional boat ride</li><li>Explore the ancient town</li>
+        <li>Lunch at local restaurant</li><li>Chenghuangmiao</li>
+        <li>Local shops &amp; markets</li><li>Dinner at local restaurant</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="day">
+    <div><div class="d">05</div><div class="date">Tue · 19 Jan</div></div>
+    <div>
+      <h2>Homeward.</h2>
+      <p class="where">Shanghai · Guangzhou · Jakarta</p>
+      <p class="desc">A slow breakfast, check-out, and a transfer to Hongqiao for the afternoon flight. You're back in Jakarta in the small hours of Wednesday.</p>
+      <ul class="plan">
+        <li>Breakfast at hotel</li><li>Hotel check-out</li>
+        <li>Transfer to Hongqiao Airport</li><li class="time">4:50 PM · Depart Shanghai</li>
+        <li>Transit in Guangzhou (2h 40m)</li><li class="time">20 Jan · 2:00 AM · Arrive CGK</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="pillars" style="grid-template-columns: 1.4fr 1fr; margin-top: 8mm; margin-bottom: 0">
+    <div class="pillar">
+      <span class="k">STAY · 4 NIGHTS</span>
+      <h3>Holiday Inn Express New Jinqiao</h3>
+      <p>Or similar. A 4-star local hotel in Pudong, with breakfast daily and twin or double sharing rooms. It's the same base all four nights, so you only unpack once.</p>
+    </div>
+    <div class="pillar">
+      <span class="k">PACK FOR JANUARY</span>
+      <h3>Cold and damp</h3>
+      <p>Expect low single digits °C. Bring a warm coat, layers, comfortable walking shoes and a compact umbrella.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- 06 PACKAGE & PRICE -->
+<section class="page"><header class="run">
+  <img class="mark" src="days-wordmark.png" alt="DAYS"><span>The Shanghai Edit · January 2027</span><span class="pg">06</span>
+</header><div class="body">
+  <div class="opener" style="margin-bottom:6mm">
+    <p class="eyebrow">The package</p>
+    <h1>What's covered.</h1>
+  </div>
+  <div class="inex">
+    <div class="box in">
+      <h3>Includes <span class="tag solid">Included</span></h3>
+      <ul>
+        <li>Return international flights, <b>China Southern Airlines</b></li>
+        <li><b>4 nights</b> at a 4-star local hotel, twin/double sharing</li>
+        <li>Private transportation, as per arrangement</li>
+        <li>Tour guide: Indonesian / Malaysian / English speaking, subject to availability</li>
+        <li>Entrance fees as per itinerary</li>
+        <li>Meals as per itinerary: <b>Muslim-friendly mixed halal meals</b></li>
+        <li>Mineral water, 1 bottle per person per day</li>
+        <li>Airport transfers</li>
+        <li>Tour leader, guide &amp; driver tipping, <b>USD 140 / person</b></li>
+        <li>Service fee (1.2%)</li>
+      </ul>
+    </div>
+    <div class="box ex">
+      <h3>Excludes <span class="tag">Not included</span></h3>
+      <ul>
+        <li>China visa, <b>USD 87 / person</b></li>
+        <li>Personal expenses (minibar, laundry, room service, etc.)</li>
+        <li>Optional tours outside the itinerary</li>
+        <li>Excess baggage charges</li>
+        <li>Customs duties, if applicable</li>
+        <li>Single room supplement</li>
+        <li>Anything not listed under inclusions</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="price">
+    <div>
+      <p class="lbl">Package price</p>
+      <p class="big">IDR 21,500,000<small>/ person</small></p>
+    </div>
+    <dl>
+      <dt>Group size</dt><dd>20 pax</dd>
+      <dt>Group total</dt><dd>IDR 430,000,000</dd>
+      <dt>Room basis</dt><dd>Twin / double</dd>
+    </dl>
+  </div>
+  <ul class="notes">
+    <li>The price is based on a group of 20 travellers sharing twin or double rooms.</li>
+    <li>"Holiday Inn Express New Jinqiao / similar": the final hotel is confirmed at booking.</li>
+    <li>The China visa (USD 87 / person) is processed separately. We'll send the document checklist once you confirm.</li>
+  </ul>
+</div></section>
+
+<!-- 07 CLOSING -->
+<section class="page closing">
+  <img class="cover-mark" src="days-wordmark.png" alt="DAYS">
+  <div class="letter">
+    <p class="bigq">You bring the group. We take care of the flights, the transfers, the tables and the timing, so all you have to do in Shanghai is look up.</p>
+    <p class="eyebrow">Next steps</p>
+    <ol class="steps">
+      <li><span class="num">01</span><span>Confirm the group and the final headcount.</span></li>
+      <li><span class="num">02</span><span>Send each traveller's full name as it appears on their passport.</span></li>
+      <li><span class="num">03</span><span>We'll start the China visa process and lock in flights and hotel.</span></li>
+    </ol>
+    <dl class="contact">
+      <div><dt>Email</dt><dd>daysforward.id@gmail.com</dd></div>
+      <div><dt>Phone</dt><dd>+62 812-2000-0185</dd></div>
+      <div><dt>Web</dt><dd>talkaboutdays.com</dd></div>
+    </dl>
+    <p class="sign">PT Vakansi Media Global · Jl. Tebet Barat IX No. 2, Tebet, South Jakarta 12810</p>
+  </div>
+</section>
+
+</body></html>
